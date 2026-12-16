@@ -29,7 +29,7 @@ Run `git status --short`, `git submodule status` and `command -v west`.
 
 - Keep board pin and peripheral changes in the board overlay, feature switches in an `overlay-*.conf` (plus a preset in `app/CMakePresets.json` for a new configuration), and source in `app/src/`. Board files and SDK sources stay untouched.
 - A change to commands, procedures or presets also updates docs/03, docs/04 and the README in the same branch.
-- Work on a `<type>/<topic>` branch with Conventional Commits (README → Versioning guidelines).
+- Work on a `<type>/<topic>` branch (README → Versioning guidelines). Commit through the `version` skill, so messages carry the `Why:` / `What:` / `Impact:` detail the changelog needs.
 
 ### 3. Build
 

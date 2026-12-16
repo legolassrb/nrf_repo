@@ -55,7 +55,7 @@ nrf_repo/
 ├── scripts/
 │   ├── env.sh                   # source in the toolchain shell: ZEPHYR_BASE, APP_DIR, SYSBUILD_DIR
 │   └── setup-wizard.sh          # interactive setup (host / workspace phases)
-├── .claude/skills/              # Claude Code skills (nrf-develop + Matt Pocock set via symlinks)
+├── .claude/skills/              # Claude Code skills: nrf-develop, version (+ Matt Pocock set via symlinks)
 ├── .agents/skills/              # Matt Pocock skills, pinned in skills-lock.json
 ├── .gitmodules                  # ncs/nrf, shallow = true
 └── .gitignore                   # build/, /ncs/* except ncs/nrf
@@ -102,12 +102,11 @@ Examples: `feat/ble-gatt-service`, `fix/12-button-debounce`, `build/ncs-v3.4.3`,
 
 ### Commits
 
-[Conventional Commits](https://www.conventionalcommits.org/): `type(scope): summary`
+[Conventional Commits](https://www.conventionalcommits.org/) (`type(scope)!: summary`) with a structured body (`Why:` / `What:` / `Impact:`). The changelog and release notes are generated from these messages, so the header is written as a changelog line.
 
-- **Types:** `feat`, `fix`, `docs`, `build` (SDK, submodule, presets, toolchain), `refactor`, `test`, `ci`, `chore`.
-- **Scopes:** `app`, `ble`, `rtt`, `dts`, `kconfig`, `ncs`, `setup`, `docs`, `skills`, `ci`.
-- Summary: imperative mood, lower case, no full stop, at most 72 characters. The body explains **why**. Mark breaking changes with `!` (`feat(ble)!: …`) and a `BREAKING CHANGE:` footer.
+- The full format (types, scopes, body and footer rules, an example) is in [`.claude/skills/version/FORMAT.md`](.claude/skills/version/FORMAT.md). That file is the single source of truth for commit messages, `CHANGELOG.md`, release notes and tag messages.
 - One logical change per commit. Every commit on `main` builds.
+- In Claude Code, the `version` skill writes commits, the changelog, release notes and releases in this format. For example: *"commit this"*, *"update the changelog"*, *"draft release notes"*, *"release"*.
 
 ### Versions and tags
 
