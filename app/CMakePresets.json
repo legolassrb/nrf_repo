@@ -1,0 +1,41 @@
+{
+  "version": 7,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 27,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${fileDir}/../build/${presetName}",
+      "cacheVariables": {
+        "APP_DIR": "${fileDir}",
+        "BOARD": "nrf52840dk/nrf52840"
+      }
+    },
+    {
+      "name": "plain",
+      "inherits": "base",
+      "displayName": "nRF52840 DK: base config (UART console)"
+    },
+    {
+      "name": "ble",
+      "inherits": "base",
+      "displayName": "nRF52840 DK: base + BLE advertising",
+      "cacheVariables": {
+        "EXTRA_CONF_FILE": "${fileDir}/overlay-ble.conf"
+      }
+    },
+    {
+      "name": "rtt",
+      "inherits": "base",
+      "displayName": "nRF52840 DK: base + logs over RTT",
+      "cacheVariables": {
+        "EXTRA_CONF_FILE": "${fileDir}/overlay-rtt.conf"
+      }
+    }
+  ]
+}

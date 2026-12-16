@@ -1,0 +1,6 @@
+/* Example: make sure UART0 runs at 115200 baud (default, shown for reference).
+ * Add your own sensors / pin changes here instead of editing the board files.
+ */
+&uart0 {
+    current-speed = <115200>;
+};
