@@ -328,6 +328,8 @@ LED1 should blink. If it does, your toolchain, J-Link and board all work.
 
 ## 6. The stable starter project
 
+> 📌 **This repository's setup:** the starter below lives in [`app/`](../app/). Here it is **not** built freestanding against `/opt/nordic/ncs`. The SDK is the git submodule `ncs/nrf` (sdk-nrf v3.4.2), which also serves as the west manifest, and the build uses CMake presets (`app/CMakePresets.json`) instead of the Makefile in §6.10. See [03 – Toolchain setup](03-toolchain-setup.md) for how it works and the exact commands.
+
 This is a **freestanding application**: your repo lives anywhere, and the SDK stays in `/opt/nordic/ncs/v3.4.2`. It covers blinky, button input, logging over the serial console, and optional BLE advertising in a separate config overlay. That gives you a known-good baseline to branch every demo from.
 
 ### 6.1 Layout
@@ -702,6 +704,8 @@ sequenceDiagram
 ---
 
 ## 8. Making it reproducible (west manifest / CI)
+
+> 📌 **This repository's setup:** instead of its own `west.yml` (below), this repo pins the SDK with a **git submodule** `ncs/nrf` and uses it directly as the west manifest (`west init -l ncs/nrf`). The workspace top dir is `ncs/`, and everything west fetches there is git-ignored. That leaves a single pin with nothing to drift. See [03 §1](03-toolchain-setup.md#1-how-this-repository-uses-the-sdk-submodule--west).
 
 The freestanding setup depends on whatever is installed in `/opt/nordic/ncs`. For a **team or CI**, use a *workspace application*: your repo contains a `west.yml` that pins the exact NCS revision, and `west update` fetches it.
 
