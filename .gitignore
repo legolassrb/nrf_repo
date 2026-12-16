@@ -1,0 +1,21 @@
+# --- Build output (one folder per preset: build/plain, build/ble, build/rtt) ---
+build/
+build-*/
+
+# --- West workspace inside ncs/ ---
+# ncs/nrf is the sdk-nrf submodule (tracked by git as a submodule pointer).
+# Everything else in ncs/ (.west/, zephyr/, modules/, nrfxlib/, bootloader/, ...)
+# is fetched by `west update` and must never be committed.
+/ncs/*
+!/ncs/nrf
+
+# --- Editors / OS ---
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# --- Local overrides ---
+CMakeUserPresets.json
+app/CMakeUserPresets.json
+.env
