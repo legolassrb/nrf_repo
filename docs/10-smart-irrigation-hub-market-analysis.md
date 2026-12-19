@@ -8,7 +8,7 @@
 
 **Ecowitt already sells most of this idea.** It has battery valves with flow meters, soil sensors, up to 16 valves per gateway and a local Home Assistant integration, for about €296 for 4 zones before shipping and tax. Price, zone count and local control are therefore not reasons to buy our product.
 
-What we did not find in any product: outdoor parts that stay outside drained in winter next to a greenhouse that keeps running, rules for two water sources with litre limits for the whole garden, a leak check between main valve and zone, and a valve that opens only when it can also close. "Not found" means not mentioned in the sources; check it hands-on before claiming it.
+What we did not find in any product: outdoor pipes that empty themselves when the temperature falls, with the parts left outside and a greenhouse that keeps running, rules for two water sources with litre limits for the whole garden, a leak check between main valve and zone, and a valve that opens only when it can also close. "Not found" means not mentioned in the sources; check it hands-on before claiming it.
 
 ## Products and prices
 
@@ -54,7 +54,7 @@ Hardware only, without pipes, shipping or import tax. Our own cost is not known 
 
 | Gap | Downside of today's products | What we would offer | Requirement | Strength | Still to prove | Sources |
 |---|---|---|---|---|---|---|
-| **Stays outside in winter** | Ecowitt valves are rated above 0 or 1 °C. Eve has no frost protection. One guide tells Gardena owners to bring valves in before frost. | Outdoor nodes are drained and stay in place. The greenhouse keeps running on its own frost-free branch. | F2, F3, F4 | Strong | One winter outside. First solve the conflict between frost lock and draining. | [Ecowitt WFC01](https://shop.ecowitt.com/products/wittflow-wfc01), [Ecowitt WFC02](https://shop.ecowitt.com/products/wfc02), [Eve Aqua review](https://linkdhome.com/articles/eve-aqua-review), [raspi-config.de](https://www.raspi-config.de/gardena-home-assistant/) |
+| **Stays outside in winter** | Ecowitt valves are rated above 0 or 1 °C. Eve has no frost protection. One guide tells Gardena owners to bring valves in before frost. | The system empties the outdoor pipes by itself when the temperature falls toward 0 °C. Nodes stay in place and the greenhouse keeps running. | F2, F3, F4, F6 | Strong | One winter outside. Gardena sells a spring drain valve for its pipes, so emptying alone is not new; doing it by temperature, with the nodes left outside, is what we must prove. | [Ecowitt WFC02](https://shop.ecowitt.com/products/wfc02), [Eve Aqua review](https://linkdhome.com/articles/eve-aqua-review), [raspi-config.de](https://www.raspi-config.de/gardena-home-assistant/), [Gardena drain valve](https://www.gardena.com/au/products/watering/pipeline/drain-valve/901015901.html) |
 | **One garden, many sources and limits** | In the sources we found no product that combines mains, well, a greenhouse branch and litre limits for the whole garden. | One hub runs 1 to 16 zones one by one, with a main valve per source and limits for the day. | W2, W5, A4, F3 | Strong | Check the Ecowitt and Gardena apps hands-on. | [WFC02 manual](https://www.manualslib.com/manual/3971769/Ecowitt-Wfc02.html), [Gardena prices](https://www.all4plants.com/en/gardena-smart-system/gardena-smart-water-control-irrigation-computer/c616_p6596) |
 | **Leak check between main and zone** | Rivals report flow per valve. We found none that compares a main meter with the zones. | The hub compares both meters and closes both valves when they disagree. | F5, A4 | Strong | Find a small leak on the bench. Check rivals hands-on. | [Local control guide](https://localsmarthomeguide.com/articles/best-smart-irrigation-controllers-with-rain-skip/), [Ecowitt WFC01](https://shop.ecowitt.com/products/wittflow-wfc01) |
 | **Valve that always closes** | One reviewer calls a valve that opens but does not close the bigger problem. We found no maker that explains what happens when cells fail mid-watering. | The valve opens only when the stored energy can also close it. | F5, D1 | Strong | Pull the cells 100 times during watering. Do the same with rivals. | [Valve review](https://smarthome.yoavmor.com/home-assistant/sonoff-zigbee-smart-water-valve-review-finally-an-irrigation-valve-that-just-works/) |
@@ -66,6 +66,16 @@ Hardware only, without pipes, shipping or import tax. Our own cost is not known 
 | **Works without the cloud** | Gardena depends on its cloud; one writer counted two outages since mid-June 2026. | All rules run in the hub. Home Assistant over MQTT. | D3 | Weak | Already offered by LinkTap, Ecowitt, Sonoff and Eve. Needed, but no reason to buy. | [technikheim.de](https://technikheim.de/artikel/home-assistant-gardena-smart-system/), [raspi-config.de](https://www.raspi-config.de/gardena-home-assistant/), [Local control guide](https://localsmarthomeguide.com/articles/best-smart-irrigation-controllers-with-rain-skip/), [Home Assistant forum](https://community.home-assistant.io/t/ecowitt-wittflow-wfc01-support/670281) |
 | **More zones per hub** | RainPoint: 4 timers per hub. Gardena: 6 valves per control. | 1 to 16 zones on one hub. | W1, D4 | Weak | Ecowitt already manages 16 valves per gateway. | [RainPoint timer](https://www.rainpoint.com/products/smart-garden-hose-faucet-timer), [Gardena prices](https://www.all4plants.com/en/gardena-smart-system/gardena-smart-water-control-irrigation-computer/c616_p6596), [WFC02 manual](https://www.manualslib.com/manual/3971769/Ecowitt-Wfc02.html) |
 | **Low price** | Zigbee valve and sensor: about €49 per zone. Ecowitt: about €67 per zone. | None. Two boards and custom boxes in small numbers will cost more. | None yet | Rivals lead | Set a cost target before any product plan. | [Sonoff Hydro ONE](https://sonoff.tech/en-us/products/sonoff-hydro-series-hydro-one-zigbee-smart-water-valve-swv-zfu-swv-zfe), [Third Reality sensor](https://raspberry.tips/en/smart-home/zigbee-soil-moisture-sensor-home-assistant), [Ecowitt WFC01](https://shop.ecowitt.com/products/wittflow-wfc01), [Ecowitt sensor guide](https://openagriculturetechnology.com/hardware/sensors/ecowitt/) |
+
+## Pros and cons
+
+| Product | Price | Pros | Cons |
+|---|---|---|---|
+| **Our product** | Design only, cost not known | Empties itself before frost, greenhouse keeps running<br>One hub for beds, lawn, greenhouse, mains and well<br>Leak check; a valve opens only if it can also close | Nothing built yet, every point is still to be proven<br>Will probably cost more than Ecowitt in small numbers<br>Needs drain valves and a frost-free main valve |
+| **Ecowitt** | About €67 a zone | Valve, litres and soil sensor, on sale now<br>16 valves per gateway, local Home Assistant control | Valves rated only above 0 to 1 °C<br>Soil sensor is a separate device; large valve takes 8 AA |
+| **Gardena** | About €242 a zone | Known brand with soil sensor, pumps and pipes<br>Sells a spring drain valve for the pipes | Highest price here, and mostly depends on its cloud<br>No litres listed; valves should come in before frost |
+| **LinkTap** | From €82 a zone | Measures litres, reports faults<br>Local control over HTTP and MQTT | No soil sensor can be connected<br>Four zones per unit at most |
+| **Sonoff and Third Reality** | About €49 a zone | Cheapest valve, litres and soil sensor<br>Local Zigbee, no cloud | Reads less than 5 L/min as no water<br>Needs a Home Assistant computer and your own rules |
 
 ## Possibilities
 
@@ -83,6 +93,6 @@ Published figures differ a lot, so use them only for the order of magnitude. Sma
 
 ## Suggested position
 
-> For gardens with a greenhouse or a well, watered from one hub that keeps working in winter, finds leaks, and never opens a valve it cannot close.
+> For gardens with a greenhouse or a well, watered from one hub that empties its pipes before frost, finds leaks, and never opens a valve it cannot close.
 
 **Before building more:** buy one Ecowitt valve, soil sensor and gateway, and use them as the benchmark on the same bed. If they do everything the garden needs, the reason to continue is learning or the four strong gaps, not cost.
