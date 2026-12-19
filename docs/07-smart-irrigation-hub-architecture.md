@@ -12,7 +12,7 @@ A hub in the garden, on mains power, talks over Bluetooth LE to devices that eac
 
 ![Garden with hub, main valve and four beds](irrigation-hub/renders/garden-4-beds.jpg)
 
-*The renders show one main valve. The second one, for the greenhouse branch, is not drawn yet.*
+*The renders still show one main valve, outside at the tap. The design now has at least two, in the cellar or another frost-free place.*
 
 ---
 
@@ -50,11 +50,11 @@ Link budget: zones and main valves together at most 18, plus probe and 1 phone =
 
 ```mermaid
 flowchart LR
-    SRC["Mains or well<br/>hand tap, filter"] --> MV["Main valve node<br/>outdoor pipe, frost-free place"] --> PIPE["Shared outdoor pipe<br/>empties before frost"]
+    SRC["Mains or well<br/>hand tap, filter"] --> MV["Main valve node<br/>outdoor pipe, in the cellar"] --> PIPE["Shared outdoor pipe<br/>empties before frost"]
     PIPE --> DR["Spring drain valves<br/>at every low point"]
     PIPE --> Z1["Node → bed sprinkler"]
     PIPE --> Z2["Node, larger valve → lawn"]
-    SRC -->|"frost-free branch"| MG["Main valve node<br/>greenhouse"] --> Z3["Node → greenhouse"]
+    SRC -->|"frost-free branch"| MG["Main valve node<br/>greenhouse, in the cellar"] --> Z3["Node → greenhouse"]
 ```
 
 One source per main valve: mains and well water are never joined, and the mains side needs backflow protection.
@@ -63,7 +63,7 @@ One source per main valve: mains and well water are never joined, and the mains 
 |---|---|
 | Garden hub | On the wall, with a mains adapter; Bluetooth to all devices, Wi-Fi to the house |
 | Supply | Filter and hand tap before everything else |
-| Main valve node (M) | Opens only while a bed is watered; meters the total flow |
+| Main valve node (M) | In the cellar or another frost-free place; opens only while a bed is watered; meters the total flow |
 | Shared pipe | Runs past every bed; under pressure only while watering |
 | Node, one per bed | Opens its own valve, counts the litres, reads soil wetness |
 | Sprinkler | Passive: runs while its node is open |
@@ -294,7 +294,7 @@ flowchart LR
     C -->|no| A["Alert: shut<br/>the hand tap"]
 ```
 
-- The values are proposals.
+- The start values are agreed; they stay adjustable in the app.
 - Spring drain valves open [below about 0.2 bar](https://www.gardena.com/au/products/watering/pipeline/drain-valve/901015901.html) and need no electronics. Opening the zone valves only releases the pressure: the planned Hunter valves are [made for 1.5 to 10 bar](https://hunterindustries.com/en-metric/print/pdf/node/920).
 - The system knows that the valve is locked and no water flows. It cannot see whether the pipe is empty, so slope and drain valves are checked once by hand.
 

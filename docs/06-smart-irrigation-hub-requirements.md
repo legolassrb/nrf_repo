@@ -35,7 +35,8 @@
 | F3 | The greenhouse runs all year, from its own frost-free branch with its own main valve. | You; branch proposed | Waters while outdoor zones are drained |
 | F4 | Outdoor nodes stay in place when the pipes are empty, and keep measuring all winter. | You | One winter outside |
 | F5 | Every valve closes without hub, radio or cells. | Earlier design | Cut each one during watering |
-| F6 | When the temperature falls toward 0 °C, the system empties the outdoor pipes by itself and locks the outdoor main valve. Start value: 0 °C expected within 6 h, or 2 °C measured. | You; values proposed | Simulated cold evening: every low point is empty before 0 °C |
+| F6 | When the temperature falls toward 0 °C, the system empties the outdoor pipes by itself and locks the outdoor main valve. Starts when 0 °C is expected within 6 h, or 2 °C is measured. Refills after 24 h above 5 °C. | You | Simulated cold evening: every low point is empty before 0 °C |
+| F7 | The main valves sit in the cellar or another frost-free place. | You | Coldest night: the place stays above 0 °C. Link to the hub holds for 24 h with the cellar door shut |
 
 ## Devices and links
 
@@ -55,7 +56,7 @@
 4. **Mains and well stay apart.** Each main valve has one source. A mains connection to a garden needs backflow protection, so garden or well water can never reach the drinking water; check the local rules.
 5. **Long-range Bluetooth (Coded PHY)** is the default for nodes. No repeater in the first version.
 6. **Emptying needs plumbing, not only firmware.** The planned Hunter valves are [made for 1.5 to 10 bar](https://hunterindustries.com/en-metric/print/pdf/node/920), so an open valve cannot be relied on to empty a pipe without pressure. Every low point gets a spring drain valve that opens by itself when pressure is gone, [below about 0.2 bar](https://www.gardena.com/au/products/watering/pipeline/drain-valve/901015901.html) for a common model.
-7. **The outdoor main valve itself must not freeze.** Water stands under pressure before it, so it sits in a frost-free place.
+7. **The outdoor main valve itself must not freeze.** Water stands under pressure before it, so all main valves sit in the cellar or another frost-free place. Two things follow: the pipe must not drain back into the cellar, and Bluetooth has to pass the cellar wall or ceiling. The 50 m figure counts only in open view.
 
 ## Water check for a large lawn
 

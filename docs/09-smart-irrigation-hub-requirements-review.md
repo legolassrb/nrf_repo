@@ -99,9 +99,16 @@
 
 - **Opening the zone valves does not empty the pipe.** The planned Hunter valves are [made for 1.5 to 10 bar](https://hunterindustries.com/en-metric/print/pdf/node/920) and may not stay open without pressure. Spring drain valves at every low point do the work, and they also work when the electronics fail. A common model opens [below about 0.2 bar](https://www.gardena.com/au/products/watering/pipeline/drain-valve/901015901.html).
 - **The pipe also empties after every normal watering.** 50 m of 25 mm pipe holds roughly 16 litres, lost each time. The leak check must allow for the refill (HUB-17).
-- **The outdoor main valve is the weak point.** Water stands before it under pressure, so it needs a frost-free place (INS-7).
+- **The outdoor main valve is the weak point.** Water stands before it under pressure, so all main valves go into the cellar or another frost-free place (F7, INS-7).
 - **Energy is small.** One emptying costs a node about 2 mAh, the same as one day of watering. The 24 h above 5 °C before a refill avoids doing it every night in autumn.
 
 **The system cannot see whether the pipe is really empty.** It knows that the valve is locked and that no water flows. Slope and drain valves have to be checked once by hand, before the first winter.
+
+**Main valves in the cellar (F7).** This protects them from frost and opens two new points:
+
+- **Radio.** Bluetooth must pass the cellar wall or ceiling. The 50 m figure holds only in open view. Measure the signal from the planned hub position first; if it is too weak, move the hub. A main valve that loses its link still closes alone, but then no zone behind it can be watered.
+- **Drain direction.** A pipe that rises from the cellar to the garden has its lowest point in the cellar and would empty there. Let it fall to the outside, or give it a floor drain (INS-9).
+
+The start values for emptying (0 °C expected within 6 h, 2 °C measured, refill after 24 h above 5 °C) are agreed.
 
 **Up to 15 zones with three main valves (D4).** Zones and main valves share 18 links. The app counts them and refuses a device that does not fit.

@@ -71,7 +71,7 @@ Hardware only, without pipes, shipping or import tax. Our own cost is not known 
 
 | Product | Price | Pros | Cons |
 |---|---|---|---|
-| **Our product** | Design only, cost not known | Empties itself before frost, greenhouse keeps running<br>One hub for beds, lawn, greenhouse, mains and well<br>Leak check; a valve opens only if it can also close | Nothing built yet, every point is still to be proven<br>Will probably cost more than Ecowitt in small numbers<br>Needs drain valves and a frost-free main valve |
+| **Our product** | Design only, cost not known | Empties itself before frost, greenhouse keeps running<br>One hub for beds, lawn, greenhouse, mains and well<br>Leak check; a valve opens only if it can also close | Nothing built yet, every point is still to be proven<br>Will probably cost more than Ecowitt in small numbers<br>Needs drain valves, and a cellar for the main valve |
 | **Ecowitt** | About €67 a zone | Valve, litres and soil sensor, on sale now<br>16 valves per gateway, local Home Assistant control | Valves rated only above 0 to 1 °C<br>Soil sensor is a separate device; large valve takes 8 AA |
 | **Gardena** | About €242 a zone | Known brand with soil sensor, pumps and pipes<br>Sells a spring drain valve for the pipes | Highest price here, and mostly depends on its cloud<br>No litres listed; valves should come in before frost |
 | **LinkTap** | From €82 a zone | Measures litres, reports faults<br>Local control over HTTP and MQTT | No soil sensor can be connected<br>Four zones per unit at most |
