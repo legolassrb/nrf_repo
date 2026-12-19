@@ -44,13 +44,14 @@ flowchart LR
     APP -.->|"Bluetooth: setup, and when Wi-Fi is down"| HUB
 ```
 
-Link budget: 16 zones + 2 main valves + probe + 1 phone = **20 Bluetooth links**, the limit of the stack.
+Link budget: zones and main valves together at most 18, plus probe and 1 phone = **20 Bluetooth links**, the limit of the stack. That is 16 zones with 2 main valves, or 15 zones with 3.
 
 ### Water
 
 ```mermaid
 flowchart LR
-    SRC["Mains or well<br/>hand tap, filter"] --> MV["Main valve node<br/>outdoor"] --> PIPE["Shared outdoor pipe<br/>drained in frost"]
+    SRC["Mains or well<br/>hand tap, filter"] --> MV["Main valve node<br/>outdoor pipe, frost-free place"] --> PIPE["Shared outdoor pipe<br/>empties before frost"]
+    PIPE --> DR["Spring drain valves<br/>at every low point"]
     PIPE --> Z1["Node → bed sprinkler"]
     PIPE --> Z2["Node, larger valve → lawn"]
     SRC -->|"frost-free branch"| MG["Main valve node<br/>greenhouse"] --> Z3["Node → greenhouse"]
@@ -280,7 +281,22 @@ sequenceDiagram
 | Leak before the main valve | Not seen by any node | Only the hand tap helps |
 | Cells taken out during watering | The energy reserve closes the valve | Watering is recorded as interrupted |
 | Wetness sensor fails | Small daily dose instead of automatic watering | Alert: check the stake in that zone |
-| Frost | Outdoor zones locked; the greenhouse runs on its own branch | Reminder to drain the outdoor pipe |
+| Temperature falls toward 0 °C | Outdoor main valve locked, outdoor pipes emptied; the greenhouse runs on its own branch | Message: pipes emptied |
+| Emptying not confirmed | Outdoor water stays off | Alert: shut the hand tap |
+
+**Emptying before frost**
+
+```mermaid
+flowchart LR
+    T["Lowest outdoor<br/>temperature and trend"] --> Q{"0 °C within 6 h,<br/>or 2 °C now?"}
+    Q -->|yes| L["Close and lock<br/>outdoor main valve"] --> C{"No flow?"}
+    C -->|yes| O["Open zone valves 30 min,<br/>pressure falls"] --> D["Drain valves open<br/>by spring"] --> W["Stay locked until<br/>24 h above 5 °C"] --> F["Refill slowly,<br/>leak check"]
+    C -->|no| A["Alert: shut<br/>the hand tap"]
+```
+
+- The values are proposals.
+- Spring drain valves open [below about 0.2 bar](https://www.gardena.com/au/products/watering/pipeline/drain-valve/901015901.html) and need no electronics. Opening the zone valves only releases the pressure: the planned Hunter valves are [made for 1.5 to 10 bar](https://hunterindustries.com/en-metric/print/pdf/node/920).
+- The system knows that the valve is locked and no water flows. It cannot see whether the pipe is empty, so slope and drain valves are checked once by hand.
 
 ---
 

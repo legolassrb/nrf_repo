@@ -4,18 +4,18 @@
 >
 > **Related docs:** [07 – Architecture](07-smart-irrigation-hub-architecture.md) · [09 – Review and gaps](09-smart-irrigation-hub-requirements-review.md)
 
-The 20 system requirements (W, A, F, D) are split into 53 requirements, each owned by one part of the system. Values in `[brackets]` are proposals that still need a yes.
+The 21 system requirements (W, A, F, D) are split into 63 requirements, each owned by one part of the system. Values in `[brackets]` are proposals that still need a yes.
 
 ```mermaid
 flowchart TD
     SYS["System requirements<br/>docs/06: W, A, F, D"]
-    SYS --> HUB["Garden hub<br/>HUB-1 … HUB-18"]
-    SYS --> NOD["Zone node<br/>NOD-1 … NOD-13"]
-    SYS --> MVN["Main valve node<br/>MVN-1 … MVN-4"]
+    SYS --> HUB["Garden hub<br/>HUB-1 … HUB-23"]
+    SYS --> NOD["Zone node<br/>NOD-1 … NOD-14"]
+    SYS --> MVN["Main valve node<br/>MVN-1 … MVN-5"]
     SYS --> PRB["Soil probe<br/>PRB-1 … PRB-4"]
-    SYS --> APP["Phone app<br/>APP-1 … APP-6"]
+    SYS --> APP["Phone app<br/>APP-1 … APP-7"]
     SYS --> HAS["Home Assistant interface<br/>HAS-1 … HAS-2"]
-    SYS --> INS["Installation and water<br/>INS-1 … INS-6"]
+    SYS --> INS["Installation and water<br/>INS-1 … INS-8"]
 ```
 
 ## Garden hub (HUB)
@@ -40,8 +40,13 @@ Decides, schedules, connects. nRF52840 + nRF7002, mains power.
 | HUB-14 | Use the long-range mode (Coded PHY) to every device that needs it. | D2 | Field test |
 | HUB-15 | Keep schedule, limits and history in flash; run all rules without Wi-Fi and without internet. | D3 | Test |
 | HUB-16 | Publish state and accept orders over MQTT; appear in Home Assistant by discovery. | D3 | Test |
-| HUB-17 | Compare main valve litres with zone litres; on a difference above [10 %] close both and raise an alert. | F5, A4 | Test |
+| HUB-17 | Compare main valve litres with zone litres, after allowing for the learned volume that refills an emptied pipe; on a difference above [10 %] close both and raise an alert. | F5, A4 | Test |
 | HUB-18 | Run outdoors on a mains adapter, with only low voltage inside the box. | D3 | Inspection |
+| HUB-19 | Every [15 min], take the lowest valid outdoor temperature from the nodes and its trend over the last [3 h]. | F6, F2 | Simulation |
+| HUB-20 | Start emptying when the trend or the forecast reaches 0 °C within [6 h], or when [2 °C] is measured. | F6 | Simulation, cold evening |
+| HUB-21 | Empty in this order: stop watering, close and lock the outdoor main valves, confirm no flow, then open the outdoor zone valves for [30 min] to release the pressure. | F6, F5 | Test |
+| HUB-22 | If a main valve does not confirm, or no valid temperature is left, keep outdoor water off and alert the user to shut the hand tap. | F6, F2 | Fault injection |
+| HUB-23 | Refill only after [24 h] above [5 °C], inside the allowed hours, slowly, with a leak check. | F6, A3 | Test |
 
 ## Zone node (NOD)
 
@@ -57,11 +62,12 @@ One per zone. Opens, meters, closes, measures wetness. Two AA cells.
 | NOD-6 | Meter [1 to 15 L/min] for a bed and [5 to 30 L/min] for a lawn, within ±10 %. | W3, W4 | Bench, bucket |
 | NOD-7 | Use the same board for the bed valve and the lawn valve. | W3 | Inspection |
 | NOD-8 | Measure soil wetness every [60 min] and send it with a validity flag. | A1, F1 | Test |
-| NOD-9 | Measure its own temperature and refuse to open below [3 °C], unless it is set as a greenhouse node. | F2 | Climate chamber |
+| NOD-9 | Measure its own temperature and refuse to open below [3 °C], except for an emptying order or when set as a greenhouse node. Report the temperature to the hub. | F2, F6 | Climate chamber |
 | NOD-10 | Use at most [1,000 mAh] a year from two AA cells. | D1 | Current measurement |
 | NOD-11 | Keep its link to the hub over 50 m in open view, mounted [30 cm] above ground. | D2 | Field test |
 | NOD-12 | Survive a winter outdoors when drained, and keep reporting. | F4 | Field test |
 | NOD-13 | Report cell voltage, and warn [4 weeks] before the cells are empty. | D1 | Test |
+| NOD-14 | On an emptying order, open for the ordered time and then close alone. The hub sends it only after the main valve is locked. | F6, F5 | Test |
 
 ## Main valve node (MVN)
 
@@ -73,6 +79,7 @@ Same board as a zone node, without the wetness stake. One per source or branch.
 | MVN-2 | Pass and meter the full flow of the largest zone behind it. | W3, W4 | Bench |
 | MVN-3 | Serve the greenhouse branch independently of the outdoor branch. | F3 | Test |
 | MVN-4 | Meet NOD-1 to NOD-5, NOD-10, NOD-11 and NOD-13. | F5, D1, D2 | As those |
+| MVN-5 | Once locked for frost, stay closed through restarts and cell changes until the hub orders a refill. | F6, F5 | Fault injection |
 
 ## Soil probe (PRB)
 
@@ -97,6 +104,7 @@ iPhone and Android.
 | APP-4 | Set allowed hours, litre limits, frost limit and start and stop limits. | A1, A3, A4, F2 | Test |
 | APP-5 | Show alerts: sensor fault, flow fault, frost, low cells, device out of reach. | F1, F2, D1 | Test |
 | APP-6 | Work over the home network, and over Bluetooth near the hub when Wi-Fi is down. | D3 | Test |
+| APP-7 | Show that the pipes are emptied, when and why. Offer "empty now" and "refill". | F6 | User test |
 
 ## Home Assistant interface (HAS)
 
@@ -117,8 +125,10 @@ Pipes, valves, mounting. Not firmware, but the system fails without it.
 | INS-2 | The mains side has backflow protection that meets local rules. | W2 | Inspection |
 | INS-3 | Each lawn zone needs no more than [80 %] of the measured supply flow. | W4 | Bucket test |
 | INS-4 | The greenhouse branch is frost-free and leaves the supply before the outdoor main valve. | F3 | Inspection |
-| INS-5 | The outdoor pipe, valves and flow sensors can be emptied completely. | F4 | Inspection |
+| INS-5 | Outdoor pipes slope to low points, each with a spring drain valve. Water that stands before or after a zone valve has a low point of its own, and air can enter at the top. | F6, F4 | Inspection |
 | INS-6 | Each source has a hand tap and a filter before the first valve. | F5, W3 | Inspection |
+| INS-7 | The outdoor main valve, and all pipe before it, is in a frost-free place. | F6 | Inspection |
+| INS-8 | Zone valves and flow sensors survive freezing with the water that is left after emptying. | F6, F4 | Freezer test, 20 cycles |
 
 ## Trace: system to parts
 
@@ -126,23 +136,24 @@ Every system requirement has at least one owner.
 
 | System requirement | Text | Covered by |
 |---|---|---|
-| W1 | 1 to 16 zones, set in the app. A zone is a bed, a lawn part, or a greenhouse or pot group. | HUB-1, APP-1 |
+| W1 | 1 to 16 zones, set in the app; up to 15 with three main valves. A zone is a bed, a lawn part, or a greenhouse or pot group. | HUB-1, APP-1 |
 | W2 | Works on house mains and on a well or pump. Each main valve has one source; the two are never joined. | HUB-2, MVN-1, INS-1, INS-2 |
 | W3 | Node with a bed valve, and the same node with a larger lawn valve. | NOD-6, NOD-7, MVN-2, INS-6 |
 | W4 | A lawn over 100 m² is split into zones, each small enough for the supply. | NOD-6, MVN-2, INS-3 |
 | W5 | One zone at a time. If the hours are too short, the hub carries zones over to the next day. | HUB-6, HUB-7 |
 | A1 | The hub starts water by itself when a zone is drier than its limit. | HUB-3, NOD-8, APP-4 |
 | A2 | Every order has litres and a time limit. After watering the hub waits before it judges the soil again. | HUB-4, HUB-5, NOD-1, NOD-2 |
-| A3 | Water only within allowed hours. Start value: 04:00 to 08:00. | HUB-7, APP-4, HAS-2 |
+| A3 | Water only within allowed hours. Start value: 04:00 to 08:00. | HUB-7, HUB-23, APP-4, HAS-2 |
 | A4 | Daily litre limit per zone and for the whole garden. | HUB-8, HUB-17, APP-4, HAS-2 |
 | A5 | Rain forecast from Home Assistant can postpone a zone. Without a forecast, the soil decides. | HUB-9, HAS-1 |
 | F1 | Wetness sensor silent or implausible: small daily dose and an alert. Start value: a quarter of the usual dose. | HUB-10, HUB-11, NOD-8, APP-5 |
-| F2 | Frost lockout for outdoor zones. Start value: below 3 °C measured or forecast. | HUB-12, NOD-9, APP-4, APP-5, HAS-1 |
+| F2 | Frost lockout for outdoor zones. Start value: below 3 °C measured or forecast. | HUB-12, HUB-19, HUB-22, NOD-9, APP-4, APP-5, HAS-1 |
 | F3 | The greenhouse runs all year, from its own frost-free branch with its own main valve. | HUB-2, HUB-12, MVN-3, INS-4 |
-| F4 | Outdoor nodes can be drained and keep measuring all winter. | NOD-12, INS-5 |
-| F5 | Every valve closes without hub, radio or cells. | HUB-17, NOD-1, NOD-2, NOD-3, NOD-4, NOD-5, MVN-1, MVN-4, PRB-4, INS-6 |
+| F4 | Outdoor nodes stay in place when the pipes are empty, and keep measuring all winter. | NOD-12, INS-5, INS-8 |
+| F5 | Every valve closes without hub, radio or cells. | HUB-17, HUB-21, NOD-1, NOD-2, NOD-3, NOD-4, NOD-5, NOD-14, MVN-1, MVN-4, MVN-5, PRB-4, INS-6 |
+| F6 | When the temperature falls toward 0 °C, the system empties the outdoor pipes by itself and locks the outdoor main valve. Start value: 0 °C expected within 6 h, or 2 °C measured. | HUB-19, HUB-20, HUB-21, HUB-22, HUB-23, NOD-9, NOD-14, MVN-5, APP-7, INS-5, INS-7, INS-8 |
 | D1 | Nodes, main valves and probe run on two AA cells for at least a year. | NOD-3, NOD-10, NOD-13, MVN-4, PRB-3, APP-5 |
 | D2 | Bluetooth reaches 50 m in open view, with the node close to the ground. | HUB-14, NOD-11, MVN-4 |
 | D3 | Hub outside on mains, Wi-Fi to Home Assistant over MQTT. Keeps watering without Wi-Fi. | HUB-15, HUB-16, HUB-18, APP-6 |
-| D4 | 20 links at once: 16 zones, 2 main valves, the probe, 1 phone. | HUB-13 |
+| D4 | 20 links at once: zones and main valves together at most 18, the probe and 1 phone. So 16 zones with 2 main valves, or 15 with 3. | HUB-13 |
 | D5 | The app guides soil probing and stores the details you add. | PRB-1, PRB-2, PRB-4, APP-2, APP-3 |
