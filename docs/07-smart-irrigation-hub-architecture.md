@@ -1,0 +1,328 @@
+# 07 – Smart irrigation hub: top-level architecture
+
+> **Status:** first draft, December 2026. Nothing has been built yet. All pictures are renders.
+>
+> **Requirements:** [06 – Requirements](06-smart-irrigation-hub-requirements.md) · **Pitch:** [PDF](irrigation-hub/pitch/smart-irrigation-hub-pitch.pdf)
+>
+> **Live versions** (private to the owner): [design board](https://claude.ai/artifact/1SVhJ6nqs9grztRs1RLBU3) · [pitch](https://claude.ai/artifact/WyKvkvaG552rYboA6eusGT)
+
+A hub in the garden, on mains power, talks over Bluetooth LE to devices that each run on two AA cells: one node per zone, main valve nodes, and one soil probe that is carried from bed to bed. Over Wi-Fi it joins Home Assistant through MQTT.
+
+**The hub decides when to water. The node alone guarantees that the water stops.**
+
+![Garden with hub, main valve and four beds](irrigation-hub/renders/garden-4-beds.jpg)
+
+*The renders show one main valve. The second one, for the greenhouse branch, is not drawn yet.*
+
+---
+
+## 1. System
+
+```mermaid
+flowchart LR
+    subgraph GARDEN["Garden"]
+        MV["Main valve node<br/>outdoor pipe"]
+        MG["Main valve node<br/>greenhouse branch"]
+        N1["Zone node 1"]
+        N2["Zone node 2 … 16"]
+        SP["Soil probe<br/>moves from bed to bed"]
+        HUB["Garden hub<br/>nRF52840 + nRF7002<br/>mains power"]
+    end
+    subgraph HOUSE["House"]
+        RT["Home Wi-Fi router"]
+        HA["Home Assistant"]
+        APP["Phone app<br/>iPhone and Android"]
+    end
+    MV <-->|"Bluetooth LE"| HUB
+    MG <-->|"Bluetooth LE"| HUB
+    N1 <-->|"Bluetooth LE"| HUB
+    N2 <-->|"Bluetooth LE"| HUB
+    SP <-->|"Bluetooth LE"| HUB
+    HUB <-->|"Wi-Fi, MQTT"| RT
+    RT <--> HA
+    RT <--> APP
+    APP -.->|"Bluetooth: setup, and when Wi-Fi is down"| HUB
+```
+
+Link budget: 16 zones + 2 main valves + probe + 1 phone = **20 Bluetooth links**, the limit of the stack.
+
+### Water
+
+```mermaid
+flowchart LR
+    SRC["Mains or well<br/>hand tap, filter"] --> MV["Main valve node<br/>outdoor"] --> PIPE["Shared outdoor pipe<br/>drained in frost"]
+    PIPE --> Z1["Node → bed sprinkler"]
+    PIPE --> Z2["Node, larger valve → lawn"]
+    SRC -->|"frost-free branch"| MG["Main valve node<br/>greenhouse"] --> Z3["Node → greenhouse"]
+```
+
+One source per main valve: mains and well water are never joined, and the mains side needs backflow protection.
+
+| Part | What it does |
+|---|---|
+| Garden hub | On the wall, with a mains adapter; Bluetooth to all devices, Wi-Fi to the house |
+| Supply | Filter and hand tap before everything else |
+| Main valve node (M) | Opens only while a bed is watered; meters the total flow |
+| Shared pipe | Runs past every bed; under pressure only while watering |
+| Node, one per bed | Opens its own valve, counts the litres, reads soil wetness |
+| Sprinkler | Passive: runs while its node is open |
+| Soil probe (orange) | Battery device; moisture, temperature, EC and pH in the bed where you put it |
+
+### Garden sizes
+
+| 4 beds | 8 beds | 16 beds |
+|---|---|---|
+| ![4 beds](irrigation-hub/renders/size-4-beds.jpg) | ![8 beds](irrigation-hub/renders/size-8-beds.jpg) | ![16 beds](irrigation-hub/renders/size-16-beds.jpg) |
+
+| Garden | 4 beds | 8 beds | 16 beds | 16 + greenhouse valve |
+|---|---|---|---|---|
+| Battery devices | 6 | 10 | 18 | 19 |
+| AA cells | 12 | 20 | 36 | 38 |
+| Bluetooth links, with one phone | 7 | 11 | 19 | 20 |
+| One round, 10 min a bed, one by one | 40 min | 1 h 20 min | 2 h 40 min | 2 h 40 min |
+
+Larger views: [8 beds](irrigation-hub/renders/garden-8-beds.jpg), [16 beds](irrigation-hub/renders/garden-16-beds.jpg).
+
+---
+
+## 2. Garden hub
+
+```mermaid
+flowchart LR
+    subgraph BOX["Garden hub (outdoor box)"]
+        subgraph SOC["nRF52840"]
+            RAD["2.4 GHz radio"]
+            SPI["SPI"]
+            QSPI["QSPI"]
+            GPIO["GPIO"]
+            EXP["I²C, UART (spare)"]
+        end
+        ANT["Bluetooth antenna"]
+        WIFI["nRF7002<br/>Wi-Fi 6"]
+        FL["Flash, 8 MB<br/>history, updates"]
+        BTN["Button, two status LEDs"]
+        CON["Expansion connector"]
+        REG["Regulator<br/>5 V to 3.3 V"]
+    end
+    RAD <--> ANT <-->|"Bluetooth LE"| DEV["Nodes, main valves, soil probe"]
+    SPI <--> WIFI <-->|"Wi-Fi"| RT["Home router"]
+    QSPI <--> FL
+    GPIO <--> BTN
+    EXP <--> CON
+    PSU["Mains adapter, 5 V"] --> REG --> SOC
+```
+
+<img src="irrigation-hub/renders/hub.jpg" alt="Garden hub render" width="480">
+
+**Responsibilities**
+
+- Holds the schedule, the limits and the history of every bed.
+- Decides how many litres a bed gets, and lets one bed water at a time.
+- Opens the main valve only for that time.
+- Appears in Home Assistant by itself, through MQTT discovery.
+- Works on without internet and without Wi-Fi.
+
+**To check early**
+
+- **Memory.** Wi-Fi, secure MQTT and Bluetooth must share 256 KB of RAM. Every bed adds a link, so measure it with all 20 open.
+- **One QSPI bus.** It serves the flash, so the Wi-Fi chip is drawn on SPI.
+- **Two radios in one box.** Bluetooth and 2.4 GHz Wi-Fi share the band: connect the coexistence lines and keep the antennas apart.
+- **Mains outside.** Use an outdoor-rated adapter on a protected outlet, so only 5 V enters the box. An electrician should fit the outlet.
+
+---
+
+## 3. Zone node and main valve node
+
+```mermaid
+flowchart LR
+    subgraph BOX["Node"]
+        subgraph SOC["nRF52840, fed by the cells"]
+            ADC["ADC"]
+            CNT["Pulse counter"]
+            G1["2 GPIO"]
+            G2["GPIO enable"]
+            RAD["2.4 GHz radio"]
+        end
+        HB["H-bridge<br/>TI DRV8871"]
+        BST["9 V booster,<br/>energy reserve"]
+        ANT["Antenna"]
+    end
+    ST["Soil wetness stake"] --> ADC
+    FS["Flow sensor<br/>reed contact"] --> CNT
+    G1 -->|"IN1, IN2"| HB -->|"9 V pulse"| V["Latching valve<br/>Hunter 458200 coil"]
+    G2 --> BST --> HB
+    BAT["2 AA cells"] --> BST
+    BAT --> SOC
+    RAD <--> ANT <-->|"Bluetooth LE"| HUB["Garden hub"]
+```
+
+| Node on a bed | Opened up |
+|---|---|
+| ![Node](irrigation-hub/renders/node.jpg) | ![Inside the node](irrigation-hub/renders/node-inside.jpg) |
+
+**Energy per year, first estimate.** All currents are assumptions, to be measured.
+
+| Use | Assumed | mAh a year |
+|---|---|---|
+| Energy reserve | Filled to 9 V once a day: 14 J, 85 % efficient | 650 |
+| Bluetooth and sleep | 20 µA on average, linked all the time | 175 |
+| Flow and wetness | Reed contact; a short wetness reading every hour | 10 |
+| **Total** | Watering every single day | **about 835** |
+
+- Two alkaline AA cells hold [about 2,900 mAh](https://assets.rs-online.com/v1698850132/Datasheets/e0e1ff2c2f142732124e4f596b28b11a.pdf) at low drain. We count on 2,000.
+- On paper that is over two years. The target is one change a year, in spring, with margin for cold and ageing.
+- The valve takes most of it. A latching valve made for 3 to 6 V would shrink the booster and the reserve, so look for one first.
+
+**Rules that keep it low**
+
+- Fill the reserve right before watering, never overnight.
+- Keep a slow radio rhythm, and a faster one only while water runs. An order may take a few seconds to arrive.
+- Light the LED only after a press.
+- Survive a battery change: settings stay stored, cells put in the wrong way do no harm, and a running valve still closes from the reserve.
+
+**Main valve node**
+
+- Same board and box, also on two AA cells; no wetness stake. A second one serves the frost-free branch to the greenhouse.
+- Its valve and flow sensor must pass the full flow of the thirstiest zone, usually a lawn.
+- It opens once for a whole round of beds and closes at the end, so it needs about as much energy as a bed node, with 4 beds or with 16.
+- This works because the reed contact meters without power. A powered flow sensor would have emptied these cells first.
+
+---
+
+## 4. Soil probe
+
+```mermaid
+flowchart LR
+    subgraph BOX["Soil probe"]
+        subgraph SOC["nRF52840, fed by the cells"]
+            UART["UART1, Modbus"]
+            RAD["2.4 GHz radio"]
+            G["GPIO"]
+        end
+        RS["RS-485 transceiver"]
+        B5["5 V booster, switched"]
+        PR["Protection against<br/>reversed cells"]
+    end
+    SEN["Soil sensor<br/>DFRobot SEN0604"] <--> RS <--> UART
+    G --> B5 -->|"5 V while measuring"| SEN
+    BAT["2 AA cells"] --> PR --> SOC
+    RAD <-->|"Bluetooth LE"| HUB["Garden hub"]
+```
+
+<img src="irrigation-hub/renders/soil-probe.jpg" alt="Soil probe render" width="480">
+
+It measures moisture, temperature, EC (salt level) and pH. The app guides each measurement:
+
+1. **Choose the bed.** The app asks, so every reading lands in the right history.
+2. **Place the probe.** The app shows where, how deep, and to wait after watering.
+3. **Measure.** The probe reads four values and the app shows them in plain words.
+4. **Add details.** Plant, soil type, fertiliser, a note or a photo.
+
+Notes:
+
+- **pH and salt** change slowly, so one probe can serve all beds in turn.
+- **Moisture** from this sensor helps to calibrate the simple wetness stakes.
+- It never starts or stops water.
+- **Energy.** The sensor takes [about half a watt, from 5 V up](https://wiki.dfrobot.com/SEN0604). At 10 seconds a reading that is about 0.6 mAh, so some 3,000 readings from one pair of cells. Measure how long it really needs to settle.
+- The box is pushed and pulled by hand: the pins must be held by the housing, not by the board.
+
+---
+
+## 5. Control and safety
+
+```mermaid
+sequenceDiagram
+    participant N as Zone node
+    participant H as Garden hub
+    participant M as Main valve node
+    participant A as Home Assistant
+    N->>H: soil wetness
+    H->>H: dry? allowed hours, litre limits, rain, frost
+    H->>N: order: litres, time limit, order number
+    H->>M: order: litres, time limit, order number
+    N->>N: check order, fill reserve, open
+    M->>M: check order, fill reserve, open
+    Note over N,M: Both close alone at their limit, with or without radio
+    N->>H: closed, litres used
+    H->>M: close
+    H->>A: result
+```
+
+**A node opens only if all are true**
+
+- The order came encrypted, from the hub it is paired with.
+- The order number is new, so a repeat can't water twice.
+- Litres and minutes are within the node's own limits.
+- The energy reserve is full enough to open and to close.
+- No fault is active.
+
+**What flow metering adds**
+
+- Doses in litres, not only in minutes.
+- **Too much flow:** a hose came off. Both valves close.
+- **No flow:** the tap is shut, a filter is blocked or a valve is stuck.
+- **Main valve meters more than the bed:** the shared pipe leaks.
+- **Bed valve stuck open:** the main valve still stops the water.
+
+**When something goes wrong**
+
+| Event | What the system does | What you notice |
+|---|---|---|
+| Internet is down | Nothing changes; the hub works locally | Nothing at home; no access from outside |
+| Wi-Fi is down | Hub keeps the schedule and the nodes | App connects to the hub over Bluetooth, nearby; Home Assistant waits |
+| Hub loses power | Running nodes finish and close; nothing new starts | Home Assistant shows the hub as offline |
+| Bluetooth to a node drops | Node finishes and closes; hub retries | That bed is marked out of reach |
+| Node battery is low | Node refuses to open; closes early if it drops during watering | Alert with the bed number |
+| Node restarts | Closes the valve first, then connects | Watering is recorded as interrupted |
+| Hose comes off after the node | High flow: bed node and main valve close within seconds | Alert: check bed |
+| Shared pipe leaks | Main valve meters more than the bed node; both close | Alert: check the pipe |
+| Main valve node is out of reach or empty | No bed can be watered; a running one still closes | Alert: main valve. This node matters most |
+| Leak before the main valve | Not seen by any node | Only the hand tap helps |
+| Cells taken out during watering | The energy reserve closes the valve | Watering is recorded as interrupted |
+| Wetness sensor fails | Small daily dose instead of automatic watering | Alert: check the stake in that zone |
+| Frost | Outdoor zones locked; the greenhouse runs on its own branch | Reminder to drain the outdoor pipe |
+
+---
+
+## 6. Evaluation
+
+Verdict: **worth prototyping.** The open risks are the hub's memory with 20 links next to Wi-Fi, the energy of the valve pulse, and the cost of one box per zone. For a few beds along one wall, the single-unit design is cheaper and simpler.
+
+### Compared with the first design (one wired unit)
+
+| Topic | First design: one unit | This design: hub and nodes | So |
+|---|---|---|---|
+| Reach | As far as valve and probe cables go | As far as Bluetooth goes; up to 16 zones | Better for larger gardens |
+| Installation | Cable and pipe to every zone | One shared pipe; no cables to the beds | Easier |
+| Flow | None, place reserved | Measured in every bed | Litres and fault alerts |
+| Soil detail | Full probe in every bed | Wetness in every bed, one movable full probe | Detail where you want it, not everywhere at once |
+| Access | Phone nearby | Phone, Home Assistant, schedule | From the sofa; more software |
+| Electronics | One board, one battery | Hub, main valve, probe and one node per bed, each on 2 AA | Costs more; cells to change once a year |
+| Leak risk | Pipes are empty when idle | Pressure only while watering; two valves in a row | Solved by the main valve |
+
+### Hub chip
+
+| Option | For | Against | Use |
+|---|---|---|---|
+| **nRF52840 + nRF7002** | Supported by Nordic; the Wi-Fi kit plugs onto your board | Tight memory; Nordic lists no Matter over Wi-Fi for it; last SDK line with nRF52 | **Prototype** |
+| nRF54LM20 + nRF7002 | Same SDK; Nordic lists Matter over Wi-Fi | New board to buy and bring up | Product candidate |
+| ESP32 with Wi-Fi and Bluetooth | One cheap chip | Second toolchain; hub and node share less code | Fallback if memory fails |
+| Small Linux board | Most room and the easiest software | Cost, power, start-up time, updates | If the hub must do much more |
+
+The Matter entries come from Nordic's [hardware requirements](https://nrfconnectdocs.nordicsemi.com/addons/ncs-matter/latest/matter/getting_started/hw_requirements.html). Matter already has device types for [water valves](https://developer.apple.com/forums/thread/844622) and, since version 1.5, [soil sensors](https://csa-iot.org/newsroom/matter-1-5-introduces-cameras-closures-and-enhanced-energy-management-capabilities/). But one developer reports that Apple Home still rejects both. Home Assistant takes MQTT today, so that comes first.
+
+### What already exists
+
+[LinkTap](https://www.openhab.org/addons/bindings/linktap/) sells a gateway with battery tap timers, flow alerts and local control. [Gardena](https://homey.app/en-gb/best-buy-guide/irrigation-controllers/) pairs valve control with a soil sensor. The reason to build this one is the combination per bed: valve, litres and wetness in one node, closed loop, local, plus a movable soil probe.
+
+---
+
+## 7. Build order
+
+| Step | Build | Proven when |
+|---|---|---|
+| 1. Link | Hub and one node on two DKs, an LED as the valve | The LED goes off on time with the hub unplugged |
+| 2. Wi-Fi | nRF7002 EK on the hub, Home Assistant, memory measured | Wi-Fi and 20 Bluetooth links run for a day with memory to spare. Otherwise change the hub chip here. |
+| 3. Node | Valve, flow and wetness on the bench | It stops at a set number of litres, closes when the cells are pulled, and the measured current fits one year. |
+| 4. Four beds | Schedule, app, main valve, soil probe | One lost node never disturbs the others, and a stuck bed valve is stopped by the main valve. |
+| 5. Garden | Boxes, mains outlet, real water | One week of daily use |
