@@ -18,10 +18,10 @@ Firmware for the nRF52840 DK, built with nRF Connect SDK v3.4.2. You build and c
 
 ### 1. Orient
 
-Run `git status --short`, `git submodule status` and `command -v west`.
+Run `git status --short`, `git submodule status` and `source scripts/env.sh && command -v west`.
 
-- **Toolchain present** (`west` on PATH, because Claude Code was started inside `nrfutil sdk-manager toolchain launch --ncs-version v3.4.2 --shell`): prefix every build command with `source scripts/env.sh &&`. Shell state does not carry between tool calls.
-- **Toolchain absent:** you can still edit. Hand every build, flash and debug command to the user as a copy-paste block.
+- `scripts/env.sh` loads the v3.4.2 toolchain into the shell by itself. Prefix every west/cmake command with `source scripts/env.sh &&`, because shell state does not carry between tool calls.
+- If env.sh cannot load the toolchain (not installed on this machine), you can still edit. Hand every build, flash and debug command to the user as a copy-paste block.
 
 **Done when** you know the branch, whether the submodule is at its pin (no `+` or `-`), and whether you can build yourself.
 

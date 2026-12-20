@@ -11,12 +11,10 @@ Current milestone: **starter app**. LED1 blinks, button 1 toggles LED2, logs go 
 ```bash
 git clone --recurse-submodules git@github.com:legolassrb/nrf_repo.git && cd nrf_repo
 scripts/setup-wizard.sh host                  # host tools (or follow docs/03, steps 1-6)
-
-nrfutil sdk-manager toolchain launch --ncs-version v3.4.2 --shell
 scripts/setup-wizard.sh workspace             # west init/update, first build, flash (steps 7-11)
 
-# every day, inside the toolchain shell:
-source scripts/env.sh
+# every day, in any new terminal:
+source scripts/env.sh                         # loads the NCS v3.4.2 toolchain + repo env
 cmake -S "$SYSBUILD_DIR" --preset plain --fresh && cmake --build build/plain
 west flash -d build/plain
 ```
@@ -59,7 +57,7 @@ nrf_repo/
 │   ├── 10-smart-irrigation-hub-market-analysis.md   # irrigation hub: rivals, prices, position
 │   └── irrigation-hub/                           # pitch (PDF) and renders
 ├── scripts/
-│   ├── env.sh                   # source in the toolchain shell: ZEPHYR_BASE, APP_DIR, SYSBUILD_DIR
+│   ├── env.sh                   # source in any terminal: loads toolchain, sets ZEPHYR_BASE, APP_DIR, SYSBUILD_DIR
 │   └── setup-wizard.sh          # interactive setup (host / workspace phases)
 ├── .claude/skills/              # Claude Code skills: nrf-develop, version (+ Matt Pocock set via symlinks)
 ├── .agents/skills/              # Matt Pocock skills, pinned in skills-lock.json

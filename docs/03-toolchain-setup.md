@@ -2,7 +2,7 @@
 
 > **Scope:** set up a macOS (Apple Silicon) machine to build, flash and debug **this repository** (`nrf_repo`) on the nRF52840 DK. You can do it by hand with this guide, or interactively with [`scripts/setup-wizard.sh`](../scripts/setup-wizard.sh). The wizard follows the same step numbers.
 >
-> **Pinned versions:** nRF Connect SDK **v3.4.2** (submodule `ncs/nrf`), toolchain bundle for v3.4.2 (CMake 4.2.1, west 1.4.0, Zephyr SDK 1.0.1), J-Link **v9.82 or newer**.
+> **Pinned versions:** nRF Connect SDK **v3.4.2** (submodule `ncs/nrf`), toolchain bundle for v3.4.2 (CMake 4.2.1, west 1.5.0, Zephyr SDK 1.0.1), J-Link **v9.82 or newer**.
 >
 > **Related docs:** [00 – nRF52840 DK Getting Started (macOS)](00-nrf52840-dk-getting-started-macos.md) (background, generic options) · [04 – Verification checklist](04-verification.md) (prove each step worked)
 
@@ -53,7 +53,7 @@ Why this layout:
 - **Shallow.** `.gitmodules` sets `shallow = true`, so a clone does not pull all of sdk-nrf's history.
 - `sdk-nrf`'s own `west.yml` says *"This repository should be cloned to ncs/nrf"* (`self: path: nrf`). That is why the submodule sits at exactly `ncs/nrf`.
 
-Because the workspace top dir is `ncs/` and not the repo root, west and CMake find it through `ZEPHYR_BASE`. [`scripts/env.sh`](../scripts/env.sh) sets that up, so source it in every toolchain shell (step 10).
+Because the workspace top dir is `ncs/` and not the repo root, west and CMake find it through `ZEPHYR_BASE`. [`scripts/env.sh`](../scripts/env.sh) sets that up and also loads the toolchain, so source it in every new terminal (step 7).
 
 > ⚠️ Do not run `git add` inside `ncs/` (other than to bump the submodule pointer), do not commit `ncs/zephyr` etc., and do not run `west update` with a manifest other than `ncs/nrf`.
 
@@ -149,15 +149,21 @@ git submodule update --init      # shallow, at the pinned commit
 
 ## 3. Part B – workspace and first build (steps 7–11)
 
-Everything from here runs **inside the toolchain shell**. Wizard: `scripts/setup-wizard.sh workspace`, started from inside that shell.
+Everything from here runs in a terminal that has loaded the toolchain. Wizard: `scripts/setup-wizard.sh workspace`, from any terminal (it loads the toolchain itself).
 
-### Step 7 – Enter the toolchain shell
+### Step 7 – Load the toolchain and repo environment
+
+From the repo root, in any terminal (zsh or bash):
 
 ```bash
-nrfutil sdk-manager toolchain launch --ncs-version v3.4.2 --shell
+source scripts/env.sh
 ```
 
-**Check:** `west --version` (1.4.0), `cmake --version` (4.2.1), `arm-zephyr-eabi-gcc --version`.
+This asks `nrfutil sdk-manager toolchain env` for the v3.4.2 toolchain environment and loads it into **this** shell, so `west`, `cmake`, `ninja` and the compiler are on PATH. It also sets `ZEPHYR_BASE`, `APP_DIR` and `SYSBUILD_DIR` for this repo. Run it once per terminal; running it again is harmless. Before step 9 it warns that `ncs/zephyr` is missing; that is expected.
+
+(The alternative is Nordic's sub-shell, `nrfutil sdk-manager toolchain launch --ncs-version v3.4.2 --shell`, followed by `source scripts/env.sh`. You do not need it.)
+
+**Check:** `west --version` (1.5.0), `cmake --version` (4.2.1), `arm-zephyr-eabi-gcc --version`.
 
 ### Step 8 – Initialise the west workspace (once per clone)
 
@@ -181,10 +187,10 @@ This downloads several GB the first time (sdk-zephyr, hal_nordic, mbedtls, opent
 
 **Check:** `ls ncs/zephyr` exists, and `git status --short` in the repo root is **empty** (the fetched trees are ignored).
 
-### Step 10 – Load the repo environment and build
+### Step 10 – Build
 
 ```bash
-source scripts/env.sh     # sets ZEPHYR_BASE, APP_DIR, SYSBUILD_DIR – once per shell
+source scripts/env.sh     # only if this is a new terminal since step 7
 
 # CMake (primary)
 cmake -S "$SYSBUILD_DIR" --preset plain --fresh
@@ -218,8 +224,7 @@ Then go through [04 – Verification](04-verification.md) (V1–V8).
 ## 4. Daily use
 
 ```bash
-nrfutil sdk-manager toolchain launch --ncs-version v3.4.2 --shell
-cd ~/path/to/nrf_repo && source scripts/env.sh
+cd ~/Documents/nrf_repo && source scripts/env.sh    # any new terminal: toolchain + repo env
 ```
 
 | Task | CMake presets (primary) | west |
@@ -275,7 +280,7 @@ git pull && git submodule update --init && (cd ncs && west update)
 | `west: unknown command "build"` or `no west workspace found` | `ZEPHYR_BASE` is not set. Run `source scripts/env.sh`, or `cd ncs` before running west. |
 | `ZEPHYR_BASE … not found` from `env.sh` | Steps 8–9 not done yet: run `west init -l ncs/nrf` and `cd ncs && west update`. |
 | `Could not read presets … CMakePresets.json` | `APP_DIR` is not set or is relative. Source `scripts/env.sh`, and pass `-S "$SYSBUILD_DIR"`. |
-| `cmake: command not found` or wrong version | You are not in the toolchain shell (step 7). |
+| `west: command not found`, `cmake: command not found` or wrong CMake version | This terminal has not loaded the toolchain. Run `source scripts/env.sh` (step 7). If env.sh says the toolchain is not installed, finish step 5. |
 | `git status` shows `ncs/zephyr` or similar | `.gitignore` was changed. `/ncs/*` with `!/ncs/nrf` must stay. |
 | `git status` shows `modified: ncs/nrf (new commits)` | The submodule moved. Run `git submodule update --init` to go back to the pin, or commit it if you meant to bump. |
 | Submodule clone fails with "not our ref" | The server refused a shallow fetch by SHA. Run `git submodule update --init --no-recommend-shallow` (full history, slower). |

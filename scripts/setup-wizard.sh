@@ -202,9 +202,9 @@ finish() {
 # nrf_repo setup wizard. Stage names follow docs/03-toolchain-setup.md steps.
 #
 #   scripts/setup-wizard.sh host        Part A, steps 1-6  (normal terminal)
-#   scripts/setup-wizard.sh workspace   Part B, steps 7-11 + V1-V4 (inside the
-#                                       NCS toolchain shell)
-#   scripts/setup-wizard.sh             picks workspace if `west` is on PATH,
+#   scripts/setup-wizard.sh workspace   Part B, steps 7-11 + V1-V4 (any terminal;
+#                                       loads the toolchain via scripts/env.sh)
+#   scripts/setup-wizard.sh             picks workspace if the toolchain loads,
 #                                       otherwise host
 #
 # Every stage checks first and skips what is already done, so re-running is safe.
@@ -348,32 +348,38 @@ git submodule status ncs/nrf
 pause "Press Enter to finish Part A"
 
 finish
-say "Part A done. Next: Part B runs inside the toolchain shell:"
-step "nrfutil sdk-manager toolchain launch --ncs-version $NCS_VERSION --shell"
+say "Part A done. Next, Part B (it loads the toolchain by itself):"
 step "cd \"$REPO_ROOT\" && scripts/setup-wizard.sh workspace"
-if have nrfutil && confirm "Open the toolchain shell now? (then run the second command)"; then
-  cd "$REPO_ROOT"
-  exec nrfutil sdk-manager toolchain launch --ncs-version "$NCS_VERSION" --shell
+if confirm "Start Part B now?"; then
+  _STAGE_INDEX=0
+  workspace_phase
 fi
+}
+
+# load_toolchain: put the NCS toolchain on PATH (scripts/env.sh) unless it is.
+load_toolchain() {
+  have west && return 0
+  # shellcheck source=scripts/env.sh
+  source "$REPO_ROOT/scripts/env.sh" >/dev/null || true
+  have west
 }
 
 # ── Part B: workspace, first build, flash, verification ───────────────────
 workspace_phase() {
 TOTAL_STAGES=6
 cd "$REPO_ROOT"
-if ! have west; then
-  warn "west is not on PATH: you are not in the NCS toolchain shell."
-  note "Run: nrfutil sdk-manager toolchain launch --ncs-version $NCS_VERSION --shell"
-  note "then: scripts/setup-wizard.sh workspace"
+if ! load_toolchain; then
+  warn "could not load the NCS $NCS_VERSION toolchain (west not found)."
+  note "Finish Part A first: scripts/setup-wizard.sh host (steps 3-5)."
   exit 1
 fi
 banner "nrf_repo setup · Part B: workspace and first build (steps 7-11, V1-V4)"
 
-stage "Step 7 · Toolchain shell"
+stage "Step 7 · Toolchain loaded"
 run west --version || true
 run cmake --version || true
 arm-zephyr-eabi-gcc --version 2>/dev/null | head -n1 || warn "arm-zephyr-eabi-gcc not found"
-note "Expected for $NCS_VERSION: west 1.4.0, CMake 4.2.1 (presets need >= 3.27)."
+note "Expected for $NCS_VERSION: west 1.5.0, CMake 4.2.1 (presets need >= 3.27)."
 pause "Press Enter for step 8"
 
 stage "Step 8 · Initialise the west workspace (west init -l ncs/nrf)"
@@ -465,7 +471,7 @@ run_wizard() {
   case "${1:-auto}" in
     host)      host_phase ;;
     workspace) workspace_phase ;;
-    auto)      if have west; then workspace_phase; else host_phase; fi ;;
+    auto)      if load_toolchain; then workspace_phase; else host_phase; fi ;;
     -h|--help) sed -n '/^# nrf_repo setup wizard/,/^# Every stage/p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//' ;;
     *)         warn "unknown mode '$1' (use: host | workspace)"; exit 2 ;;
   esac

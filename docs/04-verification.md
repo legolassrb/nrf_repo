@@ -26,7 +26,7 @@
 | Docs only | Links and commands reviewed; no V-check needed unless the doc changes a procedure |
 | First setup of this repository (milestone 1) | **V1–V8** |
 
-Commands assume the repo root, and (from V2 on) a toolchain shell with `source scripts/env.sh` done.
+Commands assume the repo root, and (from V2 on) a terminal where `source scripts/env.sh` has been run (it loads the toolchain).
 
 ---
 
@@ -38,13 +38,13 @@ JLinkExe -CommanderScript /dev/null | head -n 3
 nrfutil --version
 nrfutil list
 nrfutil sdk-manager list
-# inside: nrfutil sdk-manager toolchain launch --ncs-version v3.4.2 --shell
+source scripts/env.sh
 west --version
 cmake --version
 arm-zephyr-eabi-gcc --version | head -n 1
 ```
 
-**Expected:** `arm64`. J-Link ≥ V9.82. `nrfutil list` contains `sdk-manager` and `device`. sdk-manager lists a v3.4.2 toolchain. Inside the shell: west 1.4.0, CMake 4.2.1, `arm-zephyr-eabi-gcc` from Zephyr SDK 1.0.1.
+**Expected:** `arm64`. J-Link ≥ V9.82. `nrfutil list` contains `sdk-manager` and `device`. sdk-manager lists a v3.4.2 toolchain. After `source scripts/env.sh`: west 1.5.0, CMake 4.2.1, `arm-zephyr-eabi-gcc` from Zephyr SDK 1.0.1.
 
 - [ ] **V1 pass**
 
