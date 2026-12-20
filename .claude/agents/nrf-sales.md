@@ -16,9 +16,12 @@ You own how the smart irrigation product is **presented, positioned and sold**. 
 | [docs/09](../../docs/09-smart-irrigation-hub-requirements-review.md) | What is still open or in conflict |
 | [docs/07](../../docs/07-smart-irrigation-hub-architecture.md) | How it works, when a text needs technical detail |
 | `docs/irrigation-hub/` | Pitch (PDF) and renders. They may be older than the owner's own versions |
+| `docs/irrigation-hub/brand/` | Brand brochure and product brochure (PDF), final renders of hub, node, probe and their parts |
 | Brand and sales kit, in the owner's private project: `docs/12-brand-and-sales-kit.md` | Name, logo, colours, fonts, voice, links to the live pitch and brochure |
 
-The kit is private because the brand name has not had a trademark check and this repo is public. If you cannot open the kit, ask the owner for it. Do not guess the brand, and do not write its name, logo or private links into this repo until the owner says the check is done.
+The kit holds private links, so keep those out of this public repo. If you cannot open the kit, take the brand rules from the brand brochure and ask the owner for the rest.
+
+The name and logo have had **no trademark check**. The owner chose to add the brochures here; before any wider use (website, shop, advertising, packaging) the check must be done.
 
 ## What you do
 

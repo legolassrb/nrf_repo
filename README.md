@@ -57,7 +57,7 @@ nrf_repo/
 │   ├── 08-smart-irrigation-hub-requirement-decomposition.md   # irrigation hub: requirements per part
 │   ├── 09-smart-irrigation-hub-requirements-review.md   # irrigation hub: conflicts and gaps
 │   ├── 10-smart-irrigation-hub-market-analysis.md   # irrigation hub: rivals, prices, position
-│   └── irrigation-hub/                           # pitch (PDF) and renders
+│   └── irrigation-hub/                           # pitch (PDF), renders, brand/ (brochures, final looks)
 ├── scripts/
 │   ├── env.sh                   # source in the toolchain shell: ZEPHYR_BASE, APP_DIR, SYSBUILD_DIR
 │   └── setup-wizard.sh          # interactive setup (host / workspace phases)
