@@ -2,7 +2,7 @@
 
 > **Rule:** every diagram in this repository is a **SysML diagram**, drawn in **Mermaid** so that GitHub and VS Code render it with no extra tools.
 >
-> **Applies to:** `README.md`, `docs/`, `app/README.md`, `app/docs/`. Third-party skill files under `.agents/` are excluded.
+> **Applies to:** `README.md`, `docs/`, `app/README.md`, `app/docs/`, `phone-app/`. Third-party skill files under `.agents/` are excluded.
 
 Mermaid does not know SysML. This page fixes how each SysML diagram kind is drawn with it, so all diagrams read the same way.
 

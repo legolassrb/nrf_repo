@@ -11,18 +11,48 @@ The app belongs to the [smart irrigation hub](../docs/07-smart-irrigation-hub-ar
 ## Structure
 
 ```mermaid
-flowchart LR
-    TAB["Tab bar"] --> GA["Garden"] & SO["Soil"] & HI["History"] & SE["Settings"]
-    GA --> HE["Health report"]
-    GA --> ZO["One zone"] --> WN["Water by hand"]
-    ZO --> NP["New planting"]
-    GA --> MO["Garden mode"] --> HO["Holiday"] & WI["Winter"]
-    GA --> CO["Connection"]
-    SO --> ME["Measure soil"] --> RE["Soil result"]
-    HI --> EX["Export"]
-    SE --> FA["Family"]
-    AL["Urgent alert"] --> UR["Urgent fault"]
+---
+title: "stm [state machine] DewlyApp [Screen navigation]"
+---
+stateDiagram-v2
+    state "Garden" as GA
+    state "Soil" as SO
+    state "History" as HI
+    state "Settings" as SE
+    state "Health report" as HE
+    state "One zone" as ZO
+    state "Water by hand" as WN
+    state "New planting" as NP
+    state "Garden mode" as MO
+    state "Holiday" as HO
+    state "Winter" as WI
+    state "Connection" as CO
+    state "Measure soil" as ME
+    state "Soil result" as RE
+    state "Export" as EX
+    state "Family" as FA
+    state "Urgent fault" as UR
+
+    [*] --> GA : app opened
+    [*] --> UR : urgent alert tapped
+    GA --> SO : tab Soil
+    GA --> HI : tab History
+    GA --> SE : tab Settings
+    GA --> HE : open health report
+    GA --> ZO : open zone
+    ZO --> WN : water by hand
+    ZO --> NP : new planting
+    GA --> MO : change mode
+    MO --> HO : [holiday chosen]
+    MO --> WI : [winter chosen]
+    GA --> CO : open connection
+    SO --> ME : measure soil
+    ME --> RE : measurement done
+    HI --> EX : export
+    SE --> FA : open family
 ```
+
+The tab bar (Garden, Soil, History, Settings) switches tabs from every screen, and Back returns to the previous screen; the diagram shows those transitions only from Garden.
 
 ## Link to the hub
 
