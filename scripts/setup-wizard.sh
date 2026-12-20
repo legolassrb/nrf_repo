@@ -356,12 +356,13 @@ if confirm "Start Part B now?"; then
 fi
 }
 
-# load_toolchain: put the NCS toolchain on PATH (scripts/env.sh) unless it is.
+# load_toolchain: put the NCS toolchain on PATH via scripts/env.sh. env.sh
+# skips the load when the shell already has it, so always source it: a west
+# from pip or Homebrew alone is not the toolchain.
 load_toolchain() {
-  have west && return 0
   # shellcheck source=scripts/env.sh
-  source "$REPO_ROOT/scripts/env.sh" >/dev/null || true
-  have west
+  source "$REPO_ROOT/scripts/env.sh" >/dev/null 2>&1 || true
+  have west && have arm-zephyr-eabi-gcc
 }
 
 # ── Part B: workspace, first build, flash, verification ───────────────────
@@ -369,7 +370,7 @@ workspace_phase() {
 TOTAL_STAGES=6
 cd "$REPO_ROOT"
 if ! load_toolchain; then
-  warn "could not load the NCS $NCS_VERSION toolchain (west not found)."
+  warn "could not load the NCS $NCS_VERSION toolchain (west or arm-zephyr-eabi-gcc not found)."
   note "Finish Part A first: scripts/setup-wizard.sh host (steps 3-5)."
   exit 1
 fi

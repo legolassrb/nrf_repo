@@ -27,7 +27,15 @@ unset _nrf_env_src
 export NRF_REPO_ROOT NRF_NCS_VERSION
 
 # --- 1. Toolchain ----------------------------------------------------------
-if [ "${NRF_TOOLCHAIN_LOADED:-}" != "$NRF_NCS_VERSION" ] && ! command -v west >/dev/null 2>&1; then
+# Load unless this shell already has the NCS toolchain: loaded by an earlier
+# source of this file, or a `toolchain launch --shell` (its west lives under
+# .../ncs/toolchains/). A west from pip or Homebrew does not count: it comes
+# without the matching cmake and arm-zephyr-eabi-gcc.
+case "$(command -v west 2>/dev/null)" in
+  */ncs/toolchains/*) _nrf_tc_on_path=1 ;;
+  *) _nrf_tc_on_path= ;;
+esac
+if [ "${NRF_TOOLCHAIN_LOADED:-}" != "$NRF_NCS_VERSION" ] && [ -z "$_nrf_tc_on_path" ]; then
   _nrf_util="$(command -v nrfutil 2>/dev/null || true)"
   [ -z "$_nrf_util" ] && [ -x "$HOME/bin/nrfutil" ] && _nrf_util="$HOME/bin/nrfutil"
   if [ -z "$_nrf_util" ]; then
@@ -42,6 +50,7 @@ if [ "${NRF_TOOLCHAIN_LOADED:-}" != "$NRF_NCS_VERSION" ] && ! command -v west >/
   fi
   unset _nrf_util _nrf_tc_env
 fi
+unset _nrf_tc_on_path
 
 # --- 2. Workspace ----------------------------------------------------------
 export ZEPHYR_BASE="$NRF_REPO_ROOT/ncs/zephyr"    # west finds the workspace via ZEPHYR_BASE
@@ -52,10 +61,12 @@ if [ ! -d "$ZEPHYR_BASE" ]; then
   echo "env.sh: $ZEPHYR_BASE not found. Run the workspace setup first (docs/03-toolchain-setup.md, steps 8-9)." >&2
 fi
 
-if command -v west >/dev/null 2>&1; then
-  echo "nrf_repo env: toolchain $NRF_NCS_VERSION ($(command -v west))"
-else
+if ! command -v west >/dev/null 2>&1; then
   echo "env.sh: west still not on PATH; build commands will fail." >&2
+elif ! command -v arm-zephyr-eabi-gcc >/dev/null 2>&1; then
+  echo "env.sh: west found ($(command -v west)) but not the NCS toolchain; builds will fail." >&2
+else
+  echo "nrf_repo env: toolchain $NRF_NCS_VERSION ($(command -v west))"
 fi
 echo "              ZEPHYR_BASE=$ZEPHYR_BASE"
 echo "              APP_DIR=$APP_DIR"
