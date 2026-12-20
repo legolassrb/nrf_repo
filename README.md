@@ -62,6 +62,7 @@ nrf_repo/
 │   ├── env.sh                   # source in the toolchain shell: ZEPHYR_BASE, APP_DIR, SYSBUILD_DIR
 │   └── setup-wizard.sh          # interactive setup (host / workspace phases)
 ├── .claude/skills/              # Claude Code skills: nrf-develop, version (+ Matt Pocock set via symlinks)
+├── .claude/agents/              # Claude Code agents: nrf-sales (brand, sales, marketing)
 ├── .agents/skills/              # Matt Pocock skills, pinned in skills-lock.json
 ├── .gitmodules                  # ncs/nrf, shallow = true
 └── .gitignore                   # build/, /ncs/* except ncs/nrf
@@ -92,6 +93,7 @@ nrf_repo/
 ## Working with Claude Code
 
 - `nrf-develop` (`.claude/skills/nrf-develop/`) loads for build, flash and firmware work. It ends every change with a **verification gate**. Claude lists the V-checks and commands, then waits for you to reply `approved V3, V4` (or `rejected V4: …`). Until then it does not report the change as done, merge, push or tag.
+- `nrf-sales` (`.claude/agents/nrf-sales.md`) is a separate agent for branding, brochures, pitches, market research and sales strategy of the irrigation hub. For example: *"use nrf-sales to update the rival prices"*. It asks before anything is sent, published or paid.
 - The Matt Pocock skills (`tdd`, `grilling`, `diagnosing-bugs`, `code-review`, `pr`, `wizard`, …) are pinned in `skills-lock.json`. Update them with `npx skills update`.
 
 ---
