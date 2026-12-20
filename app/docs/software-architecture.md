@@ -7,29 +7,37 @@
 ## 1. Layers
 
 ```mermaid
+---
+title: "pkg [model] nrf52840_starter [Software layers]"
+---
 flowchart TB
-    subgraph APP["Application – app/src (ours)"]
+    subgraph APP["«package» app/src (ours)"]
         MAIN["main.c<br/>init · heartbeat loop · button handler"]
-        BLEC["ble.c<br/>ble_start(): beacon<br/>(built only with CONFIG_BT)"]
+        BLEC["ble.c<br/>ble_start: beacon<br/>built only with CONFIG_BT"]
     end
-    subgraph ZEPHYR["Zephyr RTOS v4.4 (NCS fork) – ncs/zephyr"]
+    subgraph ZEPHYR["«package» Zephyr RTOS v4.4, NCS fork (ncs/zephyr)"]
         K["Kernel<br/>threads, k_msleep, ISRs"]
         GPIO["GPIO API<br/>gpio_dt_spec"]
         LOG["Logging<br/>deferred mode"]
         BTH["Bluetooth host<br/>GAP, advertising"]
     end
-    subgraph NCS["nRF Connect SDK – ncs/nrf, nrfxlib"]
-        SDC["SoftDevice Controller<br/>(BLE link layer)"]
+    subgraph NCS["«package» nRF Connect SDK (ncs/nrf, nrfxlib)"]
+        SDC["SoftDevice Controller<br/>BLE link layer"]
         MPSL["MPSL<br/>radio and clock scheduling"]
     end
-    subgraph HAL["nrfx drivers + devicetree"]
+    subgraph HAL["«package» nrfx drivers + devicetree"]
         NRFX["GPIO/GPIOTE · UARTE · CLOCK · RADIO"]
     end
-    MAIN --> GPIO & LOG & K
-    MAIN -.->|CONFIG_BT| BLEC
-    BLEC --> BTH --> SDC --> MPSL
-    GPIO & LOG --> NRFX
-    SDC --> NRFX
+    MAIN -.->|"«use»"| GPIO
+    MAIN -.->|"«use»"| LOG
+    MAIN -.->|"«use»"| K
+    MAIN -.->|"«use» if CONFIG_BT"| BLEC
+    BLEC -.->|"«use»"| BTH
+    BTH -.->|"«use»"| SDC
+    SDC -.->|"«use»"| MPSL
+    GPIO -.->|"«use»"| NRFX
+    LOG -.->|"«use»"| NRFX
+    SDC -.->|"«use»"| NRFX
 ```
 
 Rules that keep these layers apart:
@@ -76,15 +84,18 @@ Why it fits together:
 ## 4. Boot and main flow
 
 ```mermaid
+---
+title: "sd [interaction] Boot [Reset to steady state]"
+---
 sequenceDiagram
-    participant HW as Reset
-    participant Z as Zephyr init
-    participant M as main()
-    participant B as ble_start()
-    participant I as Button ISR
+    participant HW as reset : SoC
+    participant Z as init : Zephyr
+    participant M as main : Thread
+    participant B as ble : BleModule
+    participant I as button : GpioteISR
     HW->>Z: clocks, MPU, stack protection
     Z->>Z: drivers by init level (GPIO, UART, clock, …)
-    Z->>Z: print "*** Booting My Application v0.1.0-<sha> ***" + NCS/Zephyr banners
+    Z->>Z: print "*** Booting My Application v0.1.0-#lt;sha#gt; ***" + NCS/Zephyr banners
     Z->>M: start main thread
     M->>M: LOG "nRF52840 starter v0.1.0 on nrf52840dk/nrf52840"
     M->>M: io_init(): check GPIO ready, configure LEDs, button IRQ on press edge
@@ -92,7 +103,7 @@ sequenceDiagram
         M-->>M: LOG_ERR "GPIO device not ready", return (LEDs stay off)
     end
     opt CONFIG_BT
-        M->>B: bt_enable(), bt_le_adv_start(NCONN)
+        M->>B: ble_start(): bt_enable(), bt_le_adv_start(NCONN)
         B-->>M: 0, or error logged ("BLE start failed"), main goes on
     end
     loop every 500 ms
@@ -113,15 +124,39 @@ Error policy as coded:
 
 ## 5. Configuration model
 
-```text
-Kconfig (what is built and how)         Devicetree (which hardware, where)
-─────────────────────────────           ─────────────────────────────────
-prj.conf              base               ncs/zephyr/boards/nordic/nrf52840dk/…   board (read-only)
-overlay-<feature>.conf feature switch    app/boards/nrf52840dk_nrf52840.overlay  our changes
-sysbuild.conf         images (MCUboot)
-VERSION               → APP_VERSION_STRING
-            ↓                                          ↓
-   build/<p>/app/zephyr/.config            build/<p>/app/zephyr/zephyr.dts      ← the truth
+```mermaid
+---
+title: "act [activity] Configure [Kconfig and devicetree to build truth]"
+---
+flowchart LR
+    I((" ")):::initial --> KC
+    I --> DT
+    subgraph KCP["«partition» Kconfig: what is built and how"]
+        PRJ["prj.conf<br/>base"]
+        OVL["overlay-#lt;feature#gt;.conf<br/>feature switch"]
+        SB["sysbuild.conf<br/>images, MCUboot"]
+        VER["VERSION<br/>→ APP_VERSION_STRING"]
+        KC("Resolve Kconfig")
+        CFG[".config<br/>build/#lt;p#gt;/app/zephyr/"]
+    end
+    subgraph DTP["«partition» Devicetree: which hardware, where"]
+        BRD["board .dts<br/>ncs/zephyr/boards/…, read-only"]
+        APPO["app/boards/nrf52840dk_nrf52840.overlay<br/>our changes"]
+        DT("Merge devicetree")
+        DTS["zephyr.dts<br/>build/#lt;p#gt;/app/zephyr/"]
+    end
+    PRJ --> KC
+    OVL --> KC
+    SB --> KC
+    VER --> KC
+    KC --> CFG
+    BRD --> DT
+    APPO --> DT
+    DT --> DTS
+    CFG --> F(((" "))):::final
+    DTS --> F
+    classDef initial fill:#000,stroke:#000
+    classDef final fill:#000,stroke:#000
 ```
 
 The files in `app/` are requests. The `.config` and `zephyr.dts` in the build folder show what the build really used. Kconfig drops a line it can't satisfy (for example a missing dependency) with only a warning, so check `.config` after a change.

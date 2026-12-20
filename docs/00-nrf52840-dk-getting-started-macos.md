@@ -63,37 +63,38 @@ The nRF52840 DK is a single-board kit for **Bluetooth LE, Bluetooth mesh, Thread
 ### 2.2 Block diagram
 
 ```mermaid
+---
+title: "ibd [block] DevSetup [Mac and nRF52840 DK]"
+---
 flowchart LR
-    subgraph PC["macOS host"]
-        WEST["west / CMake / Ninja"]
-        JLINKSW["SEGGER J-Link SW<br/>nrfutil device"]
-        TERM["Serial terminal<br/>(screen / tio)"]
+    subgraph PC["mac : MacHost"]
+        WEST["build : west, CMake, Ninja"]
+        JLINKSW["prog : J-Link SW, nrfutil device"]
+        TERM["term : SerialTerminal<br/>screen / tio"]
     end
-
-    subgraph DK["nRF52840 DK (PCA10056)"]
-        IMCU["Interface MCU<br/>SEGGER J-Link OB<br/>(USB J2)"]
-        SOC["nRF52840 SoC<br/>Cortex-M4F 64 MHz<br/>1 MB Flash / 256 KB RAM"]
-        QSPI["External QSPI flash<br/>MX25R6435F 64 Mbit"]
-        IO["4 LEDs / 4 buttons"]
-        ARD["Arduino Uno R3<br/>headers + GPIO"]
-        ANT24["2.4 GHz PCB antenna<br/>+ SWF RF connector"]
-        NFC["NFC antenna<br/>connector"]
-        NUSB["nRF USB<br/>(J3, native)"]
-        PWR["Power: USB / Li-Po /<br/>CR2032 / external"]
+    subgraph DK["dk : NRF52840_DK (PCA10056)"]
+        IMCU["probe : InterfaceMCU<br/>SEGGER J-Link OB, USB J2"]
+        SOC["soc : nRF52840<br/>Cortex-M4F 64 MHz<br/>1 MB flash / 256 KB RAM"]
+        QSPI["extFlash : QspiFlash<br/>MX25R6435F 64 Mbit"]
+        IO["ui : LedsAndButtons<br/>4 LEDs / 4 buttons"]
+        ARD["arduino : Headers<br/>Arduino Uno R3, GPIO"]
+        ANT24["antenna : PcbAntenna<br/>2.4 GHz + SWF RF connector"]
+        NFC["nfc : NfcConnector"]
+        NUSB["nrfUsb : UsbPort<br/>J3, native"]
+        PWR["power : PowerInput<br/>USB / Li-Po / CR2032 / external"]
     end
-
-    WEST -->|"hex/elf"| JLINKSW
-    JLINKSW <-->|"USB"| IMCU
-    IMCU <-->|"SWD"| SOC
-    IMCU <-->|"UART → VCOM"| SOC
-    TERM <-->|"/dev/tty.usbmodem*"| IMCU
-    SOC <--> QSPI
-    SOC <--> IO
-    SOC <--> ARD
-    SOC <--> ANT24
-    SOC <--> NFC
-    SOC <--> NUSB
-    PWR --> SOC
+    WEST -->|"«flow» image : hex/elf"| JLINKSW
+    JLINKSW ---|"usb : USB"| IMCU
+    IMCU ---|"swd : SWD"| SOC
+    IMCU ---|"uart : UART to VCOM"| SOC
+    TERM ---|"vcom : /dev/tty.usbmodem*"| IMCU
+    SOC ---|"qspi : QSPI"| QSPI
+    SOC ---|"gpio : GPIO"| IO
+    SOC ---|"gpio : GPIO"| ARD
+    SOC ---|"rf : RF"| ANT24
+    SOC ---|"nfct : NFC"| NFC
+    SOC ---|"usbd : USB"| NUSB
+    PWR -->|"«flow» supply : Power"| SOC
 ```
 
 ### 2.3 What is in the box
@@ -162,18 +163,26 @@ For low-power work, combine **SW6 = nRF ONLY**, the current-measurement header a
 ### 4.2 Decision diagram
 
 ```mermaid
+---
+title: "act [activity] ChooseSdk [SDK for a new nRF52840 project]"
+---
 flowchart TD
-    A["Start: new nRF52840 project"] --> B{"Need Nordic stacks?<br/>(Matter, Thread certified,<br/>SoftDevice Controller, ESB, NFC libs)"}
-    B -- Yes --> C["nRF Connect SDK v3.4.x LTS<br/>(Zephyr 4.4 fork)"]
-    B -- No --> D{"Need newest Zephyr<br/>features / upstreaming?"}
-    D -- Yes --> E["Upstream Zephyr 4.5<br/>(board: nrf52840dk/nrf52840)"]
-    D -- No --> F{"Long-term vanilla<br/>Zephyr baseline?"}
-    F -- "Now" --> G["Zephyr 3.7 LTS3"]
-    F -- "From 2027" --> H["Zephyr 4.6 LTS4"]
-    C --> I["Pin the version in west.yml<br/>Update only 3.4.x patches"]
-    E --> I
-    G --> I
-    H --> I
+    I((" ")):::initial --> A("Start a new<br/>nRF52840 project")
+    A --> B{"Need Nordic stacks?<br/>Matter, Thread certified,<br/>SoftDevice Controller, ESB, NFC libs"}
+    B -->|"[yes]"| C("Use nRF Connect SDK v3.4.x LTS<br/>Zephyr 4.4 fork")
+    B -->|"[no]"| D{"Need newest Zephyr<br/>features or upstreaming?"}
+    D -->|"[yes]"| E("Use upstream Zephyr 4.5<br/>board: nrf52840dk/nrf52840")
+    D -->|"[no]"| G2{"Long-term vanilla<br/>Zephyr baseline?"}
+    G2 -->|"[now]"| G("Use Zephyr 3.7 LTS3")
+    G2 -->|"[from 2027]"| H("Use Zephyr 4.6 LTS4")
+    C --> M{" "}
+    E --> M
+    G --> M
+    H --> M
+    M --> J("Pin the version in west.yml<br/>update only 3.4.x patches")
+    J --> F(((" "))):::final
+    classDef initial fill:#000,stroke:#000
+    classDef final fill:#000,stroke:#000
 ```
 
 ### 4.3 Recommendation in one sentence
@@ -183,31 +192,34 @@ flowchart TD
 ### 4.4 Software stack diagram
 
 ```mermaid
+---
+title: "pkg [model] NcsStack [nRF Connect SDK layers]"
+---
 flowchart TB
-    APP["Your application (src/main.c, prj.conf, overlays)"]
-    subgraph NCS["nRF Connect SDK v3.4.x"]
-        NRFLIB["Nordic libraries & samples<br/>(sdk-nrf)"]
-        STACKS["Protocol stacks<br/>SoftDevice Controller · Zephyr BT Host<br/>OpenThread · Matter · BT Mesh · ESB · NFC"]
-        MCUBOOT["MCUboot (sysbuild image)"]
-        subgraph ZEPHYR["Zephyr 4.4 (sdk-zephyr fork)"]
+    APP["«package» Application<br/>src/main.c, prj.conf, overlays"]
+    subgraph NCS["«package» nRF Connect SDK v3.4.x"]
+        NRFLIB["«package» Nordic libraries and samples<br/>sdk-nrf"]
+        STACKS["«package» Protocol stacks<br/>SoftDevice Controller · Zephyr BT Host<br/>OpenThread · Matter · BT Mesh · ESB · NFC"]
+        MCUBOOT["«package» MCUboot<br/>sysbuild image"]
+        subgraph ZEPHYR["«package» Zephyr 4.4 (sdk-zephyr fork)"]
             KERNEL["Kernel: threads, scheduler,<br/>sync, timers, work queues"]
             SUBSYS["Subsystems: logging, shell,<br/>settings, FS, USB, net, PM"]
-            DRIVERS["Device drivers (devicetree-based)"]
+            DRIVERS["Device drivers<br/>devicetree-based"]
         end
-        HAL["nrfx HAL + MDK"]
+        HAL["«package» nrfx HAL + MDK"]
     end
-    HW["nRF52840 SoC"]
-    APP --> NRFLIB
-    APP --> STACKS
-    APP --> SUBSYS
-    NRFLIB --> STACKS
-    STACKS --> KERNEL
-    SUBSYS --> KERNEL
-    SUBSYS --> DRIVERS
-    DRIVERS --> HAL
-    KERNEL --> HAL
-    HAL --> HW
-    MCUBOOT --> HW
+    HW["«block» nRF52840 SoC"]
+    APP -.->|"«use»"| NRFLIB
+    APP -.->|"«use»"| STACKS
+    APP -.->|"«use»"| SUBSYS
+    NRFLIB -.->|"«use»"| STACKS
+    STACKS -.->|"«use»"| KERNEL
+    SUBSYS -.->|"«use»"| KERNEL
+    SUBSYS -.->|"«use»"| DRIVERS
+    DRIVERS -.->|"«use»"| HAL
+    KERNEL -.->|"«use»"| HAL
+    HAL -.->|"«allocate»"| HW
+    MCUBOOT -.->|"«allocate»"| HW
 ```
 
 ---
@@ -219,13 +231,20 @@ Everything below happens in **Terminal** (zsh). There is no IDE requirement. If 
 ### 5.1 Setup flow
 
 ```mermaid
+---
+title: "act [activity] SetUpMac [Install steps 1 to 7]"
+---
 flowchart LR
-    S1["1. Xcode CLT<br/>+ Homebrew"] --> S2["2. SEGGER<br/>J-Link SW"]
-    S2 --> S3["3. nRF Util<br/>(nrfutil)"]
-    S3 --> S4["4. nrfutil install<br/>sdk-manager, device"]
-    S4 --> S5["5. sdk-manager install<br/>v3.4.2"]
-    S5 --> S6["6. Toolchain shell<br/>+ zephyr-env.sh"]
-    S6 --> S7["7. Build blinky<br/>west build / flash"]
+    I((" ")):::initial --> S1("1. Xcode CLT<br/>+ Homebrew")
+    S1 --> S2("2. SEGGER<br/>J-Link SW")
+    S2 --> S3("3. nRF Util<br/>nrfutil")
+    S3 --> S4("4. nrfutil install<br/>sdk-manager, device")
+    S4 --> S5("5. sdk-manager install<br/>v3.4.2")
+    S5 --> S6("6. Toolchain shell<br/>+ zephyr-env.sh")
+    S6 --> S7("7. Build blinky<br/>west build / flash")
+    S7 --> F(((" "))):::final
+    classDef initial fill:#000,stroke:#000
+    classDef final fill:#000,stroke:#000
 ```
 
 ### 5.2 Prerequisites
@@ -582,24 +601,32 @@ All commands are run **inside the toolchain shell** (section 5.6), from the proj
 ### 7.1 Build pipeline
 
 ```mermaid
+---
+title: "act [activity] Build [Inputs to a flashed board]"
+---
 flowchart LR
-    subgraph Inputs
+    I((" ")):::initial --> SYS
+    subgraph Inputs["«partition» Inputs"]
         PRJ["prj.conf<br/>+ overlay-*.conf"]
-        DTS["Board DTS<br/>+ app .overlay"]
+        DTS["board DTS<br/>+ app .overlay"]
         SRC["src/*.c<br/>CMakeLists.txt"]
         SB["sysbuild.conf"]
     end
-    SB --> SYS["Sysbuild<br/>(multi-image orchestration)"]
-    SYS --> CM["CMake configure"]
-    PRJ --> KC["Kconfig → .config<br/>autoconf.h"]
-    DTS --> DT["Devicetree → zephyr.dts<br/>devicetree_generated.h"]
-    KC --> CM
-    DT --> CM
+    SB --> SYS("Sysbuild<br/>multi-image orchestration")
+    SYS --> CM("CMake configure")
+    PRJ --> KC("Kconfig")
+    KC --> KCO[".config<br/>autoconf.h"]
+    DTS --> DT("Devicetree")
+    DT --> DTO["zephyr.dts<br/>devicetree_generated.h"]
+    KCO --> CM
+    DTO --> CM
     SRC --> CM
-    CM --> NJ["Ninja + arm-zephyr-eabi-gcc"]
-    NJ --> OUT["zephyr.elf / zephyr.hex<br/>merged.hex"]
-    OUT --> FL["west flash<br/>(nrfutil device / J-Link)"]
-    FL --> BOARD["nRF52840 DK"]
+    CM --> NJ("Compile and link<br/>Ninja + arm-zephyr-eabi-gcc")
+    NJ --> OUT["zephyr.elf / zephyr.hex<br/>merged.hex with MCUboot"]
+    OUT --> FL("west flash<br/>nrfutil device / J-Link")
+    FL --> F(((" "))):::final
+    classDef initial fill:#000,stroke:#000
+    classDef final fill:#000,stroke:#000
 ```
 
 ### 7.2 Commands
@@ -679,26 +706,31 @@ Useful extras:
 ### 7.5 Edit → build → flash loop
 
 ```mermaid
+---
+title: "sd [interaction] BuildFlashDebug [Developer loop]"
+---
 sequenceDiagram
-    actor Dev as Developer (Terminal)
-    participant W as west
-    participant B as Build system (CMake/Ninja)
-    participant J as nrfutil device / J-Link
-    participant DK as nRF52840 DK
-    participant T as tio (VCOM)
+    actor Dev as Developer
+    participant W as west : MetaTool
+    participant B as build : CMakeNinja
+    participant J as prog : JLink
+    participant DK as dk : NRF52840_DK
+    participant T as term : tio
 
     Dev->>W: west build
     W->>B: configure (Kconfig, DTS) + compile
-    B-->>W: merged.hex / zephyr.elf
+    B-->>W: zephyr.hex (merged.hex with MCUboot) / zephyr.elf
     Dev->>W: west flash
-    W->>J: program merged.hex
+    W->>J: program the hex
     J->>DK: SWD write + reset
     DK-->>T: boot banner + logs (UART 115200)
     T-->>Dev: output
-    Dev->>W: west debug (when needed)
-    W->>J: GDB server
-    J->>DK: halt / step / inspect
-    DK-->>J: registers / memory
+    opt when needed
+        Dev->>W: west debug
+        W->>J: GDB server
+        J->>DK: halt / step / inspect
+        DK-->>J: registers / memory
+    end
 ```
 
 ---
@@ -744,16 +776,19 @@ west build -b nrf52840dk/nrf52840 -p always .
 ```
 
 ```mermaid
+---
+title: "pkg [model] StarterWorkspace [west workspace]"
+---
 flowchart TB
-    subgraph WS["~/work/starter-ws (west workspace)"]
-        APPREPO["nrf52840-starter/<br/>(your repo, contains west.yml)"]
-        NRF["nrf/ (sdk-nrf @ v3.4.2)"]
-        ZEP["zephyr/ (sdk-zephyr, pinned by nrf/west.yml)"]
-        MOD["modules/ (hal_nordic, mbedtls,<br/>openthread, mcuboot, …)"]
+    subgraph WS["«package» ~/work/starter-ws (west workspace)"]
+        APPREPO["«package» nrf52840-starter/<br/>your repo, contains west.yml"]
+        NRF["«package» nrf/<br/>sdk-nrf @ v3.4.2"]
+        ZEP["«package» zephyr/<br/>sdk-zephyr, pinned by nrf/west.yml"]
+        MOD["«package» modules/<br/>hal_nordic, mbedtls, openthread, mcuboot, …"]
     end
-    APPREPO -- "west.yml imports" --> NRF
-    NRF -- "west.yml imports" --> ZEP
-    NRF -- "west.yml imports" --> MOD
+    APPREPO -.->|"«import» west.yml"| NRF
+    NRF -.->|"«import» west.yml"| ZEP
+    NRF -.->|"«import» west.yml"| MOD
 ```
 
 ### 8.3 Stability rules of thumb
@@ -798,35 +833,45 @@ flowchart TB
 Every demo below can be a new folder copied from the starter, with the same `west.yml` pin. Diagram:
 
 ```mermaid
-mindmap
-  root((nRF52840 DK demos))
-    BLE
-      Beacon (done in starter)
-      LED Button Service
-      Nordic UART Service
-      HID keyboard / mouse
-      Long Range (Coded PHY)
-    Mesh & Smart home
-      Bluetooth Mesh light + switch
-      Thread CLI network
-      Matter light bulb over Thread
-      Zigbee light + switch
-    USB
-      CDC-ACM serial
-      HID device
-      Mass storage on QSPI flash
-    Sensors & IO
-      I2C/SPI sensor → BLE
-      SAADC battery measurement
-      PDM microphone
-    Robustness
-      MCUboot + DFU over BLE (SMP)
-      Settings / NVS persistence
-      Low-power + PPK2 profiling
-    Tools
-      nRF Sniffer for BLE
-      802.15.4 sniffer
-      Thread RCP for a border router
+---
+title: "pkg [model] Demos [nRF52840 DK demo ideas]"
+---
+flowchart LR
+    subgraph D["«package» nRF52840 DK demos"]
+        subgraph BLE["«package» BLE"]
+            B1["Beacon (done in starter)"]
+            B2["LED Button Service"]
+            B3["Nordic UART Service"]
+            B4["HID keyboard / mouse"]
+            B5["Long Range (Coded PHY)"]
+        end
+        subgraph MESH["«package» Mesh and smart home"]
+            M1["Bluetooth Mesh light + switch"]
+            M2["Thread CLI network"]
+            M3["Matter light bulb over Thread"]
+            M4["Zigbee light + switch"]
+        end
+        subgraph USB["«package» USB"]
+            U1["CDC-ACM serial"]
+            U2["HID device"]
+            U3["Mass storage on QSPI flash"]
+        end
+        subgraph SIO["«package» Sensors and IO"]
+            S1["I2C/SPI sensor to BLE"]
+            S2["SAADC battery measurement"]
+            S3["PDM microphone"]
+        end
+        subgraph ROB["«package» Robustness"]
+            R1["MCUboot + DFU over BLE (SMP)"]
+            R2["Settings / NVS persistence"]
+            R3["Low-power + PPK2 profiling"]
+        end
+        subgraph TOOLS["«package» Tools"]
+            T1["nRF Sniffer for BLE"]
+            T2["802.15.4 sniffer"]
+            T3["Thread RCP for a border router"]
+        end
+    end
 ```
 
 Suggested order: **starter → LED Button Service → settings/NVS → MCUboot + DFU → Thread/Matter**.

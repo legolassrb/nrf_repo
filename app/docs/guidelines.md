@@ -9,13 +9,21 @@
 ## 1. The workflow in one picture
 
 ```mermaid
+---
+title: "act [activity] ChangeFirmware [From branch to main]"
+---
 flowchart LR
-    A["Branch<br/>&lt;type&gt;/&lt;topic&gt;"] --> B["Change<br/>right file, § 2"]
-    B --> C["Build<br/>affected presets<br/>0 warnings"]
-    C --> D["Check<br/>.config · zephyr.dts<br/>FLASH/RAM"]
-    D --> E["Verify<br/>V-checks on the DK<br/>(human)"]
-    E -->|approved V…| F["Commit · PR<br/>rebase + fast-forward"]
-    E -->|rejected V…| B
+    I((" ")):::initial --> A("Branch<br/>#lt;type#gt;/#lt;topic#gt;")
+    A --> B("Change<br/>right file, § 2")
+    B --> C("Build<br/>affected presets<br/>0 warnings")
+    C --> D("Check<br/>.config · zephyr.dts<br/>FLASH/RAM")
+    D --> E("Verify<br/>V-checks on the DK<br/>human")
+    E --> Q{"Owner reply?"}
+    Q -->|"[approved V…]"| G("Commit · PR<br/>rebase + fast-forward")
+    Q -->|"[rejected V…]"| B
+    G --> F(((" "))):::final
+    classDef initial fill:#000,stroke:#000
+    classDef final fill:#000,stroke:#000
 ```
 
 A change is done when the owner replies `approved V…` for every V-check it needs. A clean build alone does not make it done.
@@ -34,7 +42,7 @@ A change is done when the owner replies `approved V…` for every V-check it nee
 | Change the firmware version | `app/VERSION`, only in a release merge request | Edit it in a feature branch |
 | Change the SDK | Submodule bump on a `build/ncs-*` branch ([docs/03 § 5](../../docs/03-toolchain-setup.md#5-updating-the-sdk-34x-patch-releases)) | `west update` to another revision by hand |
 
-A change to commands, presets or procedures also updates docs/03, docs/04 and the README in the same branch.
+A change to commands, presets or procedures also updates docs/03, docs/04 and the README in the same branch. A change to a module, pin, preset or thread also updates the [system](system-architecture.md) and [software](software-architecture.md) architecture. Every diagram is a SysML view drawn in Mermaid, following [docs/05](../../docs/05-sysml-diagrams.md).
 
 ---
 
