@@ -106,8 +106,9 @@ tio -b 115200 "$(ls /dev/tty.usbmodem* | head -n1)"    # press RESET on the DK; 
 - `nrfutil device list` shows one J-Link device. Flashing ends without errors.
 - After RESET the console shows:
   ```text
-  *** Booting nRF Connect SDK v3.4.2-… ***
-  *** Using Zephyr OS v4.4.… ***
+  *** Booting My Application v0.1.0-<git sha> ***
+  *** Using nRF Connect SDK v3.4.2-f0b8ad4c7377 ***
+  *** Using Zephyr OS v4.4.2-… ***
   [00:00:00.0xx,xxx] <inf> app: nRF52840 starter v0.1.0 on nrf52840dk/nrf52840
   ```
 - **LED1** blinks (500 ms on / 500 ms off).
