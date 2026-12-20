@@ -56,6 +56,7 @@ nrf_repo/
 │   ├── 09-smart-irrigation-hub-requirements-review.md   # irrigation hub: conflicts and gaps
 │   ├── 10-smart-irrigation-hub-market-analysis.md   # irrigation hub: rivals, prices, position
 │   └── irrigation-hub/                           # pitch (PDF) and renders
+├── phone-app/                   # irrigation hub: phone app design, renders and rules (no code yet)
 ├── scripts/
 │   ├── env.sh                   # source in any terminal: loads toolchain, sets ZEPHYR_BASE, APP_DIR, SYSBUILD_DIR
 │   └── setup-wizard.sh          # interactive setup (host / workspace phases)
@@ -86,6 +87,7 @@ nrf_repo/
 | [08 – Irrigation hub decomposition](docs/08-smart-irrigation-hub-requirement-decomposition.md) | Requirements split over hub, nodes, probe, app, Home Assistant and installation, with trace |
 | [09 – Irrigation hub requirements review](docs/09-smart-irrigation-hub-requirements-review.md) | Conflicts between requirements, and what is missing |
 | [10 – Irrigation hub market analysis](docs/10-smart-irrigation-hub-market-analysis.md) | Similar products, prices, gaps and possible routes |
+| [Phone app design](phone-app/README.md) | Irrigation hub: all app screens, decisions, colours, open questions |
 
 ## Working with Claude Code
 
