@@ -126,7 +126,7 @@ If your `nrfutil sdk-manager` does not accept that (check `nrfutil sdk-manager t
 nrfutil sdk-manager install v3.4.2
 ```
 
-**Check:** `nrfutil sdk-manager list` shows a v3.4.2 toolchain. Toolchains live in `/opt/nordic/ncs/toolchains`.
+**Check:** `nrfutil sdk-manager toolchain list` shows v3.4.2 (`nrfutil sdk-manager list` lists SDKs and prints "No SDKs installed": the SDK is the `ncs/` submodule). Toolchains live in `/opt/nordic/ncs/toolchains`.
 
 ### Step 6 – Clone the repository with the SDK submodule
 
@@ -224,7 +224,7 @@ Then go through [04 – Verification](04-verification.md) (V1–V8).
 ## 4. Daily use
 
 ```bash
-cd ~/Documents/nrf_repo && source scripts/env.sh    # any new terminal: toolchain + repo env
+cd ~/path/to/nrf_repo && source scripts/env.sh    # any new terminal: toolchain + repo env
 ```
 
 | Task | CMake presets (primary) | west |
