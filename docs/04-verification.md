@@ -37,14 +37,14 @@ uname -m
 JLinkExe -CommanderScript /dev/null | head -n 3
 nrfutil --version
 nrfutil list
-nrfutil sdk-manager list
+nrfutil sdk-manager toolchain list
 source scripts/env.sh
 west --version
 cmake --version
 arm-zephyr-eabi-gcc --version | head -n 1
 ```
 
-**Expected:** `arm64`. J-Link ≥ V9.82. `nrfutil list` contains `sdk-manager` and `device`. sdk-manager lists a v3.4.2 toolchain. After `source scripts/env.sh`: west 1.5.0, CMake 4.2.1, `arm-zephyr-eabi-gcc` from Zephyr SDK 1.0.1.
+**Expected:** `arm64`. J-Link ≥ V9.82. `nrfutil list` contains `sdk-manager` and `device`. `sdk-manager toolchain list` shows v3.4.2 (plain `sdk-manager list` prints "No SDKs installed": the SDK is the `ncs/` submodule). After `source scripts/env.sh`: west 1.5.0, CMake 4.2.1, `arm-zephyr-eabi-gcc` from Zephyr SDK 1.0.1.
 
 - [ ] **V1 pass**
 

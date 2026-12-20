@@ -318,9 +318,9 @@ fi
 pause "Press Enter for step 5"
 
 stage "Step 5 · NCS toolchain $NCS_VERSION"
-if grep -q "$NCS_VERSION" <<<"$(nrfutil sdk-manager list 2>/dev/null || true)"; then
-  ok "sdk-manager already lists $NCS_VERSION"
-  nrfutil sdk-manager list 2>/dev/null || true
+if grep -q "$NCS_VERSION" <<<"$(nrfutil sdk-manager toolchain list 2>/dev/null || true)"; then
+  ok "toolchain already installed: $NCS_VERSION"
+  nrfutil sdk-manager toolchain list 2>/dev/null || true
 else
   say "Only the toolchain is needed; the SDK comes from the ncs/nrf submodule."
   note "This downloads ~1-2 GB into /opt/nordic/ncs/toolchains."

@@ -284,7 +284,7 @@ nrfutil list                  # verify
 ```bash
 nrfutil sdk-manager search              # list available SDK versions
 nrfutil sdk-manager install v3.4.2      # installs SDK + matching toolchain
-nrfutil sdk-manager list                # verify what is installed
+nrfutil sdk-manager toolchain list      # verify the toolchain is installed
 ```
 
 On macOS the SDK goes to **`/opt/nordic/ncs/v3.4.2`** and the toolchains to **`/opt/nordic/ncs/toolchains`**. These paths are fixed.
