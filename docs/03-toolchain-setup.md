@@ -24,19 +24,22 @@
 The repository is its own **west workspace**. The SDK is pinned by a **git submodule**, and west fetches everything else.
 
 ```mermaid
+---
+title: "pkg [model] nrf_repo [Repository and west workspace]"
+---
 flowchart TB
-    subgraph REPO["nrf_repo (git)"]
-        APP["app/ – our firmware"]
-        subgraph NCS["ncs/ – west workspace top dir"]
-            NRF["ncs/nrf – sdk-nrf<br/><b>git submodule @ v3.4.2</b><br/>(west manifest repository)"]
-            WEST[".west/ (west config)"]
-            ZEP["ncs/zephyr (sdk-zephyr)"]
-            MOD["ncs/modules/…, ncs/nrfxlib,<br/>ncs/bootloader/mcuboot, …"]
+    subgraph REPO["«package» nrf_repo (git)"]
+        APP["«package» app/<br/>our firmware"]
+        subgraph NCS["«package» ncs/ (west workspace top dir)"]
+            NRF["«package» ncs/nrf: sdk-nrf<br/><b>git submodule @ v3.4.2</b><br/>west manifest repository"]
+            WEST[".west/<br/>west config"]
+            ZEP["«package» ncs/zephyr<br/>sdk-zephyr"]
+            MOD["«package» ncs/modules/…, ncs/nrfxlib,<br/>ncs/bootloader/mcuboot, …"]
         end
     end
-    NRF -- "west.yml pins" --> ZEP
-    NRF -- "west.yml pins" --> MOD
-    APP -- "built against" --> ZEP
+    NRF -.->|"«import» west.yml pins"| ZEP
+    NRF -.->|"«import» west.yml pins"| MOD
+    APP -.->|"«use» built against"| ZEP
 ```
 
 | Piece | Who manages it | Committed to git? |

@@ -9,22 +9,25 @@
 ## 1. Context
 
 ```mermaid
+---
+title: "ibd [block] StarterSystem [Connections]"
+---
 flowchart LR
-    DEV["Developer Mac<br/>west, cmake, nrfutil, tio"]
-    subgraph DK["nRF52840 DK (PCA10056)"]
-        JL["Interface MCU<br/>J-Link OB<br/>(USB J2)"]
-        SOC["nRF52840 SoC<br/>Cortex-M4F 64 MHz<br/>1 MB flash · 256 KB RAM"]
-        IO["LED1 · LED2<br/>Button 1"]
-        ANT["PCB antenna<br/>2.4 GHz"]
+    DEV["mac : DeveloperMac<br/>west · cmake · nrfutil · tio"]
+    subgraph DK["dk : NRF52840_DK (PCA10056)"]
+        JL["probe : InterfaceMCU<br/>J-Link OB, USB J2"]
+        SOC["soc : nRF52840<br/>Cortex-M4F 64 MHz<br/>1 MB flash · 256 KB RAM"]
+        IO["ui : LedsAndButtons<br/>LED1 · LED2 · Button 1"]
+        ANT["antenna : PcbAntenna<br/>2.4 GHz"]
     end
-    PHONE["Phone<br/>nRF Connect for Mobile"]
+    PHONE["phone : Phone<br/>nRF Connect for Mobile"]
 
-    DEV <-->|"USB: SWD flash/debug<br/>+ virtual COM port<br/>+ RTT over SWD"| JL
-    JL <-->|"SWD"| SOC
-    JL <-->|"UART0 115200 8N1"| SOC
-    SOC --- IO
-    SOC --- ANT
-    ANT -. "BLE advertising<br/>(ble preset only)" .-> PHONE
+    DEV ---|"usb : USB<br/>SWD · VCOM · RTT"| JL
+    JL ---|"swd : SWD<br/>flash, debug, RTT"| SOC
+    JL ---|"uart0 : UART<br/>115200 8N1"| SOC
+    SOC ---|"gpio : GPIO<br/>P0.13 · P0.14 · P0.11"| IO
+    SOC ---|"rf : RF"| ANT
+    ANT -.->|"«flow» advertising : BLE<br/>ble preset only"| PHONE
 ```
 
 The DK has two MCUs. The **interface MCU** (J-Link OB) sits between the Mac and the nRF52840. It does three things over one USB cable:
@@ -58,17 +61,43 @@ The DK board files name these, not the firmware. The firmware asks for the alias
 
 MCUboot is off (`sysbuild.conf`), so this is a **single image**: the app starts at flash address 0x0 and uses the whole chip. There are no partitions yet.
 
-```text
-Flash 1 MB  0x0000_0000 ┌────────────────────────────┐
-                        │ app (zephyr.hex)           │ plain 49 KB · rtt 50 KB · ble 120 KB
-                        ├────────────────────────────┤
-                        │ free                       │
-            0x0010_0000 └────────────────────────────┘
-RAM 256 KB  0x2000_0000 ┌────────────────────────────┐
-                        │ data, bss, stacks, heap    │ plain 11 KB · rtt 12 KB · ble 24 KB
-                        ├────────────────────────────┤
-                        │ free                       │
-            0x2004_0000 └────────────────────────────┘
+```mermaid
+---
+title: "bdd [block] nRF52840 [Memory, single image]"
+---
+classDiagram
+    class nRF52840 {
+        <<block>>
+    }
+    class Flash {
+        <<block>>
+        +base = 0x0000_0000
+        +size = 1 MB
+    }
+    class RAM {
+        <<block>>
+        +base = 0x2000_0000
+        +size = 256 KB
+    }
+    class AppImage {
+        <<block>>
+        +start = 0x0000_0000
+        +file = zephyr.hex
+        +sizePlain = 49 KB
+        +sizeRtt = 50 KB
+        +sizeBle = 120 KB
+    }
+    class AppData {
+        <<block>>
+        +contents = data, bss, stacks, heap
+        +sizePlain = 11 KB
+        +sizeRtt = 12 KB
+        +sizeBle = 24 KB
+    }
+    nRF52840 *-- Flash : flash
+    nRF52840 *-- RAM : ram
+    Flash *-- AppImage : app
+    RAM *-- AppData : appData
 ```
 
 Baseline from the V3 run on 2026-12-20 (bytes):
@@ -88,11 +117,37 @@ Compare every build with this table and note the difference in the merge request
 One source tree builds three variants. Each preset is the base `prj.conf` plus at most one overlay:
 
 ```mermaid
-flowchart TB
-    BASE["prj.conf<br/>GPIO · logging · UART console<br/>asserts · stack protection"]
-    BASE --> PLAIN["plain<br/>logs → UART0"]
-    BASE --> BLE["ble<br/>+ overlay-ble.conf<br/>logs → UART0, + BLE beacon"]
-    BASE --> RTT["rtt<br/>+ overlay-rtt.conf<br/>logs → RTT, UART console off"]
+---
+title: "bdd [package] app [Build configurations]"
+---
+classDiagram
+    class StarterFirmware {
+        <<block>>
+        +kconfig = prj.conf
+        +features = GPIO, logging, asserts, stack protection
+        +console = UART0
+    }
+    class plain {
+        <<block>>
+        +overlay = none
+        +logs = UART0
+    }
+    class ble {
+        <<block>>
+        +overlay = overlay-ble.conf
+        +logs = UART0
+        +bluetooth = broadcaster
+        +deviceName = nRF52840-Starter
+    }
+    class rtt {
+        <<block>>
+        +overlay = overlay-rtt.conf
+        +logs = RTT over SWD
+        +uartConsole = off
+    }
+    StarterFirmware <|-- plain
+    StarterFirmware <|-- ble
+    StarterFirmware <|-- rtt
 ```
 
 | Preset | Adds | Where to look at it |
@@ -108,11 +163,19 @@ The presets live in `app/CMakePresets.json` and build to `build/<preset>/`.
 ## 5. Build and delivery
 
 ```mermaid
+---
+title: "act [activity] BuildAndFlash [From source to the chip]"
+---
 flowchart LR
-    SRC["app/<br/>src, conf, overlay"] --> SYS["Zephyr sysbuild<br/>(ncs/zephyr/share/sysbuild)"]
-    NCS["ncs/nrf v3.4.2<br/>(submodule, west manifest)<br/>+ zephyr, modules"] --> SYS
-    SYS --> HEX["build/&lt;preset&gt;/app/zephyr/zephyr.hex"]
-    HEX -->|"west flash (J-Link, SWD)"| SOC["nRF52840"]
+    I((" ")):::initial --> CFG
+    SRC["app/ : Source<br/>src, conf, overlay"] --> CFG
+    NCS["ncs/ : SDK v3.4.2<br/>nrf submodule, zephyr, modules"] --> CFG
+    CFG("Configure<br/>sysbuild, cmake --preset") --> BLD("Build<br/>cmake --build")
+    BLD --> HEX["zephyr.hex : Image<br/>build/#lt;preset#gt;/app/zephyr/"]
+    HEX --> FL("Flash<br/>west flash, J-Link SWD")
+    FL --> F(((" "))):::final
+    classDef initial fill:#000,stroke:#000
+    classDef final fill:#000,stroke:#000
 ```
 
 - The toolchain (cmake, ninja, `arm-zephyr-eabi-gcc`, west) comes from the NCS v3.4.2 toolchain bundle. `scripts/env.sh` loads it.

@@ -39,11 +39,18 @@ Key characteristics:
 - **Vendor SDKs build on it:** Nordic's **nRF Connect SDK** is a downstream distribution of Zephyr. Others do the same, e.g. NXP's MCUXpresso SDK with Zephyr.
 
 ```mermaid
+---
+title: "pkg [model] ZephyrFamily [Upstream, fork and SDKs]"
+---
 flowchart LR
-    UP["Upstream Zephyr<br/>(zephyrproject-rtos/zephyr)"] -->|"fork + Nordic patches"| SZ["sdk-zephyr<br/>(Nordic fork)"]
-    SZ --> NCS["nRF Connect SDK<br/>(sdk-nrf + modules)"]
-    UP --> OTHER["Other vendor SDKs /<br/>products"]
-    NCS -->|"upstream contributions"| UP
+    UP["«package» Upstream Zephyr<br/>zephyrproject-rtos/zephyr"]
+    SZ["«package» sdk-zephyr<br/>Nordic fork"]
+    NCS["«package» nRF Connect SDK<br/>sdk-nrf + modules"]
+    OTHER["«package» Other vendor SDKs<br/>and products"]
+    SZ -.->|"«fork» + Nordic patches"| UP
+    NCS -.->|"«import»"| SZ
+    OTHER -.->|"«import»"| UP
+    NCS -.->|"«contribute» upstream"| UP
 ```
 
 ---
@@ -64,18 +71,16 @@ flowchart LR
 - Regular releases are maintained for about **one year**, and LTS releases for **five years** (security and bug fixes, no new features).
 - Each release ships **release notes** plus a **migration guide**. Reading the migration guide is mandatory when you upgrade, because APIs do change.
 
-```mermaid
-gantt
-    title Zephyr release support windows (approx.)
-    dateFormat  YYYY-MM-DD
-    axisFormat  %Y
-    section LTS
-    3.7 LTS3            :active, 2024-07-26, 2029-07-27
-    4.6 LTS4 (planned)  :        2027-04-15, 2032-04-15
-    section Stable
-    4.4 (NCS 3.4 base)  :        2026-04-14, 2027-04-12
-    4.5 latest          :active, 2026-10-28, 2027-10-28
-```
+**Support windows (approx.)**
+
+SysML has no timeline diagram, so the windows are a table:
+
+| Release | Line | Supported from | Supported until | Status (Dec 2026) |
+|---|---|---|---|---|
+| 3.7 LTS3 | LTS | 2024-07-26 | 2029-07-27 | active |
+| 4.6 LTS4 | LTS | 2027-04-15 (planned) | 2032-04-15 | planned |
+| 4.4 (NCS 3.4 base) | stable | 2026-04-14 | 2027-04-12 | maintained |
+| 4.5 | stable | 2026-10-28 | 2027-10-28 | latest |
 
 ### 2.2 nRF Connect SDK vs. upstream Zephyr
 
@@ -96,52 +101,55 @@ gantt
 ## 3. Architecture
 
 ```mermaid
+---
+title: "pkg [model] Zephyr [Architecture layers]"
+---
 flowchart TB
-    subgraph APP["Application"]
+    subgraph APP["«package» Application"]
         A1["main.c / threads / work items"]
     end
-    subgraph SUB["OS services & subsystems"]
-        BT["Bluetooth<br/>(host + controller)"]
-        NET["Networking<br/>(IP, OpenThread, 802.15.4, sockets)"]
+    subgraph SUB["«package» OS services and subsystems"]
+        BT["Bluetooth<br/>host + controller"]
+        NET["Networking<br/>IP, OpenThread, 802.15.4, sockets"]
         USB["USB device / host"]
-        FS["File systems<br/>(LittleFS, FAT) / NVS / ZMS"]
+        FS["File systems<br/>LittleFS, FAT / NVS / ZMS"]
         SET["Settings"]
         LOG["Logging"]
         SH["Shell"]
         PM["Power management"]
         MGMT["MCUmgr / DFU"]
-        ZBUS["Zbus (message bus)"]
+        ZBUS["Zbus message bus"]
         SENS["Sensor API"]
     end
-    subgraph KER["Kernel"]
-        SCHED["Scheduler & threads"]
+    subgraph KER["«package» Kernel"]
+        SCHED["Scheduler and threads"]
         SYNC["Semaphores, mutexes,<br/>queues, events, pipes"]
         TIME["Timers / timeouts / tickless"]
         MEM["Heaps, slabs, memory domains (userspace)"]
         ISR["Interrupt handling"]
     end
-    subgraph DRV["Device driver model"]
+    subgraph DRV["«package» Device driver model"]
         API["Generic APIs: GPIO, UART, SPI, I2C,<br/>ADC, PWM, flash, counter, …"]
-        IMPL["Vendor drivers (nrfx-based on Nordic)"]
+        IMPL["Vendor drivers<br/>nrfx-based on Nordic"]
     end
-    subgraph ARCH["Architecture & SoC layer"]
+    subgraph ARCH["«package» Architecture and SoC layer"]
         CPU["arch/arm (Cortex-M4F)"]
         SOC["soc/nordic/nrf52"]
         BOARD["boards/nordic/nrf52840dk"]
     end
-    HW["Hardware"]
+    HW["«block» Hardware"]
 
-    APP --> SUB
-    APP --> KER
-    APP --> API
-    SUB --> KER
-    SUB --> API
-    API --> IMPL
-    IMPL --> SOC
-    KER --> CPU
-    CPU --> HW
-    SOC --> HW
-    BOARD -.->|"devicetree + Kconfig defaults"| DRV
+    APP -.->|"«use»"| SUB
+    APP -.->|"«use»"| KER
+    APP -.->|"«use»"| API
+    SUB -.->|"«use»"| KER
+    SUB -.->|"«use»"| API
+    IMPL -.->|"«realize»"| API
+    IMPL -.->|"«use»"| SOC
+    KER -.->|"«use»"| CPU
+    CPU -.->|"«allocate»"| HW
+    SOC -.->|"«allocate»"| HW
+    BOARD -.->|"«configure» devicetree + Kconfig defaults"| DRV
 ```
 
 Key ideas:
@@ -155,14 +163,21 @@ Key ideas:
 ## 4. The four pillars: west, CMake, Kconfig, Devicetree
 
 ```mermaid
+---
+title: "act [activity] ZephyrBuild [What each tool does]"
+---
 flowchart LR
-    WEST["west<br/>meta-tool:<br/>repos + build/flash/debug"] --> CMAKE["CMake<br/>build orchestration"]
-    CMAKE --> KCONFIG["Kconfig<br/>WHAT software is built<br/>(prj.conf → .config)"]
-    CMAKE --> DTS["Devicetree<br/>WHAT hardware exists<br/>(.dts/.overlay → zephyr.dts)"]
+    I((" ")):::initial --> WEST("west<br/>repos + build/flash/debug")
+    WEST --> CMAKE("CMake<br/>orchestrate the build")
+    CMAKE --> KCONFIG("Kconfig<br/>WHAT software is built<br/>prj.conf to .config")
+    CMAKE --> DTS("Devicetree<br/>WHAT hardware exists<br/>.dts/.overlay to zephyr.dts")
     KCONFIG --> GEN["Generated headers<br/>autoconf.h<br/>devicetree_generated.h"]
     DTS --> GEN
-    GEN --> CC["Compiler / linker"]
+    GEN --> CC("Compile and link")
     CC --> IMG["zephyr.elf / .hex"]
+    IMG --> F(((" "))):::final
+    classDef initial fill:#000,stroke:#000
+    classDef final fill:#000,stroke:#000
 ```
 
 ### 4.1 west
@@ -250,15 +265,18 @@ K_THREAD_DEFINE(sensor_tid, STACK_SIZE, sensor_thread, NULL, NULL, NULL,
 ```
 
 ```mermaid
+---
+title: "stm [state machine] Thread [Zephyr thread states]"
+---
 stateDiagram-v2
-    [*] --> Ready: created / started
-    Ready --> Running: scheduler picks highest priority
-    Running --> Ready: preempted / k_yield()
-    Running --> Pending: waits on sem, mutex, queue, k_sleep()
-    Pending --> Ready: object signalled / timeout
+    [*] --> Ready: k_thread_create / start
+    Ready --> Running: [highest priority ready] / scheduler switches in
+    Running --> Ready: preempted, k_yield()
+    Running --> Pending: wait on sem, mutex, queue, k_sleep()
+    Pending --> Ready: object signalled, timeout
     Running --> Suspended: k_thread_suspend()
     Suspended --> Ready: k_thread_resume()
-    Running --> [*]: returns / k_thread_abort()
+    Running --> [*]: entry returns, k_thread_abort()
 ```
 
 ### 5.2 Kernel objects at a glance
@@ -279,11 +297,14 @@ stateDiagram-v2
 ### 5.3 Interrupts → threads pattern
 
 ```mermaid
+---
+title: "sd [interaction] IrqToThread [Deferring work out of an ISR]"
+---
 sequenceDiagram
-    participant HW as Peripheral IRQ
-    participant ISR as ISR / GPIO callback
-    participant WQ as System work queue
-    participant T as App thread
+    participant HW as irq : Peripheral
+    participant ISR as isr : GpioCallback
+    participant WQ as sysworkq : WorkQueue
+    participant T as app : Thread
 
     HW->>ISR: interrupt
     ISR->>WQ: k_work_submit(&work)
@@ -326,39 +347,49 @@ Rule: **keep ISRs short.** No blocking calls and no logging floods in ISR contex
 ### 6.1 Possibility map
 
 ```mermaid
-mindmap
-  root((Zephyr on nRF52840))
-    Connectivity
-      BLE peripheral/central
-      BT Mesh
-      Thread / OpenThread
-      Matter over Thread
-      802.15.4 raw
-      USB device
-    Data & storage
-      Settings
-      NVS / ZMS
-      LittleFS on QSPI
-    Reliability
-      MCUboot
-      MCUmgr OTA
-      Watchdog
-      Core dump
-    Developer tools
-      Shell
-      Logging RTT/UART
-      Tracing
-      native_sim
-      Ztest + Twister
-    Peripherals
-      GPIO / Input
-      I2C / SPI sensors
-      ADC / PWM
-      PDM / I2S audio
-    Low power
-      Tickless idle
-      Device runtime PM
-      System OFF + wakeup
+---
+title: "pkg [model] ZephyrOnNrf52840 [Feature areas]"
+---
+flowchart LR
+    subgraph Z["«package» Zephyr on nRF52840"]
+        subgraph CON["«package» Connectivity"]
+            C1["BLE peripheral/central"]
+            C2["BT Mesh"]
+            C3["Thread / OpenThread"]
+            C4["Matter over Thread"]
+            C5["802.15.4 raw"]
+            C6["USB device"]
+        end
+        subgraph DAT["«package» Data and storage"]
+            D1["Settings"]
+            D2["NVS / ZMS"]
+            D3["LittleFS on QSPI"]
+        end
+        subgraph REL["«package» Reliability"]
+            R1["MCUboot"]
+            R2["MCUmgr OTA"]
+            R3["Watchdog"]
+            R4["Core dump"]
+        end
+        subgraph DEV["«package» Developer tools"]
+            T1["Shell"]
+            T2["Logging RTT/UART"]
+            T3["Tracing"]
+            T4["native_sim"]
+            T5["Ztest + Twister"]
+        end
+        subgraph PER["«package» Peripherals"]
+            P1["GPIO / Input"]
+            P2["I2C / SPI sensors"]
+            P3["ADC / PWM"]
+            P4["PDM / I2S audio"]
+        end
+        subgraph LP["«package» Low power"]
+            L1["Tickless idle"]
+            L2["Device runtime PM"]
+            L3["System OFF + wakeup"]
+        end
+    end
 ```
 
 ---
@@ -400,16 +431,26 @@ These are the things that typically cost newcomers hours.
 ### 7.4 Debugging decision tree
 
 ```mermaid
+---
+title: "act [activity] Troubleshoot [Something does not work]"
+---
 flowchart TD
-    P["Something doesn't work"] --> Q1{"Does it build?"}
-    Q1 -- No --> B1{"Error mentions<br/>__device_dts_ord / DT_ macro?"}
-    B1 -- Yes --> F1["Check zephyr.dts: node status = okay,<br/>labels/aliases, driver Kconfig enabled"]
-    B1 -- No --> F2["Check .config for dropped symbols,<br/>do pristine build (-p always)"]
-    Q1 -- Yes --> Q2{"Any console output?"}
-    Q2 -- No --> F3["Check tty / baud / UART vs RTT backend,<br/>CONFIG_LOG_MODE_IMMEDIATE, west debug"]
-    Q2 -- Yes --> Q3{"Crash / fault dump?"}
-    Q3 -- Yes --> F4["addr2line on PC, raise stack sizes,<br/>enable thread analyzer & HW stack protection"]
-    Q3 -- No --> F5["Feature silent: verify .config,<br/>check return codes, enable debug log level for module"]
+    I((" ")):::initial --> Q1{"Does it build?"}
+    Q1 -->|"[no]"| B1{"Error mentions<br/>__device_dts_ord / DT_ macro?"}
+    B1 -->|"[yes]"| F1("Check zephyr.dts: node status = okay,<br/>labels/aliases, driver Kconfig enabled")
+    B1 -->|"[no]"| F2("Check .config for dropped symbols,<br/>pristine build: -p always")
+    Q1 -->|"[yes]"| Q2{"Any console output?"}
+    Q2 -->|"[no]"| F3("Check tty / baud / UART vs RTT backend,<br/>CONFIG_LOG_MODE_IMMEDIATE, west debug")
+    Q2 -->|"[yes]"| Q3{"Crash or fault dump?"}
+    Q3 -->|"[yes]"| F4("addr2line on PC, raise stack sizes,<br/>thread analyzer and HW stack protection")
+    Q3 -->|"[no]"| F5("Feature silent: verify .config,<br/>check return codes, debug log level for the module")
+    F1 --> F(((" "))):::final
+    F2 --> F
+    F3 --> F
+    F4 --> F
+    F5 --> F
+    classDef initial fill:#000,stroke:#000
+    classDef final fill:#000,stroke:#000
 ```
 
 ---
@@ -473,26 +514,20 @@ west twister -T zephyr/samples/hello_world -p native_sim
 | Vendor backing | Very broad (Nordic, NXP, ST, Intel, Google, Meta, …) | Very broad | Broad (historically Microsoft/Express Logic) | Sony, Xiaomi, others | Academic + industry | Community | Nordic only | None anymore |
 | Best for | Connected products, multi-protocol, long-lived codebases | Simple RTOS needs, maximum portability, AWS IoT | Certified / deterministic systems | Linux-like apps, POSIX portability, drones (PX4) | Research, low-power IoT | Safety-by-language, modern async firmware | Tiny, single-purpose legacy designs | ❌ New projects |
 
-### 9.2 Positioning diagram
+### 9.2 Positioning
 
-```mermaid
-quadrantChart
-    title Embedded OS positioning (qualitative)
-    x-axis "Kernel only" --> "Full ecosystem (drivers, stacks, tools)"
-    y-axis "Gentle learning curve" --> "Steep learning curve"
-    quadrant-1 "Powerful but demanding"
-    quadrant-2 "Specialist tools"
-    quadrant-3 "Simple & minimal"
-    quadrant-4 "Productive platforms"
-    Zephyr: [0.88, 0.80]
-    NuttX: [0.70, 0.55]
-    "Embassy Rust": [0.55, 0.78]
-    RIOT: [0.60, 0.50]
-    ThreadX: [0.50, 0.42]
-    FreeRTOS: [0.22, 0.20]
-    "Bare metal": [0.08, 0.35]
-    "Mbed OS (EOL)": [0.65, 0.22]
-```
+SysML has no positioning chart, so the qualitative scores are a table. Ecosystem runs from 0 (kernel only) to 1 (full ecosystem: drivers, stacks, tools). Learning curve runs from 0 (gentle) to 1 (steep).
+
+| OS | Ecosystem | Learning curve | Position |
+|---|---|---|---|
+| Zephyr | 0.88 | 0.80 | Powerful but demanding |
+| NuttX | 0.70 | 0.55 | Powerful but demanding |
+| Embassy (Rust) | 0.55 | 0.78 | Powerful but demanding |
+| RIOT | 0.60 | 0.50 | Productive platform (on the line) |
+| Mbed OS (EOL) | 0.65 | 0.22 | Productive platform |
+| ThreadX | 0.50 | 0.42 | Between simple and productive |
+| FreeRTOS | 0.22 | 0.20 | Simple and minimal |
+| Bare metal | 0.08 | 0.35 | Simple and minimal |
 
 ### 9.3 Head-to-head notes
 
@@ -529,18 +564,29 @@ quadrantChart
 ### 9.4 Selection flow
 
 ```mermaid
+---
+title: "act [activity] ChooseOs [OS for an MCU project]"
+---
 flowchart TD
-    S["Choose an OS for an MCU project"] --> N{"Nordic nRF chip +<br/>BLE / Thread / Matter?"}
-    N -- Yes --> Z["Zephyr via nRF Connect SDK"]
-    N -- No --> C{"Functional safety<br/>certification required now?"}
-    C -- Yes --> T["SafeRTOS / ThreadX (certified)<br/>or commercial RTOS"]
-    C -- No --> R{"Team is Rust-first?"}
-    R -- Yes --> E["Embassy"]
-    R -- No --> P{"Need POSIX / Unix<br/>software portability?"}
-    P -- Yes --> X["NuttX"]
-    P -- No --> K{"Just a small kernel,<br/>vendor HAL is enough?"}
-    K -- Yes --> F["FreeRTOS"]
-    K -- No --> Z2["Zephyr (upstream or vendor SDK)"]
+    I((" ")):::initial --> N{"Nordic nRF chip +<br/>BLE / Thread / Matter?"}
+    N -->|"[yes]"| Z("Use Zephyr via nRF Connect SDK")
+    N -->|"[no]"| C{"Functional safety<br/>certification required now?"}
+    C -->|"[yes]"| T("Use SafeRTOS / ThreadX (certified)<br/>or a commercial RTOS")
+    C -->|"[no]"| R{"Team is Rust-first?"}
+    R -->|"[yes]"| E("Use Embassy")
+    R -->|"[no]"| P{"Need POSIX / Unix<br/>software portability?"}
+    P -->|"[yes]"| X("Use NuttX")
+    P -->|"[no]"| K{"Just a small kernel,<br/>vendor HAL is enough?"}
+    K -->|"[yes]"| FR("Use FreeRTOS")
+    K -->|"[no]"| Z2("Use Zephyr, upstream or vendor SDK")
+    Z --> F(((" "))):::final
+    T --> F
+    E --> F
+    X --> F
+    FR --> F
+    Z2 --> F
+    classDef initial fill:#000,stroke:#000
+    classDef final fill:#000,stroke:#000
 ```
 
 ---
