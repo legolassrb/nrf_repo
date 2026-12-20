@@ -46,7 +46,7 @@ Use `--fresh` after touching the board, overlays, `sysbuild.conf`, presets or th
 ### 4. Verification gate
 
 1. Map the change to V-checks using the table in [docs/04 → Which checks a change needs](../../../docs/04-verification.md#how-to-use-this-checklist).
-2. Send the user the gate message (format below): which checks, the exact commands, what they should see, and the build results you already have.
+2. Send the user the gate message (format below): which checks, the exact commands, what they should see, and the build results you already have. Tag every check that needs the DK (V4–V7) with `[manual HW verification needed]`.
 3. **Stop and wait for the user's reply.** Until it arrives, report the work as "built, awaiting verification". Commits stay on the feature branch. Merging to `main`, pushing, opening or merging a pull request, and tagging all wait for approval.
 4. On `approved V…` covering every listed check: report done and continue with what the user asked next (merge, push, release).
 5. On `rejected V…: <observation>`: treat it as a bug report. Diagnose (the `diagnosing-bugs` skill for anything not obvious), fix, rebuild, and gate again with the checks that failed plus any the fix touches.
@@ -61,7 +61,7 @@ Change: <one line>
 Builds (mine): plain ✅ FLASH x/RAM y · ble ✅ … · rtt ✅ …   ← or "not run: no toolchain in this session"
 
 V3: <commands> → expect <…>
-V4: `west flash -d build/plain`, then `tio -b 115200 /dev/tty.usbmodem…` → expect <LED/console behaviour>
+V4 [manual HW verification needed]: `west flash -d build/plain`, then `tio -b 115200 /dev/tty.usbmodem…` → expect <LED/console behaviour>
 
 Reply `approved V3, V4` or `rejected V4: <what you saw>`.
 ```

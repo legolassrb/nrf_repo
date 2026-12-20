@@ -30,7 +30,7 @@ Commands assume the repo root, and (from V2 on) a terminal where `source scripts
 
 ---
 
-## V1 – Host tools and toolchain
+## V1 – Host tools and toolchain [manual, no HW]
 
 ```bash
 uname -m
@@ -48,7 +48,7 @@ arm-zephyr-eabi-gcc --version | head -n 1
 
 - [ ] **V1 pass**
 
-## V2 – Submodule and west workspace
+## V2 – Submodule and west workspace [manual, no HW]
 
 ```bash
 git submodule status
@@ -69,7 +69,7 @@ git status --short                         # repo root
 
 - [ ] **V2 pass**
 
-## V3 – Builds (all three configurations, both front ends)
+## V3 – Builds (all three configurations, both front ends) [manual, no HW]
 
 ```bash
 for p in plain ble rtt; do
@@ -91,7 +91,7 @@ ls build/{plain,ble,rtt,west-plain}/app/zephyr/zephyr.hex   # single image (MCUb
 
 - [ ] **V3 pass** · plain FLASH ____ RAM ____ · ble FLASH ____ RAM ____ · rtt FLASH ____ RAM ____
 
-## V4 – Flash and run (plain, UART console)
+## V4 – Flash and run (plain, UART console) [manual HW verification needed]
 
 Hardware: DK on **J2**, power **ON**.
 
@@ -117,7 +117,7 @@ tio -b 115200 "$(ls /dev/tty.usbmodem* | head -n1)"    # press RESET on the DK; 
 
 - [ ] **V4 pass**
 
-## V5 – RTT logging (rtt preset)
+## V5 – RTT logging (rtt preset) [manual HW verification needed]
 
 ```bash
 west flash -d build/rtt
@@ -132,7 +132,7 @@ Use **one** J-Link tool at a time. Do not run `west rtt` alongside JLinkExe, JLi
 
 - [ ] **V5 pass**
 
-## V6 – BLE advertising (ble preset)
+## V6 – BLE advertising (ble preset) [manual HW verification needed]
 
 ```bash
 west flash -d build/ble
@@ -143,7 +143,7 @@ tio -b 115200 "$(ls /dev/tty.usbmodem* | head -n1)"
 
 - [ ] **V6 pass**
 
-## V7 – Recovery and re-flash
+## V7 – Recovery and re-flash [manual HW verification needed]
 
 ```bash
 nrfutil device recover            # full erase, clears APPROTECT
@@ -154,7 +154,7 @@ west flash -d build/plain
 
 - [ ] **V7 pass**
 
-## V8 – Claude Code skills
+## V8 – Claude Code skills [manual, no HW]
 
 In a **new** Claude Code session opened in `nrf_repo`:
 
@@ -181,10 +181,10 @@ Copy into the merge request description (or a commit note) and fill in:
 | V1 toolchain | ✅ / ❌ / n/a | |
 | V2 workspace | | |
 | V3 builds    | | plain F/R: … · ble F/R: … · rtt F/R: … |
-| V4 flash+run | | |
-| V5 RTT       | | |
-| V6 BLE       | | |
-| V7 recovery  | | |
+| V4 flash+run [HW] | | |
+| V5 RTT [HW]       | | |
+| V6 BLE [HW]       | | |
+| V7 recovery [HW]  | | |
 | V8 skills    | | |
 
 Approval: approved V… by <name>
