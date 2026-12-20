@@ -60,6 +60,7 @@ nrf_repo/
 ├── scripts/
 │   ├── env.sh                   # source in any terminal: loads toolchain, sets ZEPHYR_BASE, APP_DIR, SYSBUILD_DIR
 │   └── setup-wizard.sh          # interactive setup (host / workspace phases)
+├── .claude/agents/              # Claude Code agents: nrf-app (phone app design)
 ├── .claude/skills/              # Claude Code skills: nrf-develop, version (+ Matt Pocock set via symlinks)
 ├── .agents/skills/              # Matt Pocock skills, pinned in skills-lock.json
 ├── .gitmodules                  # ncs/nrf, shallow = true
