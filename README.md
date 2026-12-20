@@ -29,6 +29,8 @@ Presets: `plain` (UART console), `ble` (+ BLE advertising), `rtt` (logs over RTT
 nrf_repo/
 ├── README.md                    # this file: overview, structure, versioning rules
 ├── app/                         # the firmware (a Zephyr application)
+│   ├── README.md                # walkthrough of every file in app/
+│   ├── docs/                    # system + software architecture, development guidelines
 │   ├── CMakeLists.txt
 │   ├── CMakePresets.json        # presets plain / ble / rtt → build/<preset>/
 │   ├── VERSION                  # firmware SemVer → APP_VERSION_STRING
@@ -78,6 +80,10 @@ nrf_repo/
 
 | Doc | Read it for |
 |---|---|
+| [app/README.md](app/README.md) | Walkthrough of the firmware: what each file in `app/` does, expected behaviour |
+| [app/docs/system-architecture.md](app/docs/system-architecture.md) | Board, pins, interfaces, memory, presets, build flow |
+| [app/docs/software-architecture.md](app/docs/software-architecture.md) | Layers, modules, threads, boot flow, error handling, known gaps |
+| [app/docs/guidelines.md](app/docs/guidelines.md) | How to change the firmware: where things go, conventions, build, verify, merge |
 | [03 – Toolchain setup](docs/03-toolchain-setup.md) | Setting up a Mac, how the submodule and west fit together, daily commands, SDK updates, troubleshooting |
 | [04 – Verification](docs/04-verification.md) | Checks V1–V8 and the approval rule |
 | [00 – nRF52840 DK getting started](docs/00-nrf52840-dk-getting-started-macos.md) | Board details, why NCS 3.4.x, generic macOS flow |
