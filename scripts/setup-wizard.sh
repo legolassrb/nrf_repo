@@ -415,7 +415,9 @@ for p in "${presets[@]}"; do
     warn "preset $p failed"; SKIPPED+=("fix build of preset $p (see $SETUP_DOC §6)")
   fi
 done
-[[ -f build/plain/merged.hex ]] || fail_and_stop "build/plain/merged.hex missing." "step 10"
+# Single-image build (MCUboot off): app/zephyr/zephyr.hex. merged.hex appears only with MCUboot.
+[[ -f build/plain/app/zephyr/zephyr.hex || -f build/plain/merged.hex ]] \
+  || fail_and_stop "no flashable hex in build/plain (expected build/plain/app/zephyr/zephyr.hex)." "step 10"
 pause "Press Enter for step 11"
 
 stage "Step 11 · Connect the DK, flash, console"
@@ -444,7 +446,7 @@ if confirm "Run the V1-V3 commands now?"; then
   (cd ncs && west list nrf zephyr) || true
   printf '  git status --short: %s\n' "$( [[ -z "$(git status --short)" ]] && echo clean || echo NOT CLEAN)"
   printf '\n  %sV3%s (built this run: %s)\n' "$BOLD" "$RESET" "${built[*]:-none}"
-  ls -l build/*/merged.hex 2>/dev/null || true
+  ls -l build/*/app/zephyr/zephyr.hex build/*/merged.hex 2>/dev/null || true
   # ${built[@]+...}: an empty array under set -u aborts macOS's bash 3.2
   for p in ${built[@]+"${built[@]}"}; do
     grep -E '^CONFIG_(BT|USE_SEGGER_RTT|UART_CONSOLE)=y' "build/$p/app/zephyr/.config" | sed "s/^/    $p: /" || true

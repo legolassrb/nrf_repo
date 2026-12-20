@@ -194,7 +194,7 @@ cmake --build build/plain
 west build -b nrf52840dk/nrf52840 -d build/plain -p always app
 ```
 
-**Check:** the build ends with a memory-usage table and `build/plain/merged.hex` exists.
+**Check:** the build ends with a memory-usage table and `build/plain/app/zephyr/zephyr.hex` exists. With MCUboot off (our default) there is a single image, so sysbuild produces no `build/plain/merged.hex`. That file appears only once a bootloader is enabled in `sysbuild.conf`.
 
 ### Step 11 – Connect the DK, flash, open the console
 

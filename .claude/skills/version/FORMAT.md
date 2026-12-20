@@ -159,7 +159,7 @@ The first release from the starter milestone is `v0.1.0`.
 V1–V7 approved by <name> on <date> on PCA10056 rev <x.y.z> (merge request <link>).
 
 ## Flashing
-`west flash -d build/plain` from a checkout of this tag (docs/03), or program `merged.hex` with `nrfutil device program`.
+`west flash -d build/plain` from a checkout of this tag (docs/03), or program `build/plain/app/zephyr/zephyr.hex` (`merged.hex` once MCUboot is enabled) with `nrfutil device program`.
 
 ## Known issues
 - … or "None known."

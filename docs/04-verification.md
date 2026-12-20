@@ -84,10 +84,10 @@ grep -E '^CONFIG_BT=y'               build/ble/app/zephyr/.config
 grep -E '^CONFIG_USE_SEGGER_RTT=y'   build/rtt/app/zephyr/.config
 grep -E '^CONFIG_UART_CONSOLE=y'     build/plain/app/zephyr/.config
 grep -E 'SB_CONFIG_BOOTLOADER_MCUBOOT' build/plain/zephyr/.config   # sysbuild-level Kconfig
-ls build/{plain,ble,rtt,west-plain}/merged.hex
+ls build/{plain,ble,rtt,west-plain}/app/zephyr/zephyr.hex   # single image (MCUboot off): no merged.hex
 ```
 
-**Expected:** no `FAIL` lines and **no compiler warnings** in the output. The three app `grep`s print their line. The sysbuild one prints `# SB_CONFIG_BOOTLOADER_MCUBOOT is not set` (MCUboot off). Four `merged.hex` files exist. Write down the FLASH and RAM usage from the memory table of each build in the record. They are the baseline for later changes.
+**Expected:** no `FAIL` lines and **no compiler warnings** in the output. The three app `grep`s print their line. The sysbuild one prints `# SB_CONFIG_BOOTLOADER_MCUBOOT is not set` (MCUboot off). Four `zephyr.hex` files exist. Write down the FLASH and RAM usage from the memory table of each build in the record. They are the baseline for later changes.
 
 - [ ] **V3 pass** · plain FLASH ____ RAM ____ · ble FLASH ____ RAM ____ · rtt FLASH ____ RAM ____
 
