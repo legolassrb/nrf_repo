@@ -121,15 +121,14 @@ tio -b 115200 "$(ls /dev/tty.usbmodem* | head -n1)"    # press RESET on the DK; 
 
 ```bash
 west flash -d build/rtt
-# Terminal A: connect J-Link to the target
-JLinkExe -Device NRF52840_XXAA -If SWD -Speed 4000 -AutoConnect 1
-# Terminal B: read RTT channel 0
-JLinkRTTClient
+west rtt -d build/rtt -r jlink      # starts J-Link GDB server + RTT server and prints RTT here; Ctrl-C quits
 ```
 
-(Or use the `JLinkRTTViewer` GUI: device `NRF52840_XXAA`, SWD, 4000 kHz.)
+Press RESET, then button 1 a few times.
 
-**Expected:** the boot line `nRF52840 starter v0.1.0 …` and the button logs appear in **JLinkRTTClient**. The UART console (`tio`) shows **no** log output. LED behaviour is the same as V4.
+**Expected:** the banner, `<inf> app: nRF52840 starter v0.1.0 …` and one `<inf> app: Button 1 pressed` per press appear in the `west rtt` terminal. Banners from earlier boots may also appear first (they were still in the RTT buffer). The UART console (`tio`) shows **no** log output. LED behaviour is the same as V4.
+
+Use **one** J-Link tool at a time. Do not run `west rtt` alongside JLinkExe, JLinkRTTClient or JLinkRTTViewer. If output stops while the LEDs still run, close all J-Link tools, power-cycle the DK (SW8 off/on), and start `west rtt` again. This is needed in particular after J-Link updated the probe firmware. Observed on 2026-12-20: a JLinkExe + JLinkRTTClient session showed only the first boot.
 
 - [ ] **V5 pass**
 

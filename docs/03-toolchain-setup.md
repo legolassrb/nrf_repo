@@ -236,6 +236,7 @@ cd ~/Documents/nrf_repo && source scripts/env.sh    # any new terminal: toolchai
 | Erase + flash | `west flash -d build/<p> --erase` | same |
 | Recover protected chip | `nrfutil device recover` | `west flash -d build/<p> --recover` |
 | Debug | `west debug -d build/<p>` | same |
+| RTT log (rtt preset) | `west rtt -d build/rtt -r jlink` | same |
 | menuconfig (app image) | use west → | `west build -d build/<p> -t menuconfig` |
 | Final Kconfig | `build/<p>/app/zephyr/.config` | same |
 | Final devicetree | `build/<p>/app/zephyr/zephyr.dts` | same |
