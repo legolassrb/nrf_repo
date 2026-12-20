@@ -52,6 +52,7 @@ nrf_repo/
 │   ├── 02-nrf52840-dk-board-bringup.md           # board bring-up
 │   ├── 03-toolchain-setup.md                     # THIS repo: setup, daily commands, SDK updates
 │   ├── 04-verification.md                        # V1–V8 checks + approval rule
+│   ├── 05-sysml-diagrams.md                      # diagram rules: SysML views drawn in Mermaid
 │   ├── 06-smart-irrigation-hub-requirements.md   # irrigation hub: what it must do
 │   ├── 07-smart-irrigation-hub-architecture.md   # irrigation hub: top-level design
 │   ├── 08-smart-irrigation-hub-requirement-decomposition.md   # irrigation hub: requirements per part
@@ -86,6 +87,7 @@ nrf_repo/
 | [app/docs/guidelines.md](app/docs/guidelines.md) | How to change the firmware: where things go, conventions, build, verify, merge |
 | [03 – Toolchain setup](docs/03-toolchain-setup.md) | Setting up a Mac, how the submodule and west fit together, daily commands, SDK updates, troubleshooting |
 | [04 – Verification](docs/04-verification.md) | Checks V1–V8 and the approval rule |
+| [05 – SysML diagram conventions](docs/05-sysml-diagrams.md) | How every diagram is drawn: SysML kinds (bdd, ibd, pkg, act, sd, stm, req) in Mermaid |
 | [00 – nRF52840 DK getting started](docs/00-nrf52840-dk-getting-started-macos.md) | Board details, why NCS 3.4.x, generic macOS flow |
 | [01 – Zephyr OS](docs/01-zephyr-os-getting-started.md) | Zephyr concepts and comparison |
 | [02 – Board bring-up](docs/02-nrf52840-dk-board-bringup.md) | Bring-up procedure for the DK |
