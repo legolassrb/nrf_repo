@@ -51,7 +51,13 @@ nrf_repo/
 │   ├── 01-zephyr-os-getting-started.md           # Zephyr concepts
 │   ├── 02-nrf52840-dk-board-bringup.md           # board bring-up
 │   ├── 03-toolchain-setup.md                     # THIS repo: setup, daily commands, SDK updates
-│   └── 04-verification.md                        # V1–V8 checks + approval rule
+│   ├── 04-verification.md                        # V1–V8 checks + approval rule
+│   ├── 06-smart-irrigation-hub-requirements.md   # irrigation hub: what it must do
+│   ├── 07-smart-irrigation-hub-architecture.md   # irrigation hub: top-level design
+│   ├── 08-smart-irrigation-hub-requirement-decomposition.md   # irrigation hub: requirements per part
+│   ├── 09-smart-irrigation-hub-requirements-review.md   # irrigation hub: conflicts and gaps
+│   ├── 10-smart-irrigation-hub-market-analysis.md   # irrigation hub: rivals, prices, position
+│   └── irrigation-hub/                           # pitch (PDF) and renders
 ├── scripts/
 │   ├── env.sh                   # source in the toolchain shell: ZEPHYR_BASE, APP_DIR, SYSBUILD_DIR
 │   └── setup-wizard.sh          # interactive setup (host / workspace phases)
@@ -77,6 +83,11 @@ nrf_repo/
 | [00 – nRF52840 DK getting started](docs/00-nrf52840-dk-getting-started-macos.md) | Board details, why NCS 3.4.x, generic macOS flow |
 | [01 – Zephyr OS](docs/01-zephyr-os-getting-started.md) | Zephyr concepts and comparison |
 | [02 – Board bring-up](docs/02-nrf52840-dk-board-bringup.md) | Bring-up procedure for the DK |
+| [06 – Irrigation hub requirements](docs/06-smart-irrigation-hub-requirements.md) | What the smart irrigation hub must do, and the test for each point |
+| [07 – Irrigation hub architecture](docs/07-smart-irrigation-hub-architecture.md) | Top-level design: hub, nodes, soil probe, safety, evaluation, build order |
+| [08 – Irrigation hub decomposition](docs/08-smart-irrigation-hub-requirement-decomposition.md) | Requirements split over hub, nodes, probe, app, Home Assistant and installation, with trace |
+| [09 – Irrigation hub requirements review](docs/09-smart-irrigation-hub-requirements-review.md) | Conflicts between requirements, and what is missing |
+| [10 – Irrigation hub market analysis](docs/10-smart-irrigation-hub-market-analysis.md) | Similar products, prices, gaps and possible routes |
 
 ## Working with Claude Code
 
