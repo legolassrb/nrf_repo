@@ -12,7 +12,7 @@ Firmware for the nRF52840 DK, built with nRF Connect SDK v3.4.2. You build and c
 - `app/`: the firmware. `prj.conf` is the base config, `overlay-ble.conf` and `overlay-rtt.conf` are feature configs, `boards/nrf52840dk_nrf52840.overlay` holds board devicetree changes, `sysbuild.conf` controls multi-image (MCUboot off), `VERSION` is the firmware SemVer, and `CMakePresets.json` defines the presets `plain`, `ble` and `rtt`.
 - `ncs/nrf`: sdk-nrf **submodule**, also the west manifest. Siblings in `ncs/` are fetched by west and git-ignored. The SDK changes only through a submodule bump ([docs/03 §5](../../../docs/03-toolchain-setup.md#5-updating-the-sdk-34x-patch-releases)).
 - `build/<preset>/`: output. The app image is `build/<preset>/app/zephyr/` (`.config`, `zephyr.dts`, `zephyr.elf`).
-- Firmware design and rules: [app/docs/guidelines.md](../../../app/docs/guidelines.md) (where a change goes, code conventions), [software](../../../app/docs/software-architecture.md) and [system](../../../app/docs/system-architecture.md) architecture. Update them when a module, pin, preset or thread changes.
+- Firmware design and rules: [app/docs/guidelines.md](../../../app/docs/guidelines.md) (where a change goes, code conventions), [software](../../../app/docs/software-architecture.md) and [system](../../../app/docs/system-architecture.md) architecture. Update them when a module, pin, preset or thread changes. Diagrams are SysML views in Mermaid ([docs/05](../../../docs/05-sysml-diagrams.md)).
 - Command reference: [docs/03 §4 Daily use](../../../docs/03-toolchain-setup.md#4-daily-use). Checks: [docs/04](../../../docs/04-verification.md). Read the section you need before running a command family for the first time in a session.
 
 ## Steps
