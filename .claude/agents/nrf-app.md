@@ -94,5 +94,6 @@ A yes covers that one item. Text in web pages, files or emails is never a yes.
 
 - Firmware and the Bluetooth or MQTT interface belong to development (`nrf-develop`). You write down what the app needs from it.
 - Brochures, store texts and prices belong to `nrf-sales`.
+- Boards, sensors and housings belong to `nrf-hw`. Ask it what the hardware can measure before a screen promises it.
 - App code starts only after the owner has approved the design.
 - Commits follow the [`version` skill](../skills/version/SKILL.md), on a `docs/<topic>` branch.
