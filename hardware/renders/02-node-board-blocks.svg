@@ -1,0 +1,235 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1180" width="1800" height="1180">
+<defs>
+<marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10292B"/></marker>
+<marker id="a-water" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E9BC0"/></marker>
+<marker id="a-dawn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B8660B"/></marker>
+<marker id="a-sig" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3E4C59"/></marker>
+<marker id="a-ana" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7B4FA0"/></marker>
+<marker id="a-stop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B3261E"/></marker>
+<marker id="a-leaf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2C7A4B"/></marker>
+</defs>
+<rect width="1800" height="1180" fill="#F3F8F5"/>
+<text x="40" y="46" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="800" fill="#10292B" text-anchor="start">DWL-NODE rev A – one board, three builds</text>
+<text x="40" y="70" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">Z = zone node · M = main valve node (no stake) · P = soil probe (adds RS-485 and 5 V, no valve). Board 80 × 50 mm, 4 layers, 1.6 mm.</text>
+<rect x="30" y="90" width="1740" height="1060" rx="16" fill="#FBFDFC" stroke="#2C7A4B" stroke-width="1.6"/>
+<text x="46" y="114" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#2C7A4B" text-anchor="start">«block» DWL-NODE  (inside the IP66 box; the battery bay is a separate sealed compartment)</text>
+<rect x="60" y="140" width="250" height="110" rx="10" fill="#FFFFFF" stroke="#B8660B" stroke-width="2"/>
+<rect x="60" y="140" width="6" height="110" rx="3" fill="#B8660B"/>
+<text x="300" y="162" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" fill="#4C6361" text-anchor="end">J101</text>
+<text x="76" y="162" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">BT1 battery bay</text>
+<text x="76" y="183" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">2 × AA, alkaline or lithium</text>
+<text x="76" y="200" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">1.8 … 3.6 V (fresh Li: 3.7 V)</text>
+<text x="76" y="217" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">spring contacts, sealed lid</text>
+<rect x="60" y="290" width="250" height="96" rx="10" fill="#FFFFFF" stroke="#B8660B" stroke-width="2"/>
+<rect x="60" y="290" width="6" height="96" rx="3" fill="#B8660B"/>
+<text x="300" y="312" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" fill="#4C6361" text-anchor="end">Q101</text>
+<text x="76" y="312" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Reverse-cell guard</text>
+<text x="76" y="333" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">Q101 DMG2305UX P-MOSFET</text>
+<text x="76" y="350" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">ideal-diode style, 50 mΩ</text>
+<text x="76" y="367" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">cells in wrong: no harm</text>
+<rect x="60" y="430" width="250" height="128" rx="10" fill="#FFFFFF" stroke="#B8660B" stroke-width="2"/>
+<rect x="60" y="430" width="6" height="128" rx="3" fill="#B8660B"/>
+<text x="300" y="452" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" fill="#4C6361" text-anchor="end">U101</text>
+<text x="76" y="452" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Buck-boost 3.0 V</text>
+<text x="76" y="473" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">U101 TI TPS63900</text>
+<text x="76" y="490" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">75 nA quiescent</text>
+<text x="76" y="507" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">input current limit 50 mA</text>
+<text x="76" y="524" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">VSYS 1.8–5.5 V → V3 = 3.0 V</text>
+<rect x="60" y="600" width="250" height="128" rx="10" fill="#FFFFFF" stroke="#B8660B" stroke-width="2"/>
+<rect x="60" y="600" width="6" height="128" rx="3" fill="#B8660B"/>
+<text x="300" y="622" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" fill="#4C6361" text-anchor="end">U102</text>
+<text x="76" y="622" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Hold-up path</text>
+<text x="76" y="643" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">U102 TPS70930 LDO from VRES</text>
+<text x="76" y="660" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">D101 BAT54C OR into VSYS</text>
+<text x="76" y="677" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">MCU keeps running from the</text>
+<text x="76" y="694" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">reserve when cells are pulled</text>
+<rect x="60" y="770" width="250" height="110" rx="10" fill="#FFFFFF" stroke="#7B4FA0" stroke-width="2"/>
+<rect x="60" y="770" width="6" height="110" rx="3" fill="#7B4FA0"/>
+<text x="300" y="792" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" fill="#4C6361" text-anchor="end">Q102</text>
+<text x="76" y="792" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Cell monitor</text>
+<text x="76" y="813" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">R101/R102 1 M / 1 M, Q102 switch</text>
+<text x="76" y="830" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">→ VBAT_SENSE (AIN3)</text>
+<text x="76" y="847" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">+ LPCOMP: cells gone → close</text>
+<rect x="560" y="140" width="420" height="460" rx="10" fill="#FFFFFF" stroke="#2C7A4B" stroke-width="2"/>
+<rect x="560" y="140" width="6" height="460" rx="3" fill="#2C7A4B"/>
+<text x="970" y="162" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" fill="#4C6361" text-anchor="end">U201</text>
+<text x="576" y="162" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">MCU + radio</text>
+<text x="576" y="183" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="12" font-weight="600" fill="#2C7A4B" text-anchor="start">nRF52840 module</text>
+<text x="576" y="200" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">U201 Raytac MDBT50Q-1MV2</text>
+<text x="576" y="217" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">nRF52840, 1 MB flash, 256 KB RAM</text>
+<text x="576" y="234" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">+8 dBm, BLE 5 Coded PHY (−103 dBm)</text>
+<text x="576" y="251" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">chip antenna at the board edge</text>
+<text x="576" y="268" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">  → variant M may fit MDBT50Q-U1MV2</text>
+<text x="576" y="285" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">     (same footprint, u.FL antenna)</text>
+<text x="576" y="302" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">Y201 32.768 kHz crystal (low-power timing)</text>
+<text x="576" y="319" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">DC/DC on (REG1), runs from V3 = 3.0 V</text>
+<text x="576" y="336" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start"></text>
+<text x="576" y="353" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">SAADC: wetness, NTC, VRES, VBAT, coil I</text>
+<text x="576" y="370" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">GPIOTE + PPI + TIMER: flow pulses</text>
+<text x="576" y="387" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">  counted with the CPU asleep</text>
+<text x="576" y="404" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">TWIM0: SHT40 + expansion</text>
+<text x="576" y="421" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">UARTE1: RS-485 (P) or console pads</text>
+<path d="M900,140 L900,112" fill="none" stroke="#10292B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="910" y="120" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#4C6361" text-anchor="start">chip antenna + keep-out, all layers</text>
+<rect x="1280" y="140" width="450" height="110" rx="10" fill="#FFFFFF" stroke="#7B4FA0" stroke-width="2"/>
+<rect x="1280" y="140" width="6" height="110" rx="3" fill="#7B4FA0"/>
+<text x="1720" y="162" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" fill="#4C6361" text-anchor="end">U401</text>
+<text x="1296" y="162" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Air temperature + humidity</text>
+<text x="1296" y="183" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">U401 Sensirion SHT40, I²C 0x44</text>
+<text x="1296" y="200" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">next to the vent membrane: frost (NOD-9)</text>
+<text x="1296" y="217" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">and condensation inside the box</text>
+<rect x="1280" y="280" width="450" height="128" rx="10" fill="#FFFFFF" stroke="#7B4FA0" stroke-width="2"/>
+<rect x="1280" y="280" width="6" height="128" rx="3" fill="#7B4FA0"/>
+<text x="1720" y="302" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" fill="#4C6361" text-anchor="end">J401  [Z]</text>
+<text x="1296" y="302" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Wetness stake input  ·  J401 M8 4-pin</text>
+<text x="1296" y="323" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">DWL-STAKE board in the stake (separate PCB)</text>
+<text x="1296" y="340" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">capacitive, 1 MHz oscillator + peak detector</text>
+<text x="1296" y="357" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">+ 10 k NTC soil temperature</text>
+<text x="1296" y="374" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">VSTK switched on 5 ms per reading (Q401)</text>
+<rect x="1280" y="438" width="450" height="110" rx="10" fill="#FFFFFF" stroke="#7B4FA0" stroke-width="2"/>
+<rect x="1280" y="438" width="6" height="110" rx="3" fill="#7B4FA0"/>
+<text x="1720" y="460" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" fill="#4C6361" text-anchor="end">J402  [Z M]</text>
+<text x="1296" y="460" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Flow meter input  ·  J402 M8 4-pin</text>
+<text x="1296" y="481" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">reed-contact pulse meter, needs no power</text>
+<text x="1296" y="498" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">1 MΩ pull-up, RC 1 ms, ESD (U402)</text>
+<text x="1296" y="515" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">pins 3/4: VSW + spare for a powered sensor later</text>
+<rect x="1280" y="578" width="450" height="96" rx="10" fill="#FFFFFF" stroke="#3E4C59" stroke-width="2"/>
+<rect x="1280" y="578" width="6" height="96" rx="3" fill="#3E4C59"/>
+<text x="1720" y="600" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" fill="#4C6361" text-anchor="end">J403</text>
+<text x="1296" y="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Expansion  ·  J403 1.27 mm 8-pin</text>
+<text x="1296" y="621" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">I²C, 2 × GPIO, 1 × AIN, VSW, V3, GND</text>
+<text x="1296" y="638" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">room for a pressure sensor or rain gauge</text>
+<rect x="1280" y="704" width="450" height="96" rx="10" fill="#FFFFFF" stroke="#3E4C59" stroke-width="2"/>
+<rect x="1280" y="704" width="6" height="96" rx="3" fill="#3E4C59"/>
+<text x="1720" y="726" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" fill="#4C6361" text-anchor="end">SW401</text>
+<text x="1296" y="726" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">User interface</text>
+<text x="1296" y="747" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">SW401 button: pair (5 s) / water 5 min (G1)</text>
+<text x="1296" y="764" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">D401 bi-colour LED behind a light pipe</text>
+<rect x="1280" y="830" width="450" height="96" rx="10" fill="#FFFFFF" stroke="#3E4C59" stroke-width="2"/>
+<rect x="1280" y="830" width="6" height="96" rx="3" fill="#3E4C59"/>
+<text x="1720" y="852" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" fill="#4C6361" text-anchor="end">J201</text>
+<text x="1296" y="852" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Service</text>
+<text x="1296" y="873" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">J201 Tag-Connect TC2030 SWD (no part fitted)</text>
+<text x="1296" y="890" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">TP: V3, VSYS, VRES, VBAT, TX, RX, OUT1, OUT2</text>
+<rect x="400" y="640" width="250" height="128" rx="10" fill="#FFFFFF" stroke="#B3261E" stroke-width="2"/>
+<rect x="400" y="640" width="6" height="128" rx="3" fill="#B3261E"/>
+<text x="640" y="662" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" fill="#4C6361" text-anchor="end">U301  [Z M]</text>
+<text x="416" y="662" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">9 V charger</text>
+<text x="416" y="683" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">U301 TI TPS61040 boost</text>
+<text x="416" y="700" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">from VBAT, EN by GPIO</text>
+<text x="416" y="717" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">VRES set to 9.0 V</text>
+<text x="416" y="734" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">filled right before watering</text>
+<rect x="690" y="640" width="250" height="128" rx="10" fill="#FFFFFF" stroke="#B3261E" stroke-width="2"/>
+<rect x="690" y="640" width="6" height="128" rx="3" fill="#B3261E"/>
+<text x="930" y="662" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" fill="#4C6361" text-anchor="end">C301  [Z M]</text>
+<text x="706" y="662" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Energy reserve</text>
+<text x="706" y="683" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">C301–C304 4 × 1 F 2.7 V EDLC</text>
+<text x="706" y="700" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">in series = 0.25 F, 10.8 V</text>
+<text x="706" y="717" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">R301–R304 balancing</text>
+<text x="706" y="734" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">VRES_SENSE divider (AIN2)</text>
+<rect x="980" y="640" width="250" height="128" rx="10" fill="#FFFFFF" stroke="#B3261E" stroke-width="2"/>
+<rect x="980" y="640" width="6" height="128" rx="3" fill="#B3261E"/>
+<text x="1220" y="662" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" fill="#4C6361" text-anchor="end">U302  [Z M]</text>
+<text x="996" y="662" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">H-bridge</text>
+<text x="996" y="683" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">U302 TI DRV8876</text>
+<text x="996" y="700" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">4.5–37 V, 3.5 A peak</text>
+<text x="996" y="717" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">sleep 0.75 µA</text>
+<text x="996" y="734" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">IPROPI → coil current (AIN4)</text>
+<rect x="980" y="830" width="250" height="110" rx="10" fill="#FFFFFF" stroke="#B3261E" stroke-width="2"/>
+<rect x="980" y="830" width="6" height="110" rx="3" fill="#B3261E"/>
+<text x="1220" y="852" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" fill="#4C6361" text-anchor="end">J301  [Z M]</text>
+<text x="996" y="852" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Valve output · J301</text>
+<text x="996" y="873" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">2-pin pluggable, 2.5 mm²</text>
+<text x="996" y="890" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">D301 SMAJ12CA surge TVS</text>
+<text x="996" y="907" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">Hunter 458200: 4.8 Ω, 6–9 V</text>
+<rect x="400" y="830" width="530" height="110" rx="10" fill="#FFFFFF" stroke="#E07B39" stroke-width="2"/>
+<rect x="400" y="830" width="6" height="110" rx="3" fill="#E07B39"/>
+<text x="920" y="852" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" fill="#4C6361" text-anchor="end">U501/U502  [P]</text>
+<text x="416" y="852" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Probe option  [P only, not fitted on Z and M]</text>
+<text x="416" y="873" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">U501 TI TPS61023 boost, 5 V for the sensor while measuring</text>
+<text x="416" y="890" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">U502 TI THVD1410 RS-485, J501 4-pin to SEN0604 (VCC, GND, A, B)</text>
+<path d="M185,250 L185,290" fill="none" stroke="#B8660B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-dawn)"/>
+<rect x="153.6" y="262.0" width="62.8" height="17" rx="4" fill="#F3F8F5" opacity="0.94"/>
+<text x="185" y="273" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="500" fill="#B8660B" text-anchor="middle">VBAT_RAW</text>
+<path d="M185,386 L185,430" fill="none" stroke="#B8660B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-dawn)"/>
+<rect x="166.8" y="400.0" width="36.4" height="17" rx="4" fill="#F3F8F5" opacity="0.94"/>
+<text x="185" y="411" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="500" fill="#B8660B" text-anchor="middle">VSYS</text>
+<path d="M310,500 L560,500" fill="none" stroke="#B8660B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-dawn)"/>
+<rect x="402.0" y="482.0" width="76.0" height="17" rx="4" fill="#F3F8F5" opacity="0.94"/>
+<text x="440" y="493" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="500" fill="#B8660B" text-anchor="middle">V3 = 3.0 V</text>
+<path d="M310,664 L355,664 L355,520 L310,520" fill="none" stroke="#B8660B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-dawn)"/>
+<rect x="336.8" y="580.0" width="36.4" height="17" rx="4" fill="#F3F8F5" opacity="0.94"/>
+<text x="355" y="591" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="500" fill="#B8660B" text-anchor="middle">VSYS</text>
+<path d="M310,360 L372,360 L372,704 L400,704" fill="none" stroke="#B8660B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-dawn)"/>
+<rect x="353.8" y="330.0" width="36.4" height="17" rx="4" fill="#F3F8F5" opacity="0.94"/>
+<text x="372" y="341" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="500" fill="#B8660B" text-anchor="middle">VBAT</text>
+<path d="M650,704 L690,704" fill="none" stroke="#B8660B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-dawn)"/>
+<path d="M940,704 L980,704" fill="none" stroke="#B8660B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-dawn)"/>
+<path d="M815,768 L815,795 L340,795 L340,700 L310,700" fill="none" stroke="#B8660B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#a-dawn)"/>
+<rect x="404.1" y="802.0" width="311.8" height="17" rx="4" fill="#F3F8F5" opacity="0.94"/>
+<text x="560" y="813" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="500" fill="#B8660B" text-anchor="middle">VRES → hold-up LDO (only when the cells are gone)</text>
+<path d="M1105,768 L1105,830" fill="none" stroke="#B3261E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-stop)"/>
+<rect x="1063.7" y="790.0" width="82.6" height="17" rx="4" fill="#F3F8F5" opacity="0.94"/>
+<text x="1105" y="801" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="500" fill="#B3261E" text-anchor="middle">OUT1 / OUT2</text>
+<path d="M310,845 L388,845 L388,616 L580,616 L580,600" fill="none" stroke="#7B4FA0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-ana)"/>
+<rect x="405.6" y="600.0" width="128.8" height="17" rx="4" fill="#F3F8F5" opacity="0.94"/>
+<text x="470" y="611" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="500" fill="#7B4FA0" text-anchor="middle">VBAT_SENSE, LPCOMP</text>
+<path d="M630,600 L630,640" fill="none" stroke="#3E4C59" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-sig)"/>
+<rect x="643.2" y="620.0" width="49.6" height="17" rx="4" fill="#F3F8F5" opacity="0.94"/>
+<text x="668" y="631" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="500" fill="#3E4C59" text-anchor="middle">CHG_EN</text>
+<path d="M815,640 L815,600" fill="none" stroke="#7B4FA0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-ana)"/>
+<rect x="777.0" y="614.0" width="76.0" height="17" rx="4" fill="#F3F8F5" opacity="0.94"/>
+<text x="815" y="625" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="500" fill="#7B4FA0" text-anchor="middle">VRES_SENSE</text>
+<path d="M900,600 L900,618 L1080,618 L1080,640" fill="none" stroke="#3E4C59" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-sig)"/>
+<rect x="952.2" y="624.0" width="115.6" height="17" rx="4" fill="#F3F8F5" opacity="0.94"/>
+<text x="1010" y="635" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="500" fill="#3E4C59" text-anchor="middle">IN1, IN2, nSLEEP</text>
+<path d="M1200,640 L1200,608 L945,608 L945,600" fill="none" stroke="#7B4FA0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-ana)"/>
+<rect x="1175.2" y="590.0" width="49.6" height="17" rx="4" fill="#F3F8F5" opacity="0.94"/>
+<text x="1200" y="601" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="500" fill="#7B4FA0" text-anchor="middle">IPROPI</text>
+<path d="M930,885 L965,885 L965,600" fill="none" stroke="#3E4C59" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-sig)" marker-start="url(#a-sig)"/>
+<rect x="746.8" y="948.0" width="188.2" height="17" rx="4" fill="#F3F8F5" opacity="0.94"/>
+<text x="930" y="959" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="500" fill="#3E4C59" text-anchor="end">UART1, DE/RE, 5V_EN (probe)</text>
+<path d="M930,950 L965,950 L965,885" fill="none" stroke="#3E4C59" stroke-width="0.01" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M980,195 L1280,195" fill="none" stroke="#3E4C59" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-sig)" marker-start="url(#a-sig)"/>
+<rect x="1088.7" y="177.0" width="82.6" height="17" rx="4" fill="#F3F8F5" opacity="0.94"/>
+<text x="1130" y="188" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="500" fill="#3E4C59" text-anchor="middle">I²C SDA/SCL</text>
+<path d="M980,330 L1280,330" fill="none" stroke="#7B4FA0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-ana)" marker-start="url(#a-ana)"/>
+<rect x="1022.7" y="312.0" width="214.6" height="17" rx="4" fill="#F3F8F5" opacity="0.94"/>
+<text x="1130" y="323" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="500" fill="#7B4FA0" text-anchor="middle">WET, NTC (AIN0, AIN1) · VSTK_EN</text>
+<path d="M980,490 L1280,490" fill="none" stroke="#7B4FA0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-ana)" marker-start="url(#a-ana)"/>
+<rect x="1072.2" y="472.0" width="115.6" height="17" rx="4" fill="#F3F8F5" opacity="0.94"/>
+<text x="1130" y="483" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="500" fill="#7B4FA0" text-anchor="middle">FLOW_IN (GPIOTE)</text>
+<path d="M1280,626 L1255,626" fill="none" stroke="#3E4C59" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1280,752 L1255,752" fill="none" stroke="#3E4C59" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1280,878 L1255,878" fill="none" stroke="#3E4C59" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1255,878 L1255,560 L980,560" fill="none" stroke="#3E4C59" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-sig)" marker-start="url(#a-sig)"/>
+<rect x="1027.2" y="542.0" width="181.6" height="17" rx="4" fill="#F3F8F5" opacity="0.94"/>
+<text x="1118" y="553" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="500" fill="#3E4C59" text-anchor="middle">J403 bus · BTN, LEDs · SWD</text>
+<rect x="60" y="960" width="330" height="160" rx="10" fill="#FFFFFF" stroke="#4C6361" stroke-width="2"/>
+<rect x="60" y="960" width="6" height="160" rx="3" fill="#4C6361"/>
+<text x="76" y="982" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Outside the box</text>
+<text x="76" y="1003" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">DWL-STAKE in the soil, 1 m cable, M8</text>
+<text x="76" y="1020" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">reed flow meter on the zone pipe, M8</text>
+<text x="76" y="1037" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">latching valve on 2 wires, up to 10 m</text>
+<text x="76" y="1054" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">antenna faces the hub, 30 cm above</text>
+<text x="76" y="1071" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">ground (NOD-11)</text>
+<rect x="430" y="980" width="800" height="140" rx="10" fill="#FFFFFF" stroke="#2C7A4B" stroke-width="2"/>
+<rect x="430" y="980" width="6" height="140" rx="3" fill="#2C7A4B"/>
+<text x="446" y="1002" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Energy per year, first estimate (to measure: H-M1 … H-M4)</text>
+<text x="446" y="1023" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">Reserve: charged 0 → 9 V once a day = 10 J, 85 % → ~400 mAh  ·  two 250 ms pulses from one fill</text>
+<text x="446" y="1040" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">BLE linked + sleep: 20 µA average → 175 mAh  ·  sensors, hourly → 10 mAh  ·  always-on parts &lt; 1 µA → 9 mAh</text>
+<text x="446" y="1057" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">Total ≈ 600 mAh / year watering every day; target NOD-10 ≤ 1,000 mAh; AA alkaline counted as 2,000 mAh</text>
+<text x="446" y="1074" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">Reserve with 0.25 F at 9 V: after the open pulse 7.6 V, after the close pulse 6.4 V (≥ 6 V for 458200)</text>
+<rect x="1280" y="960" width="450" height="160" rx="10" fill="#FFFFFF" stroke="#DCE7E2" stroke-width="1.5"/>
+<text x="1296" y="984" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#10292B" text-anchor="start">Wires</text>
+<path d="M1296,1004 L1340,1004" fill="none" stroke="#B8660B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1352" y="1008" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#10292B" text-anchor="start">Power rail</text>
+<path d="M1296,1026 L1340,1026" fill="none" stroke="#B3261E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1352" y="1030" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#10292B" text-anchor="start">Valve pulse</text>
+<path d="M1296,1048 L1340,1048" fill="none" stroke="#3E4C59" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1352" y="1052" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#10292B" text-anchor="start">Digital</text>
+<path d="M1296,1070 L1340,1070" fill="none" stroke="#7B4FA0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1352" y="1074" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#10292B" text-anchor="start">Analog</text>
+<path d="M1296,1092 L1340,1092" fill="none" stroke="#B8660B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<text x="1352" y="1096" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#10292B" text-anchor="start">Hold-up (only when cells are gone)</text>
+</svg>
