@@ -75,6 +75,8 @@ Skip a branch that `phone-app/design.md` already settles.
 - The app cannot see whether a pipe is empty. Say "locked" and "emptied" only as docs/07 allows.
 - Show how old a value is when the hub is out of reach.
 - No Dewly account and no Dewly cloud without the owner's yes.
+- At home the app talks straight to the hub. Home Assistant gets a short overview and sends the urgent alerts through its own app; the Dewly app sends no notifications.
+- Water by hand may start outside the allowed hours. Warn first when the zone got water in the last 2 h, and let the user choose.
 
 ## What needs the owner's yes
 
