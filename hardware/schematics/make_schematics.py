@@ -11,11 +11,14 @@ numbers come with the footprints in the KiCad capture (next step, see
 import os
 import re
 
+import sys
+
 import schemdraw
 import schemdraw.elements as elm
 
 schemdraw.use("svg")
 OUT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, OUT)
 DATE = "21 Dec 2026"
 INK = "#10292B"
 LEAF = "#2C7A4B"
@@ -430,7 +433,7 @@ def sheet_hub_power():
     divider(d, (12.4, 5.0), "3V3", "R101 453 k", "FB3", "R102 100 k")
     shunt(d, (16.5, 0.6), "3V3", [(elm.Capacitor, "C103\n22 µ"), (elm.Capacitor, "C104\n22 µ"),
                                    (elm.Capacitor, "C105\n100 n")])
-    note(d, (0, -0.6), "V = 0.6 V × (1 + R101/R102) ≈ 3.3 V. nRF7002 TX peaks about 260 mA.")
+    note(d, (0, -0.6), "V = 0.6 V × (1 + R101/R102) ≈ 3.3 V. Wi-Fi TX peaks about 260 mA.")
 
     box_title(d, (0, -2.4), "Real-time clock with backup (G5)")
     r = chip(d, (3.0, -7.4), "U204", "RV-3028-C7, I²C 0x52", left=["VDD", "VBACKUP", "SDA", "SCL"],
@@ -464,40 +467,36 @@ def sheet_hub_power():
 def sheet_hub_radio():
     d = schemdraw.Drawing(show=False)
     d.config(fontsize=10, unit=2, lw=1.1, color=INK)
-    box_title(d, (0, 13.0), "Host MCU + Bluetooth")
-    m = chip(d, (5.5, -1.0), "U201", "MDBT50Q-U1MV2 (nRF52840)",
-             left=["VDD", "VBUS", "D+", "D-", "SWDIO", "SWDCLK", "nRESET", "RF u.FL"],
-             right=["QSPI ×6", "SPIM3 SCK", "SPIM3 MOSI", "SPIM3 MISO", "WIFI_CS", "WIFI_IRQ", "BUCKEN", "IOVDD_EN",
-                    "COEX_REQ", "COEX_STATUS0", "COEX_GRANT", "SDA", "SCL", "RTC_INT", "BTN_STOP", "BTN_PAIR",
-                    "LED_R/G/B", "BUZZER"], bot=["GND"], w=5.6, spacing=0.6)
-    pins(d, m, {"VDD": "3V3", "VBUS": "5V_USB", "D+": "USB_DP", "D-": "USB_DN", "SWDIO": "SWDIO", "SWDCLK": "SWDCLK",
-                "nRESET": "nRESET", "RF u.FL": "ANT1", "QSPI ×6": "QSPI", "SPIM3 SCK": "WIFI_SCK",
-                "SPIM3 MOSI": "WIFI_MOSI", "SPIM3 MISO": "WIFI_MISO", "WIFI_CS": "WIFI_CS", "WIFI_IRQ": "WIFI_IRQ",
-                "BUCKEN": "BUCKEN", "IOVDD_EN": "IOVDD_EN", "COEX_REQ": "COEX_REQ", "COEX_STATUS0": "COEX_STATUS0",
-                "COEX_GRANT": "COEX_GRANT", "SDA": "SDA", "SCL": "SCL", "RTC_INT": "RTC_INT",
-                "BTN_STOP": "BTN_STOP", "BTN_PAIR": "BTN_PAIR", "LED_R/G/B": "LED_RGB", "BUZZER": "BUZZER",
-                "GND": "GND"})
-    note(d, (0, -3.4), "Pin numbers: copy the nRF7002 EK shield map for the nRF52840 DK, so the\n"
-                       "build-step-2 firmware runs unchanged. QSPI flash on the DK's flash pins.\n"
-                       "ANT1: u.FL → bulkhead RP-SMA → 3 dBi dipole on top of the box.")
+    box_title(d, (0, 13.0), "Combo module: nRF5340 host + Bluetooth, nRF7002 Wi-Fi 6")
+    m = chip(d, (5.5, -1.0), "U201", "Raytac AN02U53U (nRF5340 + nRF7002)",
+             left=["VDD", "VDDH", "VBUS", "D+", "D-", "SWDIO", "SWDCLK", "nRESET", "BLE u.FL", "WiFi u.FL"],
+             right=["SPIM4 SCK", "SPIM4 MOSI", "SPIM4 MISO", "FLASH_CS", "SDA", "SCL", "RTC_INT", "BTN_STOP",
+                    "BTN_PAIR", "LED_R", "LED_G", "LED_B", "BUZZER", "EXP_TX", "EXP_RX", "EXP_IO1", "EXP_IO2",
+                    "EXP_IO3"], bot=["GND"], w=6.4, spacing=0.6)
+    pins(d, m, {"VDD": "3V3", "VDDH": "NC", "VBUS": "5V_USB", "D+": "USB_DP", "D-": "USB_DN", "SWDIO": "SWDIO",
+                "SWDCLK": "SWDCLK", "nRESET": "nRESET", "BLE u.FL": "ANT1", "WiFi u.FL": "ANT2",
+                "SPIM4 SCK": "FL_SCK", "SPIM4 MOSI": "FL_MOSI", "SPIM4 MISO": "FL_MISO", "FLASH_CS": "FL_CS",
+                "SDA": "SDA", "SCL": "SCL", "RTC_INT": "RTC_INT", "BTN_STOP": "BTN_STOP", "BTN_PAIR": "BTN_PAIR",
+                "LED_R": "LED_R", "LED_G": "LED_G", "LED_B": "LED_B", "BUZZER": "BUZZER", "EXP_TX": "EXP_TX",
+                "EXP_RX": "EXP_RX", "EXP_IO1": "EXP_IO1", "EXP_IO2": "EXP_IO2", "EXP_IO3": "EXP_IO3", "GND": "GND"})
+    note(d, (0, -3.4), "Inside the module: nRF7002 bus, BUCKEN, IOVDD control and coexistence are already wired.\n"
+                       "Pin names are functions; pad numbers and the free GPIOs come from the AN02U53U datasheet.\n"
+                       "Prototype on the nRF7002 DK (same nRF5340 + nRF7002 pair) before this board.\n"
+                       "ANT1: u.FL → bulkhead RP-SMA → 3 dBi dipole on top.  ANT2: u.FL → dual-band FPC antenna.")
 
-    box_title(d, (19, 13.0), "Wi-Fi companion")
-    w = chip(d, (24, 4.2), "U202", "AN7002Q (nRF7002)", left=["VBAT", "IOVDD", "SCK", "MOSI", "MISO", "CS", "HOST_IRQ",
-                                                               "BUCKEN", "IOVDD_EN"],
-             right=["COEX_REQ", "COEX_STATUS0", "COEX_GRANT"], bot=["GND"], spacing=0.62)
-    pins(d, w, {"VBAT": "3V3", "IOVDD": "3V3", "SCK": "WIFI_SCK", "MOSI": "WIFI_MOSI", "MISO": "WIFI_MISO", "CS": "WIFI_CS",
-                "HOST_IRQ": "WIFI_IRQ", "BUCKEN": "BUCKEN", "IOVDD_EN": "IOVDD_EN", "COEX_REQ": "COEX_REQ",
-                "COEX_STATUS0": "COEX_STATUS0", "COEX_GRANT": "COEX_GRANT", "GND": "GND"})
-
-    box_title(d, (19, 1.6), "History and firmware flash")
-    f = chip(d, (24, -1.6), "U203", "MX25R6435F 8 MB", left=["VCC", "QSPI ×6"], bot=["GND"])
-    pins(d, f, {"VCC": "3V3", "QSPI ×6": "QSPI", "GND": "GND"})
-    box_title(d, (19, -3.8), "Outdoor air temperature")
-    t = chip(d, (24, -7.6), "U205", "SHT40, I²C 0x44", left=["VDD", "SDA", "SCL"], bot=["VSS"])
+    box_title(d, (19.5, 13.6), "History and firmware flash")
+    f = chip(d, (26, 7.2), "U203", "MX25R6435F 8 MB", left=["VCC", "SCK", "SI", "SO", "CS#", "WP#", "HOLD#"], bot=["GND"])
+    pins(d, f, {"VCC": "3V3", "SCK": "FL_SCK", "SI": "FL_MOSI", "SO": "FL_MISO", "CS#": "FL_CS", "WP#": "3V3",
+                "HOLD#": "3V3", "GND": "GND"})
+    box_title(d, (19.5, 5.0), "Outdoor air temperature")
+    t = chip(d, (26, 1.6), "U205", "SHT40, I²C 0x44", left=["VDD", "SDA", "SCL"], bot=["VSS"])
     pins(d, t, {"VDD": "3V3", "SDA": "SDA", "SCL": "SCL", "VSS": "GND"})
-    note(d, (19, -10.0), "U202 pin names from the nRF7002 interface: check the AN7002Q pad names,\n"
-                         "and whether IOVDD needs a load switch per Raytac's reference design.\n"
-                         "Keep U202's antenna ≥ 60 mm from ANT1's feed, at the opposite board edge.")
+    series(d, (32.5, 3.0), "3V3", elm.Resistor, "R203 4.7 k", "SDA", length=1.6)
+    series(d, (32.5, 1.4), "3V3", elm.Resistor, "R204 4.7 k", "SCL", length=1.6)
+    box_title(d, (21, -0.6), "Supply")
+    shunt(d, (22.5, -1.8), "3V3", [(elm.Capacitor, "C201\n22 µ"), (elm.Capacitor, "C202\n10 µ"),
+                                   (elm.Capacitor, "C203\n100 n")])
+    note(d, (21, -4.6), "Bulk capacitance per the module datasheet: Wi-Fi TX peaks about 260 mA.")
     return d
 
 
@@ -508,7 +507,7 @@ SHEETS = [
     ("N4", "DWL-NODE · stake, flow, sensors, button, expansion", sheet_node_io),
     ("N5", "DWL-NODE · probe option (variant P)", sheet_node_probe),
     ("H1", "DWL-HUB · power in, 3.3 V, RTC, buttons, USB", sheet_hub_power),
-    ("H2", "DWL-HUB · MCU, Wi-Fi, flash, temperature", sheet_hub_radio),
+    ("H2", "DWL-HUB · combo module (nRF5340 + nRF7002), flash, temperature", sheet_hub_radio),
 ]
 
 
@@ -538,29 +537,39 @@ def frame(svg_inner, sheet, title, idx, total):
     return out
 
 
+SLUG = {"C1": "node-radio", "C2": "hub-radio", "C3": "node-power-parts", "C4": "node-valve-parts",
+        "C5": "node-io-parts", "C6": "probe-parts", "C7": "hub-parts", "L1": "node-floorplan", "L2": "hub-floorplan"}
+
+
 def main():
     import cairosvg
+    import make_component_sheets as mcs
+    total = len(SHEETS) + mcs.COUNT
     pdfs = []
     for i, (sid, title, fn) in enumerate(SHEETS, 1):
         d = fn()
         raw = d.get_imagedata("svg").decode()
-        svg = frame(raw, sid, f"{sid} – {title}", i, len(SHEETS))
+        svg = frame(raw, sid, f"{sid} – {title}", i, total)
         base = os.path.join(OUT, f"{sid}-{fn.__name__.replace('sheet_', '').replace('_', '-')}")
         with open(base + ".svg", "w") as f:
             f.write(svg)
         cairosvg.svg2png(bytestring=svg.encode(), write_to=base + ".png", output_width=2400)
         cairosvg.svg2pdf(bytestring=svg.encode(), write_to=base + ".pdf")
         pdfs.append(base + ".pdf")
-    try:
-        from pypdf import PdfWriter
-        wr = PdfWriter()
-        for p in pdfs:
-            wr.append(p)
-        wr.write(os.path.join(OUT, "dewly-schematics-revA.pdf"))
-        for p in pdfs:
-            os.remove(p)
-    except ImportError:
-        print("pypdf missing: one PDF per sheet")
+    for sid, svg in mcs.build(len(SHEETS) + 1, total):
+        base = os.path.join(OUT, f"{sid}-{SLUG[sid]}")
+        with open(base + ".svg", "w") as f:
+            f.write(svg)
+        cairosvg.svg2png(bytestring=svg.encode(), write_to=base + ".png", output_width=2200)
+        cairosvg.svg2pdf(bytestring=svg.encode(), write_to=base + ".pdf")
+        pdfs.append(base + ".pdf")
+    from pypdf import PdfWriter
+    wr = PdfWriter()
+    for p in pdfs:
+        wr.append(p)
+    wr.write(os.path.join(OUT, "dewly-schematics-revA.pdf"))
+    for p in pdfs:
+        os.remove(p)
 
 
 if __name__ == "__main__":

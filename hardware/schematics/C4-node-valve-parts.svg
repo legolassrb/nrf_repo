@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2200 716" width="2200" height="716">
+<rect width="2200" height="716" fill="#FFFFFF"/>
+<rect x="12" y="12" width="2176" height="692" fill="none" stroke="#10292B" stroke-width="1.5"/>
+<text x="40" y="62" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="800" fill="#10292B" text-anchor="start">C4 – Node valve drive: why 0.25 F, why DRV8876</text>
+<text x="40" y="100" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400" fill="#4C6361" text-anchor="start">The coil needs 6–9 V for 250 ms; the cells give 3 V. A reserve stores the pulse, and it must hold enough to close what it opened, even with the cells gone (F5).</text>
+<rect x="40" y="146" width="2120" height="46" fill="#2C7A4B"/>
+<text x="52" y="176" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">Ref</text>
+<text x="179" y="176" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">Part</text>
+<text x="497" y="176" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">Does</text>
+<text x="836" y="176" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">Key figures</text>
+<text x="1260" y="176" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">Why this part</text>
+<text x="1790" y="176" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">Alternatives / risk</text>
+<rect x="40" y="192" width="2120" height="66" fill="#FFFFFF" stroke="#DCE7E2"/>
+<text x="52" y="218" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">–</text>
+<text x="179" y="218" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#10292B" text-anchor="start">Hunter 458200 DC latching solenoid</text>
+<text x="497" y="218" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Opens and closes the valve</text>
+<text x="836" y="218" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">4.8 Ω, 6–9 V, 250 ms pulse</text>
+<text x="1260" y="218" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Fits Hunter valves; latching uses no power while open</text>
+<text x="1790" y="218" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">A 3–6 V latching valve would shrink the</text>
+<text x="1790" y="240" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">reserve (open question 4)</text>
+<rect x="40" y="258" width="2120" height="44" fill="#F7FAF8" stroke="#DCE7E2"/>
+<text x="52" y="284" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">U301</text>
+<text x="179" y="284" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#10292B" text-anchor="start">TI TPS61040</text>
+<text x="497" y="284" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Charges the reserve to 9 V</text>
+<text x="836" y="284" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">1.8–6 V in, 400 mA switch, shutdown below 1 µA</text>
+<text x="1260" y="284" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Simple, proven, EN from a GPIO; output set by R305/R306</text>
+<text x="1790" y="284" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">TPS61046; a supercap charger IC is overkill</text>
+<rect x="40" y="302" width="2120" height="66" fill="#FFFFFF" stroke="#DCE7E2"/>
+<text x="52" y="328" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">C301–C304</text>
+<text x="179" y="328" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#10292B" text-anchor="start">4 × EDLC 1 F 2.7 V, Ø8–10 mm</text>
+<text x="497" y="328" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Energy reserve, 0.25 F at 10.8 V</text>
+<text x="836" y="328" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">9 V into 5.8 Ω: 7.6 V after open, 6.4 V after</text>
+<text x="836" y="350" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">close</text>
+<text x="1260" y="328" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">One fill covers open and close; balanced by R301–R304</text>
+<text x="1790" y="328" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Electrolytics would need ~0.13 F: too big.</text>
+<text x="1790" y="350" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Size waits for H-M1</text>
+<rect x="40" y="368" width="2120" height="66" fill="#F7FAF8" stroke="#DCE7E2"/>
+<text x="52" y="394" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">U302</text>
+<text x="179" y="394" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#10292B" text-anchor="start">TI DRV8876</text>
+<text x="497" y="394" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">H-bridge for the coil</text>
+<text x="836" y="394" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">4.5–37 V, 3.5 A peak, 0.75 µA sleep, IPROPI</text>
+<text x="836" y="416" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">current sense</text>
+<text x="1260" y="394" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Runs down to 4.5 V as the reserve falls; current sense proves</text>
+<text x="1260" y="416" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">the coil is there</text>
+<text x="1790" y="394" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">DRV8871 (docs/07) stops at 6.5 V; DRV8837</text>
+<text x="1790" y="416" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">too close to 1.8 A</text>
+<rect x="40" y="434" width="2120" height="44" fill="#FFFFFF" stroke="#DCE7E2"/>
+<text x="52" y="460" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">R311</text>
+<text x="179" y="460" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#10292B" text-anchor="start">1.0 kΩ</text>
+<text x="497" y="460" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">IPROPI to volts</text>
+<text x="836" y="460" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">About 1.8 V at a 1.6 A pulse (A_IPROPI check)</text>
+<text x="1260" y="460" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Fits the 3.3 V ADC range</text>
+<text x="1790" y="460" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">–</text>
+<rect x="40" y="478" width="2120" height="44" fill="#F7FAF8" stroke="#DCE7E2"/>
+<text x="52" y="504" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">D301</text>
+<text x="179" y="504" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#10292B" text-anchor="start">SMAJ12CA</text>
+<text x="497" y="504" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Surge TVS on the valve wires</text>
+<text x="836" y="504" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">12 V standoff, bidirectional</text>
+<text x="1260" y="504" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Up to 10 m of wire in the garden</text>
+<text x="1790" y="504" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">SMBJ for more energy</text>
+<rect x="40" y="522" width="2120" height="44" fill="#FFFFFF" stroke="#DCE7E2"/>
+<text x="52" y="548" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">J301</text>
+<text x="179" y="548" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#10292B" text-anchor="start">2-pin pluggable, 2.5 mm²</text>
+<text x="497" y="548" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Valve wires</text>
+<text x="836" y="548" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Through the M12 gland</text>
+<text x="1260" y="548" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Gardeners can rewire without soldering</text>
+<text x="1790" y="548" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Second M8 socket: costlier</text>
+<line x1="167.2" y1="146" x2="167.2" y2="566" stroke="#DCE7E2"/>
+<line x1="485.2" y1="146" x2="485.2" y2="566" stroke="#DCE7E2"/>
+<line x1="824.4" y1="146" x2="824.4" y2="566" stroke="#DCE7E2"/>
+<line x1="1248.4" y1="146" x2="1248.4" y2="566" stroke="#DCE7E2"/>
+<line x1="1778.4" y1="146" x2="1778.4" y2="566" stroke="#DCE7E2"/>
+<rect x="1560" y="616" width="616" height="76" fill="#F3F8F5" stroke="#10292B"/>
+<text x="1580" y="644" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#2C7A4B" text-anchor="start">Dewly · component sheet · rev A draft</text>
+<text x="1580" y="670" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">Sheet C4 (11/16) · 21 Dec 2026 · not for production</text>
+<text x="40" y="672" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">Figures marked check are not yet confirmed against the datasheet. Source data: hardware/schematics/components.py</text>
+</svg>
