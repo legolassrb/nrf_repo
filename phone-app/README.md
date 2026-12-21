@@ -6,7 +6,7 @@
 
 The app belongs to the [smart irrigation hub](../docs/07-smart-irrigation-hub-architecture.md). iPhone comes first, Android follows with the same flows. It shows whether the garden and the system are healthy, waters a zone by hand, guides soil measurements, and exports the hub's data. **The hub decides when to water.** The app shows, asks and adjusts.
 
-![All 24 screens](overview.jpg)
+![All 25 screens](overview.jpg)
 
 ## Structure
 
@@ -52,17 +52,17 @@ stateDiagram-v2
     SE --> FA : open family
 ```
 
-The tab bar (Garden, Soil, History, Settings) switches tabs from every screen, and Back returns to the previous screen; the diagram shows those transitions only from Garden.
+The tab bar (Garden, Soil, History, Settings) switches tabs from every screen, and Back returns to the previous screen; the diagram shows those transitions only from Garden. Water by hand shows a warning first when the zone got water in the last 2 h ([05b](renders/05b-water-by-hand-recent.png)).
 
 ## Link to the hub
 
 | Where you are | Way to the hub | Works |
 |---|---|---|
-| At home | Wi-Fi | Everything |
+| At home | Wi-Fi, straight to the hub | Everything |
 | Near the hub | Bluetooth, one phone at a time: setup, and when Wi-Fi is down | Everything; export is slower |
 | Away | Internet, through your own Home Assistant | Everything except setup |
 
-There is no Dewly account and no Dewly cloud.
+There is no Dewly account and no Dewly cloud. Home Assistant also shows a short overview of the garden, and its own app sends the urgent alerts.
 
 ## Screens
 
@@ -77,6 +77,10 @@ There is no Dewly account and no Dewly cloud.
 <table><tr>
 <td width="33%" valign="top"><a href="renders/04-zone.png"><img src="renders/04-zone.png" alt="One zone" width="240"></a><br><b>One zone</b><br>Wetness over a week, limits, soil check, node</td>
 <td width="33%" valign="top"><a href="renders/05-water-by-hand.png"><img src="renders/05-water-by-hand.png" alt="Water by hand" width="240"></a><br><b>Water by hand</b><br>Litres, with the time shown</td>
+<td width="33%" valign="top"><a href="renders/05b-water-by-hand-recent.png"><img src="renders/05b-water-by-hand-recent.png" alt="Water by hand, recent water" width="240"></a><br><b>Water by hand, recent water</b><br>The zone got water in the last 2 h: a warning, then you choose</td>
+</tr></table>
+
+<table><tr>
 <td width="33%" valign="top"><a href="renders/06-garden-mode.png"><img src="renders/06-garden-mode.png" alt="Garden mode" width="240"></a><br><b>Garden mode</b><br>Automatic, Pause, Holiday, Winter</td>
 </tr></table>
 
@@ -113,7 +117,7 @@ There is no Dewly account and no Dewly cloud.
 
 <table><tr>
 <td width="33%" valign="top"><a href="renders/17-add-hub.png"><img src="renders/17-add-hub.png" alt="Add the hub" width="240"></a><br><b>Add the hub</b><br>First start, over Bluetooth</td>
-<td width="33%" valign="top"><a href="renders/18-settings.png"><img src="renders/18-settings.png" alt="Settings" width="240"></a><br><b>Settings</b><br>Limits, alerts, language</td>
+<td width="33%" valign="top"><a href="renders/18-settings.png"><img src="renders/18-settings.png" alt="Settings" width="240"></a><br><b>Settings</b><br>Limits, Home Assistant, language</td>
 <td width="33%" valign="top"><a href="renders/19-family.png"><img src="renders/19-family.png" alt="Family" width="240"></a><br><b>Family</b><br>Who may do what</td>
 </tr></table>
 
@@ -126,7 +130,7 @@ There is no Dewly account and no Dewly cloud.
 
 <table><tr>
 <td width="33%" valign="top"><a href="renders/21-widgets.png"><img src="renders/21-widgets.png" alt="Home Screen widgets" width="240"></a><br><b>Home Screen widgets</b><br>Medium, small, and winter</td>
-<td width="33%" valign="top"><a href="renders/22-urgent-alerts.png"><img src="renders/22-urgent-alerts.png" alt="Urgent alerts" width="240"></a><br><b>Urgent alerts</b><br>The three that may interrupt</td>
+<td width="33%" valign="top"><a href="renders/22-urgent-alerts.png"><img src="renders/22-urgent-alerts.png" alt="Urgent alerts" width="240"></a><br><b>Urgent alerts</b><br>The three that may interrupt, sent by the Home Assistant app</td>
 <td width="33%" valign="top"><a href="renders/23-garden-serbian-cyrillic.png"><img src="renders/23-garden-serbian-cyrillic.png" alt="Serbian Cyrillic" width="240"></a><br><b>Serbian Cyrillic</b><br>The home page in Serbian</td>
 </tr></table>
 
