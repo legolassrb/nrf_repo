@@ -62,7 +62,7 @@ The tab bar (Garden, Soil, History, Settings) switches tabs from every screen, a
 | Near the hub | Bluetooth, one phone at a time: setup, and when Wi-Fi is down | Everything; export is slower |
 | Away | Internet, through your own Home Assistant | Everything except setup |
 
-There is no Dewly account and no Dewly cloud. Home Assistant also shows a short overview of the garden, and its own app sends the urgent alerts.
+There is no Dewly account. Home Assistant also shows a short overview of the garden, and its own app sends the urgent alerts. Without Home Assistant the Dewly app sends them itself: at home straight from the hub, away through a small opt-in relay that stores nothing.
 
 ## Screens
 
