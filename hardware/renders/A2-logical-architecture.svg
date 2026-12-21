@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1220" width="2000" height="1220">
+<defs>
+<marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10292B"/></marker>
+<marker id="a-water" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E9BC0"/></marker>
+<marker id="a-dawn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B8660B"/></marker>
+<marker id="a-sig" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3E4C59"/></marker>
+<marker id="a-ana" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7B4FA0"/></marker>
+<marker id="a-stop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B3261E"/></marker>
+<marker id="a-leaf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2C7A4B"/></marker>
+</defs>
+<rect width="2000" height="1220" fill="#F3F8F5"/>
+<text x="40" y="46" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="800" fill="#10292B" text-anchor="start">A2 · Logical architecture: what has to happen, independent of parts</text>
+<text x="40" y="70" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">Logical components (LC) with their flows. The same logic runs in every battery device; the hub adds coordination, the home gateway and storage.</text>
+<rect x="40" y="110" width="1240" height="740" rx="16" fill="#FBFDFC" stroke="#2C7A4B" stroke-width="1.6"/>
+<text x="56" y="134" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#2C7A4B" text-anchor="start">«block» BatteryDeviceLogic  (zone node Z, main valve node M, soil probe P)</text>
+<rect x="70" y="160" width="230" height="90" rx="10" fill="#FFFFFF" stroke="#B8660B" stroke-width="2"/>
+<rect x="70" y="160" width="6" height="90" rx="3" fill="#B8660B"/>
+<text x="290" y="182" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" fill="#4C6361" text-anchor="end">LC1</text>
+<text x="86" y="182" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Energy source</text>
+<text x="86" y="203" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">cells, reverse-safe</text>
+<text x="86" y="220" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">reports cells present</text>
+<rect x="360" y="160" width="230" height="90" rx="10" fill="#FFFFFF" stroke="#B8660B" stroke-width="2"/>
+<rect x="360" y="160" width="6" height="90" rx="3" fill="#B8660B"/>
+<text x="580" y="182" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" fill="#4C6361" text-anchor="end">LC2</text>
+<text x="376" y="182" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Power conditioning</text>
+<text x="376" y="203" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">any cell state → 3.3 V</text>
+<rect x="650" y="160" width="280" height="380" rx="10" fill="#FFFFFF" stroke="#2C7A4B" stroke-width="2"/>
+<rect x="650" y="160" width="6" height="380" rx="3" fill="#2C7A4B"/>
+<text x="920" y="182" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" fill="#4C6361" text-anchor="end">LC9</text>
+<text x="666" y="182" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Device control</text>
+<text x="666" y="203" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">orders from the hub only</text>
+<text x="666" y="220" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">litres + time limit</text>
+<text x="666" y="237" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">close at every start-up</text>
+<text x="666" y="254" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">open only if reserve can close</text>
+<text x="666" y="271" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">frost lockout &lt; 3 °C</text>
+<text x="666" y="288" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">cell, flow, sensor faults</text>
+<text x="666" y="305" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start"></text>
+<text x="666" y="322" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">inputs: wetness, litres,</text>
+<text x="666" y="339" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">air T, coil current,</text>
+<text x="666" y="356" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">reserve charge, cells present</text>
+<rect x="990" y="160" width="260" height="90" rx="10" fill="#FFFFFF" stroke="#2E9BC0" stroke-width="2"/>
+<rect x="990" y="160" width="6" height="90" rx="3" fill="#2E9BC0"/>
+<text x="1240" y="182" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" fill="#4C6361" text-anchor="end">LC10</text>
+<text x="1006" y="182" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Short-range radio</text>
+<text x="1006" y="203" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">BLE Coded PHY, encrypted</text>
+<rect x="70" y="310" width="230" height="100" rx="10" fill="#FFFFFF" stroke="#B3261E" stroke-width="2"/>
+<rect x="70" y="310" width="6" height="100" rx="3" fill="#B3261E"/>
+<text x="290" y="332" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" fill="#4C6361" text-anchor="end">LC3</text>
+<text x="86" y="332" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Energy reserve</text>
+<text x="86" y="353" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">one open + one close pulse</text>
+<text x="86" y="370" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">reports its charge</text>
+<rect x="360" y="310" width="230" height="100" rx="10" fill="#FFFFFF" stroke="#B8660B" stroke-width="2"/>
+<rect x="360" y="310" width="6" height="100" rx="3" fill="#B8660B"/>
+<text x="580" y="332" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" fill="#4C6361" text-anchor="end">LC4</text>
+<text x="376" y="332" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Hold-up</text>
+<text x="376" y="353" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">keeps control alive</text>
+<text x="376" y="370" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">when cells are gone</text>
+<rect x="990" y="300" width="260" height="90" rx="10" fill="#FFFFFF" stroke="#7B4FA0" stroke-width="2"/>
+<rect x="990" y="300" width="6" height="90" rx="3" fill="#7B4FA0"/>
+<text x="1240" y="322" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" fill="#4C6361" text-anchor="end">LC8</text>
+<text x="1006" y="322" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Environment sensing</text>
+<text x="1006" y="343" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">air T, humidity in the box</text>
+<rect x="70" y="460" width="230" height="100" rx="10" fill="#FFFFFF" stroke="#B3261E" stroke-width="2"/>
+<rect x="70" y="460" width="6" height="100" rx="3" fill="#B3261E"/>
+<text x="290" y="482" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" fill="#4C6361" text-anchor="end">LC5</text>
+<text x="86" y="482" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Valve actuation</text>
+<text x="86" y="503" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">latching coil both ways</text>
+<text x="86" y="520" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">senses coil current</text>
+<rect x="990" y="440" width="260" height="90" rx="10" fill="#FFFFFF" stroke="#7B4FA0" stroke-width="2"/>
+<rect x="990" y="440" width="6" height="90" rx="3" fill="#7B4FA0"/>
+<text x="1240" y="462" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" fill="#4C6361" text-anchor="end">LC6</text>
+<text x="1006" y="462" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Soil sensing</text>
+<text x="1006" y="483" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">wetness + soil T, 5 ms</text>
+<rect x="990" y="580" width="260" height="90" rx="10" fill="#FFFFFF" stroke="#7B4FA0" stroke-width="2"/>
+<rect x="990" y="580" width="6" height="90" rx="3" fill="#7B4FA0"/>
+<text x="1240" y="602" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" fill="#4C6361" text-anchor="end">LC7</text>
+<text x="1006" y="602" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Flow metering</text>
+<text x="1006" y="623" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">pulses, CPU asleep</text>
+<rect x="650" y="600" width="280" height="90" rx="10" fill="#FFFFFF" stroke="#3E4C59" stroke-width="2"/>
+<rect x="650" y="600" width="6" height="90" rx="3" fill="#3E4C59"/>
+<text x="920" y="622" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" fill="#4C6361" text-anchor="end">LC11</text>
+<text x="666" y="622" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Local interface</text>
+<text x="666" y="643" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">button, LED</text>
+<rect x="990" y="720" width="260" height="100" rx="10" fill="#FFFFFF" stroke="#E07B39" stroke-width="2"/>
+<rect x="990" y="720" width="6" height="100" rx="3" fill="#E07B39"/>
+<text x="1240" y="742" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" fill="#4C6361" text-anchor="end">LC16</text>
+<text x="1006" y="742" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Soil lab interface</text>
+<text x="1006" y="763" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">5 V + RS-485 to sensor</text>
+<text x="1006" y="780" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">probe P only</text>
+<rect x="990" y="720" width="260" height="100" rx="10" fill="none" stroke="#E07B39" stroke-width="2" stroke-dasharray="8 6"/>
+<rect x="70" y="620" width="520" height="90" rx="10" fill="#FFFFFF" stroke="#4C6361" stroke-width="2"/>
+<rect x="70" y="620" width="6" height="90" rx="3" fill="#4C6361"/>
+<text x="580" y="642" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" fill="#4C6361" text-anchor="end">LC12</text>
+<text x="86" y="642" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Protection</text>
+<text x="86" y="663" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">ESD on every outside line, surge on valve wires, reverse cells</text>
+<rect x="70" y="750" width="230" height="80" rx="10" fill="#FFFFFF" stroke="#4C6361" stroke-width="2"/>
+<rect x="70" y="750" width="6" height="80" rx="3" fill="#4C6361"/>
+<text x="86" y="772" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">valve coil</text>
+<text x="86" y="793" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">outside, 4.8 Ω</text>
+<rect x="360" y="750" width="230" height="80" rx="10" fill="#FFFFFF" stroke="#4C6361" stroke-width="2"/>
+<rect x="360" y="750" width="6" height="80" rx="3" fill="#4C6361"/>
+<text x="376" y="772" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">stake, flow meter</text>
+<text x="376" y="793" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">outside, M8</text>
+<path d="M300,205 L360,205" fill="none" stroke="#B8660B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-dawn)"/>
+<rect x="308.2" y="187.0" width="43.6" height="16" rx="4" fill="#F3F8F5" opacity="0.94"/>
+<text x="330" y="197" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="500" fill="#B8660B" text-anchor="middle">energy</text>
+<path d="M185,250 L185,310" fill="none" stroke="#B8660B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-dawn)"/>
+<rect x="163.2" y="273.0" width="43.6" height="16" rx="4" fill="#F3F8F5" opacity="0.94"/>
+<text x="185" y="283" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="500" fill="#B8660B" text-anchor="middle">energy</text>
+<path d="M590,205 L650,205" fill="none" stroke="#B8660B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-dawn)"/>
+<rect x="601.0" y="187.0" width="38.0" height="16" rx="4" fill="#F3F8F5" opacity="0.94"/>
+<text x="620" y="197" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="500" fill="#B8660B" text-anchor="middle">3.3 V</text>
+<path d="M185,410 L185,460" fill="none" stroke="#B3261E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-stop)"/>
+<rect x="154.8" y="428.0" width="60.4" height="16" rx="4" fill="#F3F8F5" opacity="0.94"/>
+<text x="185" y="438" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="500" fill="#B3261E" text-anchor="middle">9 V pulse</text>
+<path d="M300,360 L360,360" fill="none" stroke="#B8660B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#a-dawn)"/>
+<rect x="297.0" y="341.0" width="66.0" height="16" rx="4" fill="#F3F8F5" opacity="0.94"/>
+<text x="330" y="351" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="500" fill="#B8660B" text-anchor="middle">cells gone</text>
+<path d="M475,310 L475,250" fill="none" stroke="#B8660B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-dawn)"/>
+<rect x="456.0" y="273.0" width="38.0" height="16" rx="4" fill="#F3F8F5" opacity="0.94"/>
+<text x="475" y="283" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="500" fill="#B8660B" text-anchor="middle">2.5 V</text>
+<path d="M650,490 L300,490" fill="none" stroke="#3E4C59" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-sig)"/>
+<rect x="433.0" y="472.0" width="83.9" height="17" rx="4" fill="#F3F8F5" opacity="0.94"/>
+<text x="475" y="483" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="500" fill="#3E4C59" text-anchor="middle">open / close</text>
+<path d="M300,530 L650,530" fill="none" stroke="#7B4FA0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-ana)"/>
+<rect x="433.0" y="538.0" width="83.9" height="17" rx="4" fill="#F3F8F5" opacity="0.94"/>
+<text x="475" y="549" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="500" fill="#7B4FA0" text-anchor="middle">coil current</text>
+<path d="M930,205 L990,205" fill="none" stroke="#2E9BC0" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-sig)" marker-start="url(#a-sig)"/>
+<rect x="943.8" y="187.0" width="32.4" height="16" rx="4" fill="#F3F8F5" opacity="0.94"/>
+<text x="960" y="197" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="500" fill="#2E9BC0" text-anchor="middle">link</text>
+<path d="M990,345 L930,345" fill="none" stroke="#7B4FA0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-ana)"/>
+<path d="M990,485 L930,485" fill="none" stroke="#7B4FA0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-ana)"/>
+<path d="M1120,580 L1120,560 L800,560 L800,540" fill="none" stroke="#7B4FA0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-ana)"/>
+<rect x="938.2" y="559.0" width="43.6" height="16" rx="4" fill="#F3F8F5" opacity="0.94"/>
+<text x="960" y="569" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="500" fill="#7B4FA0" text-anchor="middle">litres</text>
+<path d="M700,600 L700,540" fill="none" stroke="#3E4C59" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-sig)" marker-start="url(#a-sig)"/>
+<path d="M990,770 L960,770 L960,515 L930,515" fill="none" stroke="#E07B39" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4" marker-end="url(#a-sig)" marker-start="url(#a-sig)"/>
+<path d="M185,560 L185,620" fill="none" stroke="#4C6361" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 4"/>
+<path d="M185,710 L185,750" fill="none" stroke="#B3261E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-stop)"/>
+<rect x="163.2" y="725.0" width="43.6" height="16" rx="4" fill="#F3F8F5" opacity="0.94"/>
+<text x="185" y="735" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="500" fill="#B3261E" text-anchor="middle">OUT1/2</text>
+<path d="M475,750 L475,710" fill="none" stroke="#7B4FA0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-ana)"/>
+<rect x="1330" y="110" width="630" height="740" rx="16" fill="#F7FBFC" stroke="#1F6F8B" stroke-width="1.6"/>
+<text x="1346" y="134" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#1F6F8B" text-anchor="start">«block» HubLogic</text>
+<rect x="1350" y="160" width="270" height="90" rx="10" fill="#FFFFFF" stroke="#1F6F8B" stroke-width="2"/>
+<rect x="1350" y="160" width="6" height="90" rx="3" fill="#1F6F8B"/>
+<text x="1610" y="182" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" fill="#4C6361" text-anchor="end">LC14</text>
+<text x="1366" y="182" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Home gateway</text>
+<text x="1366" y="203" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">Wi-Fi 6, MQTT, Home Assistant</text>
+<rect x="1660" y="160" width="280" height="390" rx="10" fill="#FFFFFF" stroke="#2C7A4B" stroke-width="2"/>
+<rect x="1660" y="160" width="6" height="390" rx="3" fill="#2C7A4B"/>
+<text x="1930" y="182" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" fill="#4C6361" text-anchor="end">LC13</text>
+<text x="1676" y="182" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Garden coordinator</text>
+<text x="1676" y="203" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">zones, schedules, limits</text>
+<text x="1676" y="220" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">start when dry, one zone</text>
+<text x="1676" y="237" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">at a time</text>
+<text x="1676" y="254" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">flow balance main vs zones</text>
+<text x="1676" y="271" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">frost trend + forecast</text>
+<text x="1676" y="288" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">emptying sequence</text>
+<text x="1676" y="305" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">works without Wi-Fi</text>
+<text x="1676" y="322" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start"></text>
+<text x="1676" y="339" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">from LC14: orders, state</text>
+<text x="1676" y="356" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">from LC11: STOP ALL, pair</text>
+<text x="1676" y="373" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">with LC15: time, history</text>
+<text x="1676" y="390" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">from LC8: air T</text>
+<rect x="1350" y="300" width="270" height="90" rx="10" fill="#FFFFFF" stroke="#B3261E" stroke-width="2"/>
+<rect x="1350" y="300" width="6" height="90" rx="3" fill="#B3261E"/>
+<text x="1610" y="322" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" fill="#4C6361" text-anchor="end">LC11</text>
+<text x="1366" y="322" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Local interface</text>
+<text x="1366" y="343" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">STOP ALL, pair, RGB, buzzer</text>
+<rect x="1350" y="440" width="270" height="90" rx="10" fill="#FFFFFF" stroke="#3E4C59" stroke-width="2"/>
+<rect x="1350" y="440" width="6" height="90" rx="3" fill="#3E4C59"/>
+<text x="1610" y="462" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" fill="#4C6361" text-anchor="end">LC15</text>
+<text x="1366" y="462" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Time and storage</text>
+<text x="1366" y="483" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">RTC 24 h backup, 8 MB flash</text>
+<rect x="1350" y="580" width="270" height="90" rx="10" fill="#FFFFFF" stroke="#7B4FA0" stroke-width="2"/>
+<rect x="1350" y="580" width="6" height="90" rx="3" fill="#7B4FA0"/>
+<text x="1610" y="602" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" fill="#4C6361" text-anchor="end">LC8</text>
+<text x="1366" y="602" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Environment sensing</text>
+<text x="1366" y="623" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">outdoor air T at the hub</text>
+<rect x="1660" y="590" width="280" height="90" rx="10" fill="#FFFFFF" stroke="#2E9BC0" stroke-width="2"/>
+<rect x="1660" y="590" width="6" height="90" rx="3" fill="#2E9BC0"/>
+<text x="1930" y="612" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" fill="#4C6361" text-anchor="end">LC10</text>
+<text x="1676" y="612" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Short-range radio</text>
+<text x="1676" y="633" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">20 links, Coded PHY</text>
+<rect x="1660" y="730" width="280" height="90" rx="10" fill="#FFFFFF" stroke="#B8660B" stroke-width="2"/>
+<rect x="1660" y="730" width="6" height="90" rx="3" fill="#B8660B"/>
+<text x="1930" y="752" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" fill="#4C6361" text-anchor="end">LC1 + LC2</text>
+<text x="1676" y="752" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Energy and power</text>
+<text x="1676" y="773" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">5 V SELV → 3.3 V</text>
+<rect x="1350" y="730" width="270" height="90" rx="10" fill="#FFFFFF" stroke="#4C6361" stroke-width="2"/>
+<rect x="1350" y="730" width="6" height="90" rx="3" fill="#4C6361"/>
+<text x="1610" y="752" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" fill="#4C6361" text-anchor="end">LC12</text>
+<text x="1366" y="752" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Protection</text>
+<text x="1366" y="773" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#4C6361" text-anchor="start">PTC, TVS, ESD on buttons, USB</text>
+<path d="M1620,205 L1660,205" fill="none" stroke="#3E4C59" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-sig)" marker-start="url(#a-sig)"/>
+<path d="M1620,345 L1660,345" fill="none" stroke="#3E4C59" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-sig)" marker-start="url(#a-sig)"/>
+<path d="M1620,485 L1660,485" fill="none" stroke="#3E4C59" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-sig)" marker-start="url(#a-sig)"/>
+<path d="M1620,625 L1640,625 L1640,535 L1660,535" fill="none" stroke="#7B4FA0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-ana)"/>
+<path d="M1800,550 L1800,590" fill="none" stroke="#3E4C59" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-sig)" marker-start="url(#a-sig)"/>
+<rect x="1750.2" y="563.0" width="99.6" height="16" rx="4" fill="#F3F8F5" opacity="0.94"/>
+<text x="1800" y="573" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="500" fill="#3E4C59" text-anchor="middle">orders / reports</text>
+<path d="M1250,230 L1305,230 L1305,875 L1950,875 L1950,635 L1940,635" fill="none" stroke="#2E9BC0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 6" marker-end="url(#a-sig)" marker-start="url(#a-sig)"/>
+<rect x="1436.9" y="855.0" width="366.2" height="18" rx="4" fill="#F3F8F5" opacity="0.94"/>
+<text x="1620" y="867" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#2E9BC0" text-anchor="middle">RF1 · encrypted orders and reports over BLE Coded PHY</text>
+<rect x="40" y="905" width="1920" height="290" rx="10" fill="#FFFFFF" stroke="#DCE7E2" stroke-width="1.5"/>
+<text x="60" y="938" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="800" fill="#10292B" text-anchor="start">Functional chains (logical components in order)</text>
+<rect x="60" y="956" width="300" height="32" rx="6" fill="#E3F1E8" stroke="#2C7A4B" stroke-width="1.5"/>
+<text x="74" y="978" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#10292B" text-anchor="start">FC1 Automatic watering</text>
+<text x="380" y="978" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#10292B" text-anchor="start">LC6 wetness → LC9 → LC10 → hub LC13 decides → LC10 → LC9 order → LC3 charge → LC5 open → LC7 litres → LC9 limit → LC5 close → report</text>
+<rect x="60" y="1000" width="300" height="32" rx="6" fill="#E3F1E8" stroke="#2C7A4B" stroke-width="1.5"/>
+<text x="74" y="1022" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#10292B" text-anchor="start">FC2 Cells pulled while watering</text>
+<text x="380" y="1022" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#10292B" text-anchor="start">LC1 cells gone (LPCOMP) → LC9 → LC4 hold-up 2.5 V → LC5 close from LC3</text>
+<rect x="60" y="1044" width="300" height="32" rx="6" fill="#E3F1E8" stroke="#2C7A4B" stroke-width="1.5"/>
+<text x="74" y="1066" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#10292B" text-anchor="start">FC3 STOP ALL</text>
+<text x="380" y="1066" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#10292B" text-anchor="start">hub LC11 → LC13 → LC10 close to every device → LC9 → LC5 close; each device also ends on its own time limit</text>
+<rect x="60" y="1088" width="300" height="32" rx="6" fill="#E3F1E8" stroke="#2C7A4B" stroke-width="1.5"/>
+<text x="74" y="1110" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#10292B" text-anchor="start">FC4 Frost emptying</text>
+<text x="380" y="1110" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#10292B" text-anchor="start">LC8 air T → hub LC13 trend + LC14 forecast → main valve LC5 close and lock → zone LC5 open 30 min → close</text>
+<rect x="60" y="1132" width="300" height="32" rx="6" fill="#E3F1E8" stroke="#2C7A4B" stroke-width="1.5"/>
+<text x="74" y="1154" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#10292B" text-anchor="start">FC5 Soil analysis</text>
+<text x="380" y="1154" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#10292B" text-anchor="start">probe LC11 → LC16 5 V on → RS-485 reading → LC9 quality flag → LC10 → hub LC15 store → app</text>
+</svg>
