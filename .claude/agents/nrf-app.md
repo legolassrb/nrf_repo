@@ -74,9 +74,9 @@ Skip a branch that `phone-app/design.md` already settles.
 - One phone at a time over Bluetooth. Say so when the place is taken.
 - The app cannot see whether a pipe is empty. Say "locked" and "emptied" only as docs/07 allows.
 - Show how old a value is when the hub is out of reach.
-- No Dewly account and no Dewly cloud without the owner's yes.
-- At home the app talks straight to the hub. Home Assistant gets a short overview and sends the urgent alerts through its own app; the Dewly app sends no notifications.
-- Water by hand may start outside the allowed hours. Warn first when the zone got water in the last 2 h, and let the user choose.
+- No Dewly account. No Dewly server except the opt-in alert relay; anything more needs the owner's yes.
+- At home the app talks straight to the hub. Home Assistant gets a short overview and sends the urgent alerts through its own app. Without Home Assistant the Dewly app sends them: at home from the hub (Local Push Connectivity), away through the opt-in relay.
+- Water by hand may start outside the allowed hours. Warn first when the zone got water in the last 2 h, and let the user choose. Afterwards the zone waits 24 h before automatic watering judges it.
 
 ## What needs the owner's yes
 
