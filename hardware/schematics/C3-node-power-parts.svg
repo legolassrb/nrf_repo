@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2200 760" width="2200" height="760">
+<rect width="2200" height="760" fill="#FFFFFF"/>
+<rect x="12" y="12" width="2176" height="736" fill="none" stroke="#10292B" stroke-width="1.5"/>
+<text x="40" y="62" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="800" fill="#10292B" text-anchor="start">C3 – Node power path: 2 × AA to 3.3 V, with hold-up</text>
+<text x="40" y="100" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400" fill="#4C6361" text-anchor="start">Every part here is on all the time, so quiescent current decides the choice. Sum of always-on parts ≈ 0.7 µA.</text>
+<rect x="40" y="146" width="2120" height="46" fill="#2C7A4B"/>
+<text x="52" y="176" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">Ref</text>
+<text x="179" y="176" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">Part</text>
+<text x="497" y="176" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">Does</text>
+<text x="836" y="176" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">Key figures</text>
+<text x="1260" y="176" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">Why this part</text>
+<text x="1790" y="176" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">Alternatives / risk</text>
+<rect x="40" y="192" width="2120" height="66" fill="#FFFFFF" stroke="#DCE7E2"/>
+<text x="52" y="218" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">BT1</text>
+<text x="179" y="218" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#10292B" text-anchor="start">2 × AA in a sealed bay, spring</text>
+<text x="179" y="240" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#10292B" text-anchor="start">contacts</text>
+<text x="497" y="218" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Energy for a year</text>
+<text x="836" y="218" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Alkaline 1.8–3.2 V, lithium up to about 3.7 V</text>
+<text x="836" y="240" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">fresh</text>
+<text x="1260" y="218" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">The owner&#x27;s choice (D1); changed by hand with gloves</text>
+<text x="1790" y="218" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Cold: alkaline weak below 0 °C; lithium for</text>
+<text x="1790" y="240" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">winter nodes</text>
+<rect x="40" y="258" width="2120" height="66" fill="#F7FAF8" stroke="#DCE7E2"/>
+<text x="52" y="284" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">U101</text>
+<text x="179" y="284" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#10292B" text-anchor="start">TI TPS63900</text>
+<text x="497" y="284" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Buck-boost to V3 = 3.3 V</text>
+<text x="836" y="284" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">1.8–5.5 V in, 75 nA quiescent, input current limit</text>
+<text x="836" y="306" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">set by resistors</text>
+<text x="1260" y="284" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">One rail from fresh lithium to empty alkaline; current limit</text>
+<text x="1260" y="306" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">spares cold cells</text>
+<text x="1790" y="284" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">TPS63802 (more Iq); direct VDD supply fails</text>
+<text x="1790" y="306" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">above 3.6 V</text>
+<rect x="40" y="324" width="2120" height="66" fill="#FFFFFF" stroke="#DCE7E2"/>
+<text x="52" y="350" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">U103</text>
+<text x="179" y="350" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#10292B" text-anchor="start">TI LM66100</text>
+<text x="497" y="350" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Ideal diode on the cell side</text>
+<text x="836" y="350" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">1.5–5.5 V, 150 nA, blocks reverse voltage to −6 V</text>
+<text x="1260" y="350" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Reversed cells do no harm; cell side drops to 0 V when cells</text>
+<text x="1260" y="372" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">are pulled, so firmware sees it</text>
+<text x="1790" y="350" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">P-MOSFET guard: cheaper, but back-feeds the</text>
+<text x="1790" y="372" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">bay</text>
+<rect x="40" y="390" width="2120" height="44" fill="#F7FAF8" stroke="#DCE7E2"/>
+<text x="52" y="416" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">U104</text>
+<text x="179" y="416" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#10292B" text-anchor="start">TI LM66100</text>
+<text x="497" y="416" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">ORs the hold-up into VSYS</text>
+<text x="836" y="416" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Same as U103</text>
+<text x="1260" y="416" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Same part twice: one stock item</text>
+<text x="1790" y="416" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Schottky: 0.3 V lost</text>
+<rect x="40" y="434" width="2120" height="66" fill="#FFFFFF" stroke="#DCE7E2"/>
+<text x="52" y="460" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">U102</text>
+<text x="179" y="460" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#10292B" text-anchor="start">TI TPS70925</text>
+<text x="497" y="460" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">2.5 V hold-up LDO from VRES</text>
+<text x="836" y="460" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Up to 30 V in, about 1 µA quiescent (check)</text>
+<text x="1260" y="460" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Takes 6–9 V from the reserve; 2.5 V is below any live pair of</text>
+<text x="1260" y="482" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">cells, so it only acts when cells are gone</text>
+<text x="1790" y="460" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Any 12 V+ low-Iq LDO</text>
+<rect x="40" y="500" width="2120" height="66" fill="#F7FAF8" stroke="#DCE7E2"/>
+<text x="52" y="526" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">R101/R102</text>
+<text x="179" y="526" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#10292B" text-anchor="start">10 MΩ / 10 MΩ, 1 %</text>
+<text x="497" y="526" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Cell voltage to AIN3 and LPCOMP</text>
+<text x="836" y="526" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">0.18 µA at 3.6 V</text>
+<text x="1260" y="526" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Always on without a switch; C101 100 nF lets the ADC sample it</text>
+<text x="1790" y="526" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Switched divider: more parts, pin</text>
+<text x="1790" y="548" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">over-voltage risk</text>
+<rect x="40" y="566" width="2120" height="44" fill="#FFFFFF" stroke="#DCE7E2"/>
+<text x="52" y="592" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">D102</text>
+<text x="179" y="592" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#10292B" text-anchor="start">BAT54 Schottky</text>
+<text x="497" y="592" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Clamp on VBAT_SENSE</text>
+<text x="836" y="592" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Holds the pin above −0.3 V</text>
+<text x="1260" y="592" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Reversed cells push −1.8 V into the divider</text>
+<text x="1790" y="592" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">–</text>
+<line x1="167.2" y1="146" x2="167.2" y2="610" stroke="#DCE7E2"/>
+<line x1="485.2" y1="146" x2="485.2" y2="610" stroke="#DCE7E2"/>
+<line x1="824.4" y1="146" x2="824.4" y2="610" stroke="#DCE7E2"/>
+<line x1="1248.4" y1="146" x2="1248.4" y2="610" stroke="#DCE7E2"/>
+<line x1="1778.4" y1="146" x2="1778.4" y2="610" stroke="#DCE7E2"/>
+<rect x="1560" y="660" width="616" height="76" fill="#F3F8F5" stroke="#10292B"/>
+<text x="1580" y="688" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#2C7A4B" text-anchor="start">Dewly · component sheet · rev A draft</text>
+<text x="1580" y="714" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">Sheet C3 (10/16) · 21 Dec 2026 · not for production</text>
+<text x="40" y="716" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">Figures marked check are not yet confirmed against the datasheet. Source data: hardware/schematics/components.py</text>
+</svg>

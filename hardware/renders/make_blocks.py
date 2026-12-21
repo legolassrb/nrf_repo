@@ -61,9 +61,9 @@ def system():
     # ---------------- outdoor wall: hub ----------------
     s.frame(520, 92, 600, 470, "OUTSIDE WALL, under the eaves")
     hub = s.block(548, 130, 360, 300, "Garden hub", [
-        "U201 Raytac MDBT50Q-U1MV2 (nRF52840)",
-        "   + external 2.4 GHz antenna, 3 dBi",
-        "U202 Raytac AN7002Q (nRF7002, Wi-Fi 6)",
+        "U201 Raytac AN02U53U combo module:",
+        "   nRF5340 (host + BLE) + nRF7002 (Wi-Fi 6)",
+        "   BLE dipole 3 dBi + internal Wi-Fi FPC",
         "U203 MX25R6435F, 8 MB QSPI flash",
         "U204 RV-3028-C7 RTC + backup cap (G5)",
         "U205 SHT40 air temperature (frost F6)",
@@ -355,40 +355,46 @@ def hub_board():
     s = Svg(1800, 1060)
     s.text(40, 46, "DWL-HUB rev A – garden hub board", size=26, weight=800)
     s.text(40, 70, "Board 100 × 70 mm, 4 layers. Mains stays outside the box: only 5 V SELV comes in (HUB-18). "
-           "Two modules, two antennas, apart.", size=14, color=QUIET)
+           "One combo module (nRF5340 + nRF7002), two antennas, apart.", size=14, color=QUIET)
     s.frame(30, 90, 1740, 950, "«block» DWL-HUB  (IP66 wall box)", color=LEAF, dash=None, fill="#FBFDFC")
 
     s.block(60, 140, 290, 128, "Power in · J101", ["cable gland M16, 2-wire", "F101 PTC 1.1 A, D101 SMAJ6.5A TVS",
                                                "Q101 reverse guard", "5 V from the outdoor adapter"], accent=DAWN, ref="J101")
-    s.block(60, 310, 290, 110, "3.3 V regulator", ["U101 TI TLV62569, 2 A buck", "nRF7002 peaks ~260 mA in TX",
+    s.block(60, 310, 290, 110, "3.3 V regulator", ["U101 TI TLV62569, 2 A buck", "module peaks ~260 mA in Wi-Fi TX",
                                                  "C: 2 × 22 µF out, ferrite to RF"], accent=DAWN, ref="U101")
     s.block(60, 460, 290, 110, "USB-C service · J102", ["inside, behind the lid", "bench power, console, DFU",
                                                        "D102 ideal-diode OR with 5 V in"], accent=DAWN, ref="J102")
     s.block(60, 610, 290, 128, "Real-time clock", ["U204 Micro Crystal RV-3028-C7", "45 nA, I²C 0x52",
                                                  "C204 0.1 F backup: > 24 h (G5)", "summer time in firmware"], accent=SIGNAL, ref="U204")
 
-    s.block(560, 140, 460, 360, "Host MCU + Bluetooth", [
-        "U201 Raytac MDBT50Q-U1MV2 (nRF52840)",
-        "u.FL → bulkhead RP-SMA → 3 dBi dipole",
-        "BLE central: 18 nodes + probe + phone = 20",
+    s.frame(548, 112, 690, 400, "U201 Raytac AN02U53U · nRF5340 + nRF7002 in one certified module, 16.4 × 21 mm",
+            color=LEAF, dash=None, fill="#F1F7F3", size=13)
+    s.block(570, 150, 330, 340, "nRF5340 (host + Bluetooth)", [
+        "App core: Cortex-M33 128 MHz,",
+        "1 MB flash, 512 KB RAM",
+        "   → Wi-Fi stack, MQTT, rules, history",
+        "Net core: Cortex-M33 64 MHz",
+        "   → BLE controller, 20 links (D4)",
         "Coded PHY to every node (HUB-14)",
         "",
-        "QSPI → U203 8 MB flash (history, images)",
-        "SPIM3 32 MHz → U202 nRF7002 (Wi-Fi)",
-        "3-wire coexistence with the nRF7002",
-        "TWIM0 → RTC, SHT40, expansion",
-        "USBD → J102 (CDC console, DFU)",
-        "Y201 32.768 kHz crystal",
-    ], accent=LEAF, ref="U201", part="nRF52840 module")
-    s.block(1260, 140, 470, 200, "Wi-Fi companion", [
-        "U202 Raytac AN7002Q (nRF7002), chip antenna",
-        "Wi-Fi 6, 2.4 + 5 GHz, WPA3, pre-certified",
-        "at the opposite board edge from U201's",
-        "antenna feed: ≥ 60 mm apart, cross-polarised",
-        "IOVDD 3.3 V, VBAT 3.3 V, BUCKEN + IOVDD_EN",
-        "from host GPIOs (Wi-Fi fully off when idle)",
-    ], accent="#1F6F8B", ref="U202", part="nRF7002 module")
-    s.block(1260, 380, 470, 110, "Flash", ["U203 Macronix MX25R6435F, 8 MB, QSPI",
+        "BLE u.FL → RP-SMA → 3 dBi dipole",
+        "USBD → J102 · SPIM4 → U203",
+        "TWIM → RTC, SHT40, expansion",
+    ], accent=LEAF, ref="nRF5340", part="Nordic nRF5340")
+    s.block(930, 150, 290, 340, "nRF7002 (Wi-Fi 6)", [
+        "802.11ax, 2.4 + 5 GHz, WPA3",
+        "Target Wake Time: low power",
+        "inside the module: host bus,",
+        "BUCKEN, IOVDD and coexistence",
+        "already wired",
+        "",
+        "Wi-Fi u.FL → dual-band FPC",
+        "antenna at the far board edge",
+        "260 mA peak in TX",
+    ], accent="#1F6F8B", ref="nRF7002", part="Nordic nRF7002")
+    s.path("M900,320 L930,320", color=SIGNAL, sw=3, arrow="sig", arrow_start=True)
+    s.label(915, 342, "bus + coex", color=SIGNAL, size=10)
+    s.block(1260, 380, 470, 110, "Flash", ["U203 Macronix MX25R6435F, 8 MB, SPI",
                                           "2 years of history (G16) + 2 firmware slots (G8)"], accent=SIGNAL, ref="U203")
     s.block(1260, 530, 470, 110, "Outdoor air temperature", ["U205 Sensirion SHT40 on a board tongue",
                                                           "behind the vent: one more frost reading (HUB-19)"],
@@ -408,31 +414,24 @@ def hub_board():
     s.label(205, 290, "5V_IN", color=DAWN, size=11, family=MONO)
     s.path("M350,515 L380,515 L380,290 L350,290", color=DAWN, sw=3, arrow="dawn")
     s.label(380, 400, "5V_USB", color=DAWN, size=11, family=MONO)
-    s.path("M350,365 L560,365", color=DAWN, sw=3, arrow="dawn")
-    s.label(455, 357, "3V3", color=DAWN, size=11, family=MONO)
-    s.path("M450,365 L450,110 L1495,110 L1495,140", color=DAWN, sw=3, arrow="dawn")
-    s.label(980, 102, "3V3 → nRF7002 VBAT + IOVDD", color=DAWN, size=11)
-    s.path("M1020,200 L1260,200", color=SIGNAL, sw=2.4, arrow="sig", arrow_start=True)
-    s.label(1140, 192, "SPI: SCK MOSI MISO CS", color=SIGNAL, size=11, family=MONO)
-    s.path("M1020,240 L1260,240", color=SIGNAL, sw=2, arrow="sig", arrow_start=True)
-    s.label(1140, 232, "IRQ, BUCKEN, IOVDD_EN", color=SIGNAL, size=11, family=MONO)
-    s.path("M1020,280 L1260,280", color=SIGNAL, sw=2, arrow="sig", arrow_start=True)
-    s.label(1140, 272, "COEX: REQ, STATUS0, GRANT", color=SIGNAL, size=11, family=MONO)
-    s.path("M1020,430 L1260,430", color=SIGNAL, sw=2.4, arrow="sig", arrow_start=True)
-    s.label(1140, 422, "QSPI ×6", color=SIGNAL, size=11, family=MONO)
-    s.path("M1020,470 L1140,470 L1140,580 L1260,580", color=SIGNAL, sw=2, arrow="sig", arrow_start=True)
-    s.label(1140, 520, "I²C", color=SIGNAL, size=11, family=MONO)
-    s.path("M1260,750 L1200,750 L1200,490 L1020,490", color=SIGNAL, sw=2, arrow="sig", arrow_start=True)
+    s.path("M350,365 L570,365", color=DAWN, sw=3, arrow="dawn")
+    s.label(460, 357, "3V3", color=DAWN, size=11, family=MONO)
+    s.path("M1238,430 L1260,430", color=SIGNAL, sw=2.4, arrow="sig", arrow_start=True)
+    s.label(1249, 452, "SPI", color=SIGNAL, size=11, family=MONO)
+    s.path("M1238,470 L1245,470 L1245,580 L1260,580", color=SIGNAL, sw=2, arrow="sig", arrow_start=True)
+    s.label(1249, 530, "I²C", color=SIGNAL, size=11, family=MONO)
+    s.path("M1260,750 L1250,750 L1250,610 L1250,610", color=SIGNAL, sw=0.1)
+    s.path("M1260,750 L1200,750 L1200,512", color=SIGNAL, sw=2, arrow="sig", arrow_start=True)
     s.label(1200, 640, "BTN, LED, BZ", color=SIGNAL, size=11, family=MONO)
-    s.path("M350,674 L470,674 L470,470 L560,470", color=SIGNAL, sw=2, arrow="sig", arrow_start=True)
+    s.path("M350,674 L470,674 L470,470 L570,470", color=SIGNAL, sw=2, arrow="sig", arrow_start=True)
     s.label(470, 690, "I²C + INT", color=SIGNAL, size=11, family=MONO)
-    s.path("M790,500 L790,560", color=SIGNAL, sw=2, arrow="sig", arrow_start=True)
-    s.path("M560,420 L525,420 L525,765 L560,765", color=SIGNAL, sw=2, arrow="sig", arrow_start=True)
+    s.path("M790,512 L790,560", color=SIGNAL, sw=2, arrow="sig", arrow_start=True)
+    s.path("M570,440 L525,440 L525,765 L560,765", color=SIGNAL, sw=2, arrow="sig", arrow_start=True)
     s.label(525, 790, "SWD", color=SIGNAL, size=11, family=MONO)
 
     # antennas
     s.block(560, 880, 460, 130, "Antennas", ["ANT1: BLE dipole on top of the box, vertical",
-                                            "ANT2: Wi-Fi chip antenna inside, horizontal edge",
+                                            "ANT2: dual-band FPC Wi-Fi antenna inside, far edge",
                                             "keep them 60 mm apart, ground edge between them",
                                             "measure RSSI to every main valve first (INS-10)"], accent=RF)
     s.block(60, 800, 430, 210, "Outside the box", ["5 V adapter, outdoor rated, on an RCD outlet",

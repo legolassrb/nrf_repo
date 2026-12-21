@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2200 1310" width="2200" height="1310">
+<rect width="2200" height="1310" fill="#FFFFFF"/>
+<rect x="12" y="12" width="2176" height="1286" fill="none" stroke="#10292B" stroke-width="1.5"/>
+<text x="40" y="62" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="800" fill="#10292B" text-anchor="start">L1 – Node floorplan: one layout around the BLE module</text>
+<text x="40" y="100" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400" fill="#4C6361" text-anchor="start">Proposed placement for the KiCad layout. Zones, not final positions.</text>
+<rect x="260" y="230" width="550.0" height="880.0" rx="14" fill="#1A5C38" fill-opacity="0.08" stroke="#10292B" stroke-width="3"/>
+<rect x="458.0" y="208.0" width="154.0" height="77.0" fill="none" stroke="#B3261E" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="623" y="199" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#B3261E" text-anchor="start">antenna keep-out, all layers</text>
+<rect x="477.25" y="241.0" width="115.5" height="170.5" rx="4" fill="#B3B8BA" stroke="#10292B" stroke-width="2"/>
+<text x="535" y="329" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#10292B" text-anchor="middle">U201</text>
+<text x="535" y="351" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#10292B" text-anchor="middle">MDBT50Q</text>
+<rect x="282.0" y="428.0" width="506.0" height="143.0" rx="6" fill="#2C7A4B" fill-opacity="0.14" stroke="#2C7A4B" stroke-width="2.5"/>
+<text x="292" y="454" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#10292B" text-anchor="start">MCU support · all variants</text>
+<text x="292" y="476" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">Y201 crystal, decoupling, SHT40 (U401)</text>
+<text x="292" y="497" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">SW401 + D401 under the lid button</text>
+<text x="292" y="518" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">J201 Tag-Connect pads</text>
+<rect x="282.0" y="593.0" width="220.0" height="242.0" rx="6" fill="#7B4FA0" fill-opacity="0.14" stroke="#7B4FA0" stroke-width="2.5"/>
+<text x="292" y="619" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#10292B" text-anchor="start">Sensors · Z, M</text>
+<text x="292" y="641" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">J401 stake M8 [Z]</text>
+<text x="292" y="662" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">J402 flow M8 [Z, M]</text>
+<text x="292" y="683" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">Q401, Q402, U402 ESD</text>
+<text x="292" y="704" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">J403 expansion</text>
+<text x="292" y="725" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">→ left wall sockets</text>
+<rect x="524.0" y="593.0" width="264.0" height="242.0" rx="6" fill="#B3261E" fill-opacity="0.14" stroke="#B3261E" stroke-width="2.5"/>
+<text x="534" y="619" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#10292B" text-anchor="start">Valve drive · Z, M</text>
+<text x="534" y="641" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">U301 charger, U302 DRV8876</text>
+<text x="534" y="662" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">C301–C304 EDLC (4 × Ø10)</text>
+<text x="534" y="683" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">J301 + D301 → right gland</text>
+<text x="534" y="704" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">DNP on P</text>
+<rect x="282.0" y="857.0" width="506.0" height="110.0" rx="6" fill="#E07B39" fill-opacity="0.14" stroke="#E07B39" stroke-width="2.5" stroke-dasharray="10 6"/>
+<text x="292" y="883" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#10292B" text-anchor="start">Probe option · P only</text>
+<text x="292" y="905" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">U501 5 V boost, U502 RS-485, J501</text>
+<text x="292" y="926" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">DNP on Z and M</text>
+<rect x="282.0" y="989.0" width="506.0" height="99.0" rx="6" fill="#B8660B" fill-opacity="0.14" stroke="#B8660B" stroke-width="2.5"/>
+<text x="292" y="1015" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#10292B" text-anchor="start">Power · all variants</text>
+<text x="292" y="1037" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">U101, U103, U104, U102, divider; J101 cells from the bay below</text>
+<text x="535" y="1144" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#10292B" text-anchor="middle">DWL-NODE · 50 × 80 mm · 4 layers · top view, antenna end up</text>
+<text x="930" y="250" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#10292B" text-anchor="start">Same board for Z, M and P</text>
+<text x="930" y="284" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#4C6361" text-anchor="start">The nRF52840 module is the anchor: top edge, centred, antenna</text>
+<text x="930" y="312" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#4C6361" text-anchor="start">hanging over the keep-out under the antenna end of the box.</text>
+<text x="930" y="340" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#4C6361" text-anchor="start"></text>
+<text x="930" y="362" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#10292B" text-anchor="start">Variants change only what is fitted:</text>
+<text x="930" y="392" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#4C6361" text-anchor="start">Z zone node: everything except the probe option</text>
+<text x="930" y="420" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#4C6361" text-anchor="start">M main valve: no stake socket; may fit MDBT50Q-U1MV2</text>
+<text x="930" y="448" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#4C6361" text-anchor="start">   (u.FL, same footprint) for the cellar wall</text>
+<text x="930" y="476" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#4C6361" text-anchor="start">P soil probe: no valve drive, no flow socket; probe option fitted</text>
+<text x="930" y="504" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#4C6361" text-anchor="start"></text>
+<text x="930" y="526" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#10292B" text-anchor="start">Layout rules</text>
+<text x="930" y="556" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#4C6361" text-anchor="start">• ground pour on all layers except under the antenna keep-out</text>
+<text x="930" y="584" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#4C6361" text-anchor="start">• valve current loop (C30x → U302 → J301) short, on the right edge,</text>
+<text x="930" y="612" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#4C6361" text-anchor="start">   away from the module and the stake input</text>
+<text x="930" y="640" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#4C6361" text-anchor="start">• sockets on the left edge match the left wall of the box</text>
+<text x="930" y="668" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#4C6361" text-anchor="start">• SHT40 near the vent membrane, on a slot-isolated tongue</text>
+<text x="930" y="696" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#4C6361" text-anchor="start">• one assembly drawing with a Z/M/P fit table</text>
+<rect x="1560" y="1210" width="616" height="76" fill="#F3F8F5" stroke="#10292B"/>
+<text x="1580" y="1238" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#2C7A4B" text-anchor="start">Dewly · component sheet · rev A draft</text>
+<text x="1580" y="1264" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">Sheet L1 (15/16) · 21 Dec 2026 · not for production</text>
+<text x="40" y="1266" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">Figures marked check are not yet confirmed against the datasheet. Source data: hardware/schematics/components.py</text>
+</svg>

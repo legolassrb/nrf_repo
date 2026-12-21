@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2200 720" width="2200" height="720">
+<rect width="2200" height="720" fill="#FFFFFF"/>
+<rect x="12" y="12" width="2176" height="696" fill="none" stroke="#10292B" stroke-width="1.5"/>
+<text x="40" y="62" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="800" fill="#10292B" text-anchor="start">C2 – Hub radio: nRF5340 + nRF7002 in one module</text>
+<text x="40" y="100" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400" fill="#4C6361" text-anchor="start">The hub runs Wi-Fi, MQTT, the watering rules and 20 Bluetooth links at once. Nordic advises the nRF5340 as host: the nRF52840 does not have enough RAM for Bluetooth</text>
+<text x="40" y="126" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400" fill="#4C6361" text-anchor="start">and Wi-Fi together.</text>
+<rect x="40" y="172" width="2120" height="46" fill="#2C7A4B"/>
+<text x="52" y="202" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">Option</text>
+<text x="434" y="202" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">What it is</text>
+<text x="900" y="202" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">Memory</text>
+<text x="1197" y="202" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">Bluetooth links</text>
+<text x="1536" y="202" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">Verdict</text>
+<rect x="40" y="218" width="2120" height="66" fill="#E3F1E8" stroke="#DCE7E2"/>
+<rect x="40" y="218" width="7" height="66" fill="#2C7A4B"/>
+<text x="52" y="244" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Raytac AN02U53U (u.FL / u.FL), AN02C53C</text>
+<text x="52" y="266" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">(chip)</text>
+<text x="434" y="244" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">nRF5340 + nRF7002 combo module, Wi-Fi 6 2.4 + 5 GHz,</text>
+<text x="434" y="266" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">16.4 × 21 mm</text>
+<text x="900" y="244" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">App core 1 MB flash, 512 KB RAM</text>
+<text x="1197" y="244" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Net core runs the BLE controller; 20</text>
+<text x="1197" y="266" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">links to prove (H-M6)</text>
+<text x="1536" y="244" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">CHOSEN. One certified module, two antenna ports, same SDK as the nodes.</text>
+<text x="1536" y="266" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Prototype on the nRF7002 DK, which has the same chip pair.</text>
+<rect x="40" y="284" width="2120" height="44" fill="#F7FAF8" stroke="#DCE7E2"/>
+<text x="52" y="310" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Raytac MDBT53-U1M + AN7002Q-U</text>
+<text x="434" y="310" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Same chips as two modules</text>
+<text x="900" y="310" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Same</text>
+<text x="1197" y="310" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Same</text>
+<text x="1536" y="310" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Fallback if the combo module is short; more board space and routing.</text>
+<rect x="40" y="328" width="2120" height="44" fill="#FFFFFF" stroke="#DCE7E2"/>
+<text x="52" y="354" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Fanstel WT02E40E / WT02C40C</text>
+<text x="434" y="354" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">nRF5340 + nRF7002 combo, u.FL or chip antennas</text>
+<text x="900" y="354" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Same</text>
+<text x="1197" y="354" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Same</text>
+<text x="1536" y="354" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Second source for the combo module.</text>
+<rect x="40" y="372" width="2120" height="44" fill="#F7FAF8" stroke="#DCE7E2"/>
+<text x="52" y="398" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">nRF52840 + nRF7002 (rev A draft)</text>
+<text x="434" y="398" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Host with 256 KB RAM</text>
+<text x="900" y="398" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">256 KB RAM</text>
+<text x="1197" y="398" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">20 links plus Wi-Fi do not fit</text>
+<text x="1536" y="398" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Dropped: Nordic lists it as RAM-limited for BLE + Wi-Fi.</text>
+<rect x="40" y="416" width="2120" height="44" fill="#FFFFFF" stroke="#DCE7E2"/>
+<text x="52" y="442" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">nRF54LM20 + nRF7002</text>
+<text x="434" y="442" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Newer host, nRF70 compatible</text>
+<text x="900" y="442" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Larger than nRF54L15 (check)</text>
+<text x="1197" y="442" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">To check</text>
+<text x="1536" y="442" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Rev B candidate once the SDK support matures.</text>
+<rect x="40" y="460" width="2120" height="66" fill="#F7FAF8" stroke="#DCE7E2"/>
+<text x="52" y="486" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">ESP32-C6</text>
+<text x="434" y="486" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Wi-Fi 6 + BLE 5 + 802.15.4, single chip</text>
+<text x="900" y="486" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Internal SRAM, external flash</text>
+<text x="1197" y="486" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Many links in NimBLE; one shared radio</text>
+<text x="1197" y="508" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">path</text>
+<text x="1536" y="486" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Not chosen: Wi-Fi and Bluetooth share one radio in time slices, other SDK.</text>
+<text x="1536" y="508" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Cost-down option.</text>
+<rect x="40" y="526" width="2120" height="44" fill="#FFFFFF" stroke="#DCE7E2"/>
+<text x="52" y="552" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Silicon Labs SiWx917</text>
+<text x="434" y="552" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Wi-Fi 6 + BLE 5.4 SoC, very low Wi-Fi power</text>
+<text x="900" y="552" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Up to 672 KB RAM</text>
+<text x="1197" y="552" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Few simultaneous BLE links</text>
+<text x="1536" y="552" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Rejected: far fewer than the 20 links D4 needs.</text>
+<line x1="421.59999999999997" y1="172" x2="421.59999999999997" y2="570" stroke="#DCE7E2"/>
+<line x1="888.0" y1="172" x2="888.0" y2="570" stroke="#DCE7E2"/>
+<line x1="1184.8" y1="172" x2="1184.8" y2="570" stroke="#DCE7E2"/>
+<line x1="1524.0" y1="172" x2="1524.0" y2="570" stroke="#DCE7E2"/>
+<rect x="1560" y="620" width="616" height="76" fill="#F3F8F5" stroke="#10292B"/>
+<text x="1580" y="648" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#2C7A4B" text-anchor="start">Dewly · component sheet · rev A draft</text>
+<text x="1580" y="674" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">Sheet C2 (9/16) · 21 Dec 2026 · not for production</text>
+<text x="40" y="676" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">Figures marked check are not yet confirmed against the datasheet. Source data: hardware/schematics/components.py</text>
+</svg>

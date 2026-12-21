@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2200 760" width="2200" height="760">
+<rect width="2200" height="760" fill="#FFFFFF"/>
+<rect x="12" y="12" width="2176" height="736" fill="none" stroke="#10292B" stroke-width="1.5"/>
+<text x="40" y="62" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="800" fill="#10292B" text-anchor="start">C5 – Node sensors and interfaces</text>
+<text x="40" y="100" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400" fill="#4C6361" text-anchor="start">Everything outside the box goes through IP67 M8 sockets with ESD protection, and is powered only while read.</text>
+<rect x="40" y="146" width="2120" height="46" fill="#2C7A4B"/>
+<text x="52" y="176" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">Ref</text>
+<text x="179" y="176" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">Part</text>
+<text x="497" y="176" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">Does</text>
+<text x="836" y="176" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">Key figures</text>
+<text x="1260" y="176" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">Why this part</text>
+<text x="1790" y="176" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">Alternatives / risk</text>
+<rect x="40" y="192" width="2120" height="88" fill="#FFFFFF" stroke="#DCE7E2"/>
+<text x="52" y="218" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">DWL-STAKE</text>
+<text x="179" y="218" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#10292B" text-anchor="start">Own potted PCB: Schmitt RC</text>
+<text x="179" y="240" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#10292B" text-anchor="start">oscillator (74LVC1G14) at ~1 MHz,</text>
+<text x="179" y="262" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#10292B" text-anchor="start">peak detector, 10 k NTC</text>
+<text x="497" y="218" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Soil wetness and temperature</text>
+<text x="836" y="218" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">5 ms per reading on VSTK</text>
+<text x="1260" y="218" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Capacitive: no corroding electrodes; one cable for both values</text>
+<text x="1790" y="218" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Resistive stake: corrodes. Commercial</text>
+<text x="1790" y="240" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">probes: no NTC</text>
+<rect x="40" y="280" width="2120" height="44" fill="#F7FAF8" stroke="#DCE7E2"/>
+<text x="52" y="306" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Q401, Q402</text>
+<text x="179" y="306" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#10292B" text-anchor="start">DMG2305UX P-MOSFET</text>
+<text x="497" y="306" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Switch VSTK and VSW</text>
+<text x="836" y="306" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Low gate threshold, off by pull-up</text>
+<text x="1260" y="306" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Sensors draw nothing between readings</text>
+<text x="1790" y="306" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Load-switch IC: more Iq</text>
+<rect x="40" y="324" width="2120" height="44" fill="#FFFFFF" stroke="#DCE7E2"/>
+<text x="52" y="350" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">U401</text>
+<text x="179" y="350" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#10292B" text-anchor="start">Sensirion SHT40</text>
+<text x="497" y="350" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Air temperature + humidity in the box</text>
+<text x="836" y="350" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">I²C 0x44, ±0.2 °C typical (check), sub-µA idle</text>
+<text x="1260" y="350" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Frost lockout (NOD-9) and a condensation alarm</text>
+<text x="1790" y="350" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">TMP117: temperature only</text>
+<rect x="40" y="368" width="2120" height="44" fill="#F7FAF8" stroke="#DCE7E2"/>
+<text x="52" y="394" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">J401, J402</text>
+<text x="179" y="394" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#10292B" text-anchor="start">M8 4-pin A-coded panel sockets</text>
+<text x="497" y="394" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Stake and flow meter</text>
+<text x="836" y="394" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">IP67</text>
+<text x="1260" y="394" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Standard outdoor sensor plug, cheap cables</text>
+<text x="1790" y="394" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Cable glands: no unplugging</text>
+<rect x="40" y="412" width="2120" height="44" fill="#FFFFFF" stroke="#DCE7E2"/>
+<text x="52" y="438" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">–</text>
+<text x="179" y="438" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#10292B" text-anchor="start">Reed-contact flow meter</text>
+<text x="497" y="438" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Litres per zone</text>
+<text x="836" y="438" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Pulse per litre, no power</text>
+<text x="1260" y="438" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Counted by GPIOTE → PPI → TIMER with the CPU asleep</text>
+<text x="1790" y="438" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Hall meters draw mA all the time</text>
+<rect x="40" y="456" width="2120" height="44" fill="#F7FAF8" stroke="#DCE7E2"/>
+<text x="52" y="482" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">U402</text>
+<text x="179" y="482" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#10292B" text-anchor="start">TI TPD4E05U06</text>
+<text x="497" y="482" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">ESD on J401/J402 lines</text>
+<text x="836" y="482" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">4 channels, low capacitance</text>
+<text x="1260" y="482" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Every pin that leaves the box</text>
+<text x="1790" y="482" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">–</text>
+<rect x="40" y="500" width="2120" height="44" fill="#FFFFFF" stroke="#DCE7E2"/>
+<text x="52" y="526" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">SW401, D401</text>
+<text x="179" y="526" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#10292B" text-anchor="start">Button + bi-colour LED, light pipe</text>
+<text x="497" y="526" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Pair, 5-minute watering (G1)</text>
+<text x="836" y="526" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">LED only after a press</text>
+<text x="1260" y="526" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Usable without the app</text>
+<text x="1790" y="526" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">–</text>
+<rect x="40" y="544" width="2120" height="66" fill="#F7FAF8" stroke="#DCE7E2"/>
+<text x="52" y="570" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Y201, J201</text>
+<text x="179" y="570" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#10292B" text-anchor="start">32.768 kHz crystal; Tag-Connect</text>
+<text x="179" y="592" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#10292B" text-anchor="start">TC2030</text>
+<text x="497" y="570" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Low-power timing; programming</text>
+<text x="836" y="570" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">No connector fitted</text>
+<text x="1260" y="570" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Accurate BLE sleep timing; no part cost for SWD</text>
+<text x="1790" y="570" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Internal RC: more radio wake time</text>
+<line x1="167.2" y1="146" x2="167.2" y2="610" stroke="#DCE7E2"/>
+<line x1="485.2" y1="146" x2="485.2" y2="610" stroke="#DCE7E2"/>
+<line x1="824.4" y1="146" x2="824.4" y2="610" stroke="#DCE7E2"/>
+<line x1="1248.4" y1="146" x2="1248.4" y2="610" stroke="#DCE7E2"/>
+<line x1="1778.4" y1="146" x2="1778.4" y2="610" stroke="#DCE7E2"/>
+<rect x="1560" y="660" width="616" height="76" fill="#F3F8F5" stroke="#10292B"/>
+<text x="1580" y="688" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#2C7A4B" text-anchor="start">Dewly · component sheet · rev A draft</text>
+<text x="1580" y="714" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">Sheet C5 (12/16) · 21 Dec 2026 · not for production</text>
+<text x="40" y="716" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">Figures marked check are not yet confirmed against the datasheet. Source data: hardware/schematics/components.py</text>
+</svg>

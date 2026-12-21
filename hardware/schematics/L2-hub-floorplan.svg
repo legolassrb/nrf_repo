@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2200 1070" width="2200" height="1070">
+<rect width="2200" height="1070" fill="#FFFFFF"/>
+<rect x="12" y="12" width="2176" height="1046" fill="none" stroke="#10292B" stroke-width="1.5"/>
+<text x="40" y="62" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="800" fill="#10292B" text-anchor="start">L2 – Hub floorplan: combo module under the antenna</text>
+<text x="40" y="100" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400" fill="#4C6361" text-anchor="start">Proposed placement for the KiCad layout. Zones, not final positions.</text>
+<rect x="160" y="240" width="900.0" height="630.0" rx="14" fill="#1A5C38" fill-opacity="0.08" stroke="#10292B" stroke-width="3"/>
+<rect x="718.0" y="258.0" width="189.0" height="147.6" rx="4" fill="#B3B8BA" stroke="#10292B" stroke-width="2"/>
+<text x="812" y="321" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="800" fill="#10292B" text-anchor="middle">U201 AN02U53U</text>
+<text x="812" y="348" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#10292B" text-anchor="middle">nRF5340 + nRF7002</text>
+<circle cx="952.0" cy="285.0" r="10" fill="#2E9BC0"/>
+<text x="952" y="226" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#2E9BC0" text-anchor="middle">ANT1 u.FL → RP-SMA, top right</text>
+<rect x="187.0" y="258.0" width="216.0" height="81.0" rx="4" fill="#2E9BC0" fill-opacity="0.2" stroke="#2E9BC0" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="295" y="308" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#10292B" text-anchor="middle">ANT2 Wi-Fi FPC, top left</text>
+<line x1="295.0" y1="249.0" x2="952.0" y2="249.0" stroke="#B3261E" stroke-width="2" stroke-dasharray="6 6"/>
+<text x="565" y="226" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#B3261E" text-anchor="middle">≥ 60 mm between antennas</text>
+<rect x="187.0" y="366.0" width="270.0" height="180.0" rx="6" fill="#2C7A4B" fill-opacity="0.14" stroke="#2C7A4B" stroke-width="2.5"/>
+<text x="197" y="392" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#10292B" text-anchor="start">Memory + time</text>
+<text x="197" y="414" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">U203 8 MB flash</text>
+<text x="197" y="435" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">U204 RTC + C204 0.1 F</text>
+<rect x="475.0" y="429.0" width="225.0" height="180.0" rx="6" fill="#3E4C59" fill-opacity="0.14" stroke="#3E4C59" stroke-width="2.5"/>
+<text x="485" y="455" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#10292B" text-anchor="start">Expansion</text>
+<text x="485" y="477" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">J403 I²C, UART, GPIO</text>
+<text x="485" y="498" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">J201 Tag-Connect</text>
+<rect x="718.0" y="429.0" width="315.0" height="270.0" rx="6" fill="#B3261E" fill-opacity="0.14" stroke="#B3261E" stroke-width="2.5"/>
+<text x="728" y="455" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#10292B" text-anchor="start">Controls under the lid</text>
+<text x="728" y="477" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">SW401 STOP ALL</text>
+<text x="728" y="498" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">SW402 pair, D401 RGB</text>
+<text x="728" y="519" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">BZ401 buzzer</text>
+<rect x="187.0" y="564.0" width="270.0" height="279.0" rx="6" fill="#B8660B" fill-opacity="0.14" stroke="#B8660B" stroke-width="2.5"/>
+<text x="197" y="590" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#10292B" text-anchor="start">Power entry</text>
+<text x="197" y="612" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">J101 5 V from the M16 gland</text>
+<text x="197" y="633" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">F101, D101, U102</text>
+<text x="197" y="654" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">U101 3.3 V buck</text>
+<text x="197" y="675" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">J102 USB-C, U103</text>
+<rect x="475.0" y="636.0" width="225.0" height="207.0" rx="6" fill="#7B4FA0" fill-opacity="0.14" stroke="#7B4FA0" stroke-width="2.5"/>
+<text x="485" y="662" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#10292B" text-anchor="start">Outdoor sensor</text>
+<text x="485" y="684" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">U205 SHT40 on a</text>
+<text x="485" y="705" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">slotted tongue</text>
+<text x="485" y="726" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">→ bottom vent</text>
+<text x="610" y="904" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#10292B" text-anchor="middle">DWL-HUB · 100 × 70 mm · 4 layers · top view as mounted</text>
+<text x="1160" y="260" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#10292B" text-anchor="start">Why this placement</text>
+<text x="1160" y="294" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#4C6361" text-anchor="start">• The combo module sits under the antenna bulkhead,</text>
+<text x="1160" y="322" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#4C6361" text-anchor="start">   so the BLE u.FL cable is short.</text>
+<text x="1160" y="350" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#4C6361" text-anchor="start">• The Wi-Fi antenna is at the far edge, 60 mm away,</text>
+<text x="1160" y="378" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#4C6361" text-anchor="start">   ground edge between them.</text>
+<text x="1160" y="406" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#4C6361" text-anchor="start">• Power enters bottom left, next to the gland, and</text>
+<text x="1160" y="434" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#4C6361" text-anchor="start">   never runs under the module.</text>
+<text x="1160" y="462" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#4C6361" text-anchor="start">• STOP ALL sits where the lid button presses it.</text>
+<text x="1160" y="490" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#4C6361" text-anchor="start">• The SHT40 tongue reaches the bottom vent,</text>
+<text x="1160" y="518" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#4C6361" text-anchor="start">   away from the buck converter&#x27;s heat.</text>
+<rect x="1560" y="970" width="616" height="76" fill="#F3F8F5" stroke="#10292B"/>
+<text x="1580" y="998" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#2C7A4B" text-anchor="start">Dewly · component sheet · rev A draft</text>
+<text x="1580" y="1024" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">Sheet L2 (16/16) · 21 Dec 2026 · not for production</text>
+<text x="40" y="1026" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">Figures marked check are not yet confirmed against the datasheet. Source data: hardware/schematics/components.py</text>
+</svg>

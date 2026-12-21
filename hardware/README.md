@@ -1,13 +1,13 @@
 # Dewly hardware – rev A draft
 
-> **Status:** first hardware architecture, initial schematics and housings, 21 December 2026. Nothing is built or ordered. Every value marked *open* waits for a measurement (H-M1 to H-M6) or the owner's yes.
+> **Status:** rev A draft, 21 December 2026. Decisions HW-D1 to HW-D13 **approved by the owner on 21 December 2026**; HW-D14 (hub on nRF5340 + nRF7002) follows the owner's direction and waits for a yes on the module. Nothing is built or ordered. Every value marked *open* waits for a measurement (H-M1 to H-M6).
 >
 > **Agent:** [`nrf-hw`](../.claude/agents/nrf-hw.md) · **Requirements:** [06](../docs/06-smart-irrigation-hub-requirements.md), [08](../docs/08-smart-irrigation-hub-requirement-decomposition.md) · **System design:** [07](../docs/07-smart-irrigation-hub-architecture.md) · **Gaps:** [09](../docs/09-smart-irrigation-hub-requirements-review.md)
 
 Two board designs cover every Dewly device:
 
 - **DWL-NODE**, one board in three assembly variants: **Z** zone node, **M** main valve node, **P** soil probe.
-- **DWL-HUB**, the garden hub on 5 V.
+- **DWL-HUB**, the garden hub on 5 V, built around a stronger chip pair: nRF5340 + nRF7002 in one module.
 - Plus **DWL-STAKE**, a small sensor board potted into the wetness stake.
 
 **The water always stops.** Every valve closes from its own energy reserve, without hub, radio, firmware or cells (F5).
@@ -40,8 +40,8 @@ classDiagram
     }
     class DWL_HUB {
         <<block>>
-        +mcu : MDBT50Q-U1MV2
-        +wifi : AN7002Q
+        +module : AN02U53U
+        +chips : nRF5340 + nRF7002
         +supply : 5 V
     }
     class DWL_STAKE {
@@ -61,6 +61,8 @@ classDiagram
 |---|---|---|
 | **Z** zone node | Everything on sheets N1 to N4 | Probe option (N5) |
 | **M** main valve node | N1 to N4 without the stake input; MDBT50Q-U1MV2 with an external antenna if the cellar wall needs it (INS-10) | Stake socket J401, Q401, probe option |
+
+All three share **one layout** with the Bluetooth module as its anchor: top edge, centred, under the antenna end of the box. Only the fitted parts change ([floorplan L1](schematics/L1-node-floorplan.png)).
 | **P** soil probe | N1, N2, N4 (no flow socket), N5 | Whole valve drive (N3), J401, J402 |
 
 ### Node board
@@ -104,23 +106,24 @@ flowchart LR
 
 ---
 
-## 2. Decisions (proposed, waiting for the owner's yes)
+## 2. Decisions
 
-| # | Decision | Why | Requirement |
-|---|---|---|---|
-| HW-D1 | One node board, three assembly variants | One layout, one test jig, one firmware board target | NOD-7, MVN-4 |
-| HW-D2 | Certified modules, not chip-down: Raytac MDBT50Q (nRF52840) and AN7002Q (nRF7002) | No RF layout risk, existing radio approvals help G22, same chip as the DK | D2, G22 |
-| HW-D3 | 3.3 V from a TPS63900 buck-boost, 75 nA quiescent | Fresh lithium cells reach about 3.6 V and more, empty alkaline 1.8 V: one rail for both, and the input current limit spares cold cells. Answers open question 4 of docs/06 | D1 |
-| HW-D4 | LM66100 ideal diodes instead of a plain reverse-protection FET | Reversed cells do no harm (−6 V standoff), and the cell side drops to 0 V when cells are pulled, so the MCU sees it | D1, NOD-4 |
-| HW-D5 | Valve drive: TPS61040 charges 4 × 1 F EDLC (0.25 F) to 9 V, DRV8876 H-bridge | 458200 coil is 4.8 Ω, 6–9 V, 250 ms ([Hunter](https://hunterindustries.com/irrigation-product/accessories/solenoids)). DRV8876 runs down to 4.5 V and has current sense. **Replaces DRV8871** from docs/07, which needs 6.5 V | F5, NOD-2 |
-| HW-D6 | Hold-up LDO (TPS70925, 2.5 V) from the reserve | When cells are pulled mid-watering, the MCU runs on long enough to close | F5, NOD-4 |
-| HW-D7 | Capacitive wetness stake with NTC on its own potted PCB, M8 4-pin | No corroding electrodes; soil temperature for free | A1, NOD-8, F4 |
-| HW-D8 | Reed-contact flow meter on M8 4-pin, with a spare switched rail | Meters without power (docs/07); room for a powered sensor later | NOD-6, docs/06 |
-| HW-D9 | SHT40 inside each node next to the vent | Air temperature for frost (NOD-9) and condensation inside the box | NOD-9, F6 |
-| HW-D10 | Hub: external BLE dipole, internal Wi-Fi chip antenna, 60 mm apart | Range to the cellar and to 50 m; coexistence | D2, INS-10 |
-| HW-D11 | Hub RTC RV-3028 with a 0.1 F backup cap | Keeps time more than 24 h without power | G5 |
-| HW-D12 | STOP ALL button on the hub, guarded | One action closes every valve | G2 |
-| HW-D13 | Two-chamber node box: cells change through their own door | The electronics stay sealed for years | D1, G10 |
+| # | Decision | Why | Requirement | Status |
+|---|---|---|---|---|
+| HW-D1 | One node board, three assembly variants, one layout around the BLE module | One layout, one test jig, one firmware board target | NOD-7, MVN-4 | Approved 21 Dec |
+| HW-D2 | Certified modules, not chip-down. Nodes: Raytac MDBT50Q (nRF52840); alternatives compared on [sheet C1](schematics/C1-node-radio.png), nRF54L15 is the rev B candidate | No RF layout risk, existing radio approvals help G22, same chip as the DK | D2, G22 | Approved 21 Dec, nRF52840 first |
+| HW-D3 | 3.3 V from a TPS63900 buck-boost, 75 nA quiescent | Fresh lithium cells reach about 3.6 V and more, empty alkaline 1.8 V: one rail for both, and the input current limit spares cold cells. Answers open question 4 of docs/06 | D1 | Approved 21 Dec |
+| HW-D4 | LM66100 ideal diodes instead of a plain reverse-protection FET | Reversed cells do no harm (−6 V standoff), and the cell side drops to 0 V when cells are pulled, so the MCU sees it | D1, NOD-4 | Approved 21 Dec |
+| HW-D5 | Valve drive: TPS61040 charges 4 × 1 F EDLC (0.25 F) to 9 V, DRV8876 H-bridge | 458200 coil is 4.8 Ω, 6–9 V, 250 ms ([Hunter](https://hunterindustries.com/irrigation-product/accessories/solenoids)). DRV8876 runs down to 4.5 V and has current sense. **Replaces DRV8871** from docs/07, which needs 6.5 V | F5, NOD-2 | Approved 21 Dec |
+| HW-D6 | Hold-up LDO (TPS70925, 2.5 V) from the reserve | When cells are pulled mid-watering, the MCU runs on long enough to close | F5, NOD-4 | Approved 21 Dec |
+| HW-D7 | Capacitive wetness stake with NTC on its own potted PCB, M8 4-pin | No corroding electrodes; soil temperature for free | A1, NOD-8, F4 | Approved 21 Dec |
+| HW-D8 | Reed-contact flow meter on M8 4-pin, with a spare switched rail | Meters without power (docs/07); room for a powered sensor later | NOD-6, docs/06 | Approved 21 Dec |
+| HW-D9 | SHT40 inside each node next to the vent | Air temperature for frost (NOD-9) and condensation inside the box | NOD-9, F6 | Approved 21 Dec |
+| HW-D10 | Hub: external BLE dipole, internal dual-band Wi-Fi FPC antenna, 60 mm apart | Range to the cellar and to 50 m; coexistence | D2, INS-10 | Approved 21 Dec |
+| HW-D11 | Hub RTC RV-3028 with a 0.1 F backup cap | Keeps time more than 24 h without power | G5 | Approved 21 Dec |
+| HW-D12 | STOP ALL button on the hub, guarded | One action closes every valve | G2 | Approved 21 Dec |
+| HW-D13 | Two-chamber node box: cells change through their own door | The electronics stay sealed for years | D1, G10 | Approved 21 Dec |
+| HW-D14 | Hub on a stronger chip pair: Raytac AN02U53U, nRF5340 (host + BLE) + nRF7002 (Wi-Fi 6) in one module, two u.FL ports. Replaces nRF52840 + AN7002Q | Nordic advises the nRF5340 as host; the nRF52840 lacks RAM for BLE + Wi-Fi. 512 KB RAM app core, BLE on its own core. Alternatives on [sheet C2](schematics/C2-hub-radio.png) | D3, D4, HUB-13 | Direction approved; module waits for yes |
 
 ---
 
@@ -185,13 +188,13 @@ Check against the module pad list before layout. Keeps NFC pins and the DK's QSP
 | P1.06, P1.07 | EXP_IO1, EXP_IO2 | Expansion, spare flow pin |
 | P0.00, P0.01 | XL1, XL2 | 32.768 kHz crystal |
 
-Hub: signal names on [sheet H2](schematics/H2-hub-radio.png). Pin numbers follow the nRF7002 EK shield on the nRF52840 DK, so build step 2 of docs/07 carries over.
+Hub: signal names on [sheet H2](schematics/H2-hub-radio.png). Pad numbers come from the AN02U53U datasheet. Hub firmware moves to the nRF5340; prototype it on the **nRF7002 DK**, which carries the same nRF5340 + nRF7002 pair (change to docs/07 build step 2).
 
 ---
 
 ## 5. Schematics
 
-Initial sheets, net-label style, generated by [`schematics/make_schematics.py`](schematics/make_schematics.py). All sheets in one PDF: [dewly-schematics-revA.pdf](schematics/dewly-schematics-revA.pdf).
+Initial sheets, net-label style, generated by [`schematics/make_schematics.py`](schematics/make_schematics.py). All 16 sheets in one PDF: [dewly-schematics-revA.pdf](schematics/dewly-schematics-revA.pdf).
 
 | Sheet | Content |
 |---|---|
@@ -201,7 +204,23 @@ Initial sheets, net-label style, generated by [`schematics/make_schematics.py`](
 | [N4](schematics/N4-node-io.png) | Stake, flow, ESD, SHT40, button and LED, expansion |
 | [N5](schematics/N5-node-probe.png) | Probe option: 5 V boost, RS-485 |
 | [H1](schematics/H1-hub-power.png) | Hub power in, 3.3 V, RTC, buttons, USB-C |
-| [H2](schematics/H2-hub-radio.png) | Hub MCU, Wi-Fi, flash, temperature |
+| [H2](schematics/H2-hub-radio.png) | Hub combo module (nRF5340 + nRF7002), flash, temperature |
+
+**Component sheets** explain what each part does and why it was chosen, with the alternatives:
+
+| Sheet | Content |
+|---|---|
+| [C1](schematics/C1-node-radio.png) | Node radio: nRF52840 now, nRF52833, nRF54L15, EFR32BG22, ESP32-C6 compared |
+| [C2](schematics/C2-hub-radio.png) | Hub radio: nRF5340 + nRF7002 combo module and six alternatives |
+| [C3](schematics/C3-node-power-parts.png) | Node power path parts |
+| [C4](schematics/C4-node-valve-parts.png) | Valve drive: why 0.25 F, why DRV8876 |
+| [C5](schematics/C5-node-io-parts.png) | Stake, sensors, sockets, ESD, UI |
+| [C6](schematics/C6-probe-parts.png) | Probe option parts |
+| [C7](schematics/C7-hub-parts.png) | Hub power, RTC, flash, controls, antennas |
+| [L1](schematics/L1-node-floorplan.png) | Node floorplan: one layout around the BLE module |
+| [L2](schematics/L2-hub-floorplan.png) | Hub floorplan: combo module under the antenna |
+
+The component data lives in [`schematics/components.py`](schematics/components.py).
 
 Next step: capture these in **KiCad 9**, with footprints and pin numbers, then ERC.
 
@@ -233,8 +252,8 @@ Parametric CadQuery models in [`housing/make_housing.py`](housing/make_housing.p
 | Ref | Part | Z | M | P | Hub |
 |---|---|---|---|---|---|
 | U201 | Raytac MDBT50Q-1MV2 (chip antenna) | ✓ | ✓ or -U1MV2 | ✓ | |
-| U201 | Raytac MDBT50Q-U1MV2 (u.FL) | | option | | ✓ |
-| U202 | Raytac AN7002Q (nRF7002) | | | | ✓ |
+| U201 | Raytac MDBT50Q-U1MV2 (u.FL) | | option | | |
+| U201 | Raytac AN02U53U (nRF5340 + nRF7002, u.FL / u.FL) | | | | ✓ |
 | U101 | TI TPS63900 | ✓ | ✓ | ✓ | |
 | U101 | TI TLV62569 | | | | ✓ |
 | U102 | TI TPS70925 | ✓ | ✓ | | |
@@ -265,11 +284,11 @@ Prices and second sources: next step, together with the cost target (G21).
 | H-M3 | Node sleep current, complete board, and average while linked | D1, NOD-10 |
 | H-M4 | Coded PHY RSSI at 50 m, node 30 cm above ground, with summer plants; through the cellar wall | D2, INS-10, choice of -1MV2 or -U1MV2 for M |
 | H-M5 | Stake dry and wet points in two soils, drift from 0 to 35 °C | A1, G13 |
-| H-M6 | Hub RAM with 20 links next to Wi-Fi; box temperature in July sun | HUB-13, docs/07 build step 2 |
+| H-M6 | 20 BLE links on the nRF5340 network core next to Wi-Fi, on the nRF7002 DK; box temperature in July sun | HUB-13, docs/07 build step 2 |
 
 ## 9. Open questions for the owner
 
-1. Approve HW-D1 to HW-D13, or say which to change.
+1. Approve the hub module, Raytac AN02U53U (HW-D14), or pick one from sheet C2.
 2. Hand-built prototypes first (modules, hand soldering), or a small assembled batch?
 3. Open hardware licence for these files (CERN-OHL-S, -W or -P); the licence choice is still open.
 4. Keep Hunter 458200, or look for a 3–6 V latching valve that would shrink the reserve (docs/07)?

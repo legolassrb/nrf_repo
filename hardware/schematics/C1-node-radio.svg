@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2200 676" width="2200" height="676">
+<rect width="2200" height="676" fill="#FFFFFF"/>
+<rect x="12" y="12" width="2176" height="652" fill="none" stroke="#10292B" stroke-width="1.5"/>
+<text x="40" y="62" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="800" fill="#10292B" text-anchor="start">C1 – Node radio: nRF52840 now, nRF54L15 as the next step</text>
+<text x="40" y="100" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400" fill="#4C6361" text-anchor="start">The node is a Bluetooth device first. Z, M and P use the same board with the module at the top edge, under the antenna end of the box; everything else is arranged</text>
+<text x="40" y="126" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400" fill="#4C6361" text-anchor="start">around it (see L1).</text>
+<rect x="40" y="172" width="2120" height="46" fill="#2C7A4B"/>
+<text x="52" y="202" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">Option</text>
+<text x="412" y="202" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">Radio</text>
+<text x="879" y="202" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">Memory</text>
+<text x="1197" y="202" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">Software</text>
+<text x="1578" y="202" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">Verdict</text>
+<rect x="40" y="218" width="2120" height="66" fill="#E3F1E8" stroke="#DCE7E2"/>
+<rect x="40" y="218" width="7" height="66" fill="#2C7A4B"/>
+<text x="52" y="244" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">nRF52840 · Raytac MDBT50Q-1MV2 (chip</text>
+<text x="52" y="266" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">antenna) or -U1MV2 (u.FL)</text>
+<text x="412" y="244" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">+8 dBm, Coded PHY 125 kbit/s at −103 dBm</text>
+<text x="879" y="244" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">1 MB flash, 256 KB RAM</text>
+<text x="1197" y="244" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Zephyr / nRF Connect SDK, already running on</text>
+<text x="1197" y="266" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">the DK</text>
+<text x="1578" y="244" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">CHOSEN for rev A. Same chip as the DK, so the firmware carries over;</text>
+<text x="1578" y="266" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">certified modules; two antenna options on one footprint.</text>
+<rect x="40" y="284" width="2120" height="44" fill="#F7FAF8" stroke="#DCE7E2"/>
+<text x="52" y="310" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">nRF52833</text>
+<text x="412" y="310" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">+8 dBm, Coded PHY</text>
+<text x="879" y="310" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">512 KB flash, 128 KB RAM</text>
+<text x="1197" y="310" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Same SDK, same code</text>
+<text x="1578" y="310" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Cost fallback. Tight with two firmware slots for updates (G8).</text>
+<rect x="40" y="328" width="2120" height="66" fill="#FFFFFF" stroke="#DCE7E2"/>
+<text x="52" y="354" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">nRF54L15 · e.g. Raytac AN54L…, Ezurio</text>
+<text x="52" y="376" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">BL54L15</text>
+<text x="412" y="354" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">+8 dBm, −106 dBm at 125 kbit/s on modules; 3.4 mA RX,</text>
+<text x="412" y="376" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">4.8 mA TX at 0 dBm</text>
+<text x="879" y="354" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">1.5 MB NVM, 256 KB RAM</text>
+<text x="1197" y="354" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Same SDK; new chip family</text>
+<text x="1578" y="354" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Rev B candidate. Lower radio current cuts the largest share after the</text>
+<text x="1578" y="376" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">reserve. Move once rev A works.</text>
+<rect x="40" y="394" width="2120" height="66" fill="#F7FAF8" stroke="#DCE7E2"/>
+<text x="52" y="420" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">Silicon Labs EFR32BG22C224</text>
+<text x="412" y="420" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">+6 dBm, −106.7 dBm at 125 kbit/s; 1.4 µA deep sleep</text>
+<text x="879" y="420" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">512 KB flash, 32 KB RAM</text>
+<text x="1197" y="420" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Simplicity SDK: firmware rewrite</text>
+<text x="1578" y="420" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Not chosen. Coded PHY only on the C224 parts, less RAM, a second</text>
+<text x="1578" y="442" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">toolchain.</text>
+<rect x="40" y="460" width="2120" height="66" fill="#FFFFFF" stroke="#DCE7E2"/>
+<text x="52" y="486" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">ESP32-C6</text>
+<text x="412" y="486" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Wi-Fi 6 + BLE 5 on one radio</text>
+<text x="879" y="486" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">SoC with external or in-package</text>
+<text x="879" y="508" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">flash</text>
+<text x="1197" y="486" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">ESP-IDF</text>
+<text x="1578" y="486" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Not for 2 × AA nodes: a Wi-Fi chip, other SDK. Kept as a hub option.</text>
+<line x1="400.40000000000003" y1="172" x2="400.40000000000003" y2="526" stroke="#DCE7E2"/>
+<line x1="866.8" y1="172" x2="866.8" y2="526" stroke="#DCE7E2"/>
+<line x1="1184.8" y1="172" x2="1184.8" y2="526" stroke="#DCE7E2"/>
+<line x1="1566.3999999999999" y1="172" x2="1566.3999999999999" y2="526" stroke="#DCE7E2"/>
+<rect x="1560" y="576" width="616" height="76" fill="#F3F8F5" stroke="#10292B"/>
+<text x="1580" y="604" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#2C7A4B" text-anchor="start">Dewly · component sheet · rev A draft</text>
+<text x="1580" y="630" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">Sheet C1 (8/16) · 21 Dec 2026 · not for production</text>
+<text x="40" y="632" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">Figures marked check are not yet confirmed against the datasheet. Source data: hardware/schematics/components.py</text>
+</svg>

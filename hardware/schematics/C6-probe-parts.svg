@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2200 540" width="2200" height="540">
+<rect width="2200" height="540" fill="#FFFFFF"/>
+<rect x="12" y="12" width="2176" height="516" fill="none" stroke="#10292B" stroke-width="1.5"/>
+<text x="40" y="62" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="800" fill="#10292B" text-anchor="start">C6 – Probe option (variant P)</text>
+<text x="40" y="100" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400" fill="#4C6361" text-anchor="start">Fitted only on the probe. The sensor needs 5 V and RS-485 while measuring, then everything is off.</text>
+<rect x="40" y="146" width="2120" height="46" fill="#2C7A4B"/>
+<text x="52" y="176" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">Ref</text>
+<text x="179" y="176" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">Part</text>
+<text x="497" y="176" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">Does</text>
+<text x="836" y="176" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">Key figures</text>
+<text x="1260" y="176" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">Why this part</text>
+<text x="1790" y="176" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">Alternatives / risk</text>
+<rect x="40" y="192" width="2120" height="44" fill="#FFFFFF" stroke="#DCE7E2"/>
+<text x="52" y="218" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">–</text>
+<text x="179" y="218" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#10292B" text-anchor="start">DFRobot SEN0604</text>
+<text x="497" y="218" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Moisture, temperature, EC, pH</text>
+<text x="836" y="218" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Modbus RTU over RS-485, 5–30 V, about 0.5 W</text>
+<text x="1260" y="218" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Detailed soil analysis in one probe (PRB-1)</text>
+<text x="1790" y="218" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Separate sensors: more pins in the soil</text>
+<rect x="40" y="236" width="2120" height="66" fill="#F7FAF8" stroke="#DCE7E2"/>
+<text x="52" y="262" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">U501</text>
+<text x="179" y="262" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#10292B" text-anchor="start">TI TPS61023</text>
+<text x="497" y="262" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">5 V for the sensor</text>
+<text x="836" y="262" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Boost from VSYS, EN from a GPIO</text>
+<text x="1260" y="262" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Off between readings (PRB-3)</text>
+<text x="1790" y="262" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Check output disconnect; add a load switch</text>
+<text x="1790" y="284" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">if needed</text>
+<rect x="40" y="302" width="2120" height="44" fill="#FFFFFF" stroke="#DCE7E2"/>
+<text x="52" y="328" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">U502</text>
+<text x="179" y="328" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#10292B" text-anchor="start">TI THVD1410</text>
+<text x="497" y="328" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">RS-485 transceiver</text>
+<text x="836" y="328" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">3.3 V supply (check minimum), ESD rated bus pins</text>
+<text x="1260" y="328" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Talks to the sensor at 3.3 V logic</text>
+<text x="1790" y="328" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">SN65HVD72</text>
+<rect x="40" y="346" width="2120" height="44" fill="#F7FAF8" stroke="#DCE7E2"/>
+<text x="52" y="372" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#10292B" text-anchor="start">J501</text>
+<text x="179" y="372" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#10292B" text-anchor="start">4-pin terminal</text>
+<text x="497" y="372" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Sensor cable</text>
+<text x="836" y="372" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">VCC, GND, A, B</text>
+<text x="1260" y="372" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">Sensor cable stays inside the clamp</text>
+<text x="1790" y="372" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#10292B" text-anchor="start">–</text>
+<line x1="167.2" y1="146" x2="167.2" y2="390" stroke="#DCE7E2"/>
+<line x1="485.2" y1="146" x2="485.2" y2="390" stroke="#DCE7E2"/>
+<line x1="824.4" y1="146" x2="824.4" y2="390" stroke="#DCE7E2"/>
+<line x1="1248.4" y1="146" x2="1248.4" y2="390" stroke="#DCE7E2"/>
+<line x1="1778.4" y1="146" x2="1778.4" y2="390" stroke="#DCE7E2"/>
+<rect x="1560" y="440" width="616" height="76" fill="#F3F8F5" stroke="#10292B"/>
+<text x="1580" y="468" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#2C7A4B" text-anchor="start">Dewly · component sheet · rev A draft</text>
+<text x="1580" y="494" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">Sheet C6 (13/16) · 21 Dec 2026 · not for production</text>
+<text x="40" y="496" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">Figures marked check are not yet confirmed against the datasheet. Source data: hardware/schematics/components.py</text>
+</svg>
