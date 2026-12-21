@@ -500,14 +500,149 @@ def sheet_hub_radio():
     return d
 
 
+def testpoint(d, at, name, label=None):
+    x, y = at
+    d.add(elm.Tag(width=2.5).at((x, y)).left().label(name, fontsize=9).color(color_of(name)))
+    d.add(elm.Line().at((x, y)).right().length(0.6))
+    d.add(elm.Dot(open=True).label(label or f"TP {name}", "right", fontsize=8))
+
+
+def sheet_stake():
+    d = schemdraw.Drawing(show=False)
+    d.config(fontsize=10, unit=2, lw=1.1, color=INK)
+    box_title(d, (0, 9.6), "DWL-STAKE · separate potted PCB in the stake head and blade")
+    j = chip(d, (3.0, 5.4), "J1", "M8 4-pin plug, A-coded, 1 m cable", left=["1 VSTK", "2 GND", "3 WET", "4 NTC"])
+    pins(d, j, {"1 VSTK": "VSTK", "2 GND": "GND", "3 WET": "WET_RAW", "4 NTC": "NTC"})
+    shunt(d, (9.5, 8.2), "VSTK", [(elm.Capacitor, "C1\n100 n"), (elm.Capacitor, "C2\n1 µ")])
+
+    box_title(d, (0, 2.4), "Oscillator, about 1 MHz (Schmitt RC)")
+    u = chip(d, (4.0, -1.6), "U1", "74LVC1G14 Schmitt inverter", left=["VCC", "A"], right=["Y"], bot=["GND"])
+    pins(d, u, {"VCC": "VSTK", "A": "OSC_IN", "Y": "OSC_OUT", "GND": "GND"})
+    series(d, (12.0, 0.6), "OSC_OUT", elm.Resistor, "R1 10 k (sets f)", "OSC_IN", length=2.2)
+    shunt(d, (12.0, -1.0), "OSC_IN", [(elm.Capacitor, "C3\n100 p C0G")])
+    note(d, (0, -4.4), "f ≈ 1 / (0.8 · R1 · C3) ≈ 1 MHz (check with the chosen logic family).\n"
+                       "Low frequency keeps soil conductivity from swamping the capacitance.")
+
+    box_title(d, (19, 9.6), "Electrode and peak detector")
+    series(d, (20.5, 8.2), "OSC_OUT", elm.Resistor, "R2 1 k", "ELEC", length=2.0)
+    d.add(elm.Tag(width=2.5).at((20.5, 6.2)).left().label("ELEC", fontsize=9).color(NETC))
+    d.add(elm.Capacitor().at((20.5, 6.2)).right().length(2.2).label("C_SOIL\nPCB electrode in soil", "top", fontsize=8))
+    d.add(elm.Ground())
+    d.add(elm.Tag(width=2.5).at((20.5, 3.8)).left().label("ELEC", fontsize=9).color(NETC))
+    d.add(elm.Schottky().at((20.5, 3.8)).right().length(2.0).label("D1 BAT54", "top", fontsize=8))
+    d.add(elm.Tag(width=2.5).right().label("PEAK", fontsize=9).color(NETC))
+    shunt(d, (21.0, 2.0), "PEAK", [(elm.Capacitor, "C4\n100 n"), (elm.Resistor, "R3\n1 M")])
+    series(d, (21.0, -1.2), "PEAK", elm.Resistor, "R4 10 k", "WET_RAW", length=2.0)
+    note(d, (19, -2.8), "Wetter soil → more C_SOIL → lower PEAK voltage.\n"
+                        "R3 discharges C4 in ~0.1 s, so each 5 ms burst starts fresh.")
+
+    box_title(d, (19, -4.6), "Soil temperature")
+    d.add(elm.Tag(width=2.5).at((20.5, -6.0)).left().label("NTC", fontsize=9).color(NETC))
+    d.add(elm.Thermistor().at((20.5, -6.0)).right().length(2.2).label("RT1 10 k B3435", "top", fontsize=8))
+    d.add(elm.Ground())
+    note(d, (19, -7.4), "On the blade, 80 mm deep.\nReference R403 is on the node (N4).")
+    note(d, (0, -7.0), "Build: 1.6 mm FR4, ENIG, electrode on inner layers or under solder mask;\n"
+                       "conformal coat the blade, pot the head (PU). No metal exposed to soil.\n"
+                       "Calibration points dry and wet per soil: measurement H-M5.")
+    return d
+
+
+def sheet_node_test():
+    d = schemdraw.Drawing(show=False)
+    d.config(fontsize=10, unit=2, lw=1.1, color=INK)
+    box_title(d, (0, 10.4), "Test points (bed-of-nails jig and bench)")
+    tps = ["VBAT_RAW", "VSYS", "V3", "VRES", "VHOLD", "VSTK", "OUT1", "OUT2", "IPROPI", "UART_TX", "UART_RX",
+           "SWDIO", "SWDCLK", "nRESET", "FLOW_IN", "WET"]
+    for i, n in enumerate(tps):
+        testpoint(d, (2.5 + (i // 8) * 7.5, 9.0 - (i % 8) * 1.1), n, f"TP{301 + i}")
+    note(d, (0, -0.6), "All on the bottom side, 1.0 mm pads, 2.54 mm grid for a pogo-pin jig.\n"
+                       "Jig test: rails, sleep current, valve pulse into a 4.8 Ω dummy, stake into 100 pF / 470 pF.")
+
+    box_title(d, (17, 10.4), "Mechanical")
+    for i, (n, t) in enumerate([("MH1", "M3, to GND"), ("MH2", "M3, to GND"), ("MH3", "M3, isolated (antenna end)"),
+                                ("MH4", "M3, isolated (antenna end)")]):
+        d.add(elm.Dot(open=True).at((18, 9.0 - i * 1.1)).label(f"{n}  {t}", "right", fontsize=9))
+    for i, n in enumerate(["FID1", "FID2", "FID3"]):
+        d.add(elm.Dot().at((18, 4.4 - i * 0.9)).label(f"{n}  fiducial 1 mm", "right", fontsize=9))
+    note(d, (17, 1.0), "No GND copper and no plated holes\nunder the antenna keep-out.")
+
+    box_title(d, (0, -2.6), "Assembly variants (fit table)")
+    rows = [("Ref", "Z", "M", "P"),
+            ("U201 MDBT50Q-1MV2", "fit", "fit or -U1MV2", "fit"),
+            ("U101 U102 U103 U104", "fit", "fit", "U101 U103"),
+            ("U301 U302 C301–C304 J301 D301", "fit", "fit", "DNP"),
+            ("J401 Q401 R401–R403 C401", "fit", "DNP", "DNP"),
+            ("J402 R404 R405 C402", "fit", "fit", "DNP"),
+            ("U401 SHT40, U402 ESD", "fit", "fit", "fit"),
+            ("U501 U502 J501 L501 R501–R503", "DNP", "DNP", "fit"),
+            ("Firmware board target", "dewly_node_z", "dewly_node_m", "dewly_probe")]
+    for i, r in enumerate(rows):
+        y = -3.8 - i * 0.8
+        for k, (txt, x) in enumerate(zip(r, (0.2, 9.5, 13.5, 18.5))):
+            d.add(elm.Label().at((x, y)).label(txt, fontsize=9 if i else 10, color=INK if i else LEAF,
+                                               halign="left"))
+    note(d, (0, -11.6), "Variant by BOM only: one Gerber set, one stencil. Board target names are proposals for nrf-develop.")
+    return d
+
+
+def sheet_hub_ui():
+    d = schemdraw.Drawing(show=False)
+    d.config(fontsize=10, unit=2, lw=1.1, color=INK)
+    box_title(d, (0, 10.4), "Status LED (common anode, light pipe)")
+    for i, c in enumerate(("R", "G", "B")):
+        y = 9.0 - i * 1.9
+        d.add(elm.Tag(width=2.5).at((1.8, y)).left().label(f"LED_{c}", fontsize=9).color(NETC))
+        d.add(elm.Resistor().at((1.8, y)).right().length(1.6).label(f"R40{3 + i} {'1 k' if c == 'R' else '680'}", "top", fontsize=8))
+        d.add(elm.LED().right().length(1.6).label(f"D401{c}", "bottom", fontsize=8).reverse())
+        d.add(elm.Line().right().length(0.4))
+    d.add(elm.Line().at((5.4, 9.0)).to((5.4, 5.2)))
+    d.add(elm.Vdd().at((5.4, 9.0)).label("3V3", fontsize=9).color(PWR))
+
+    box_title(d, (0, 3.75), "Buzzer driver (low side)")
+    bz = chip(d, (3.0, 0.2), "BZ401", "magnetic buzzer", left=["+"], right=["-"])
+    pins(d, bz, {"+": "3V3", "-": "BZ_DRV"})
+    series(d, (1.8, -1.2), "BZ_DRV", elm.Diode, "D402 flyback", "3V3", length=2.0)
+    q = chip(d, (3.0, -5.0), "Q401", "2N7002", left=["G"], right=["D"], bot=["S"])
+    pins(d, q, {"G": "Q_G", "D": "BZ_DRV", "S": "GND"})
+    series(d, (2.0, -8.4), "BUZZER", elm.Resistor, "R406 100", "Q_G", length=1.8)
+    shunt(d, (11.0, -8.4), "Q_G", [(elm.Resistor, "R407\n100 k")])
+
+    box_title(d, (13, 10.4), "ESD on everything the user can touch")
+    e = chip(d, (17, 5.0), "U402", "TPD4E05U06", left=["IO1", "IO2", "IO3", "IO4"], bot=["GND"])
+    pins(d, e, {"IO1": "USB_DP", "IO2": "USB_DN", "IO3": "BTN_STOP", "IO4": "BTN_PAIR", "GND": "GND"})
+    shunt(d, (23.5, 8.4), "BTN_STOP", [(elm.Capacitor, "C405\n10 n")])
+    shunt(d, (23.5, 5.6), "BTN_PAIR", [(elm.Capacitor, "C406\n10 n")])
+    note(d, (13, 2.4), "Buttons use internal pull-ups; 10 nF debounce. STOP ALL also wakes the CPU (GPIO sense).")
+
+    box_title(d, (13, 0.6), "Expansion J403 (rain gauge, pump relay later)")
+    x = chip(d, (17.5, -4.8), "J403", "1.27 mm 2 × 5", left=["1 3V3", "2 5V_EXP", "3 SDA", "4 SCL", "5 GND"],
+             right=["6 EXP_TX", "7 EXP_RX", "8 EXP_IO1", "9 EXP_IO2", "10 EXP_IO3"])
+    pins(d, x, {"1 3V3": "3V3", "2 5V_EXP": "5V_EXP", "3 SDA": "SDA", "4 SCL": "SCL", "5 GND": "GND",
+                "6 EXP_TX": "EXP_TX", "7 EXP_RX": "EXP_RX", "8 EXP_IO1": "EXP_IO1", "9 EXP_IO2": "EXP_IO2",
+                "10 EXP_IO3": "EXP_IO3"})
+    series(d, (2.0, -10.0), "5V", elm.Fuse, "F102 PTC 0.2 A", "5V_EXP", length=1.8)
+    note(d, (0, -11.0), "Expansion IO lines get 100 Ω series resistors\nat the module side (R411–R415).")
+
+    box_title(d, (0, -12.6), "Antennas and hub test points")
+    for i, (n, t) in enumerate([("ANT1", "u.FL → 150 mm pigtail → RP-SMA bulkhead → 3 dBi dipole"),
+                                ("ANT2", "u.FL → dual-band 2.4/5 GHz FPC antenna on the inner wall")]):
+        d.add(elm.Antenna().at((1.5, -14.0 - i * 1.8)).label(f"{n}  {t}", "right", fontsize=9))
+    for i, n in enumerate(["5V", "3V3", "VRTC", "EXP_TX", "SWDIO", "SWDCLK"]):
+        testpoint(d, (18 + (i // 3) * 7.0, -13.8 - (i % 3) * 1.1), n, f"TP{401 + i}")
+    return d
+
+
 SHEETS = [
     ("N1", "DWL-NODE · power: cells, 3.3 V, hold-up", sheet_node_power),
     ("N2", "DWL-NODE · MCU module, crystal, SWD", sheet_node_mcu),
     ("N3", "DWL-NODE · valve drive: charger, reserve, H-bridge", sheet_node_valve),
     ("N4", "DWL-NODE · stake, flow, sensors, button, expansion", sheet_node_io),
     ("N5", "DWL-NODE · probe option (variant P)", sheet_node_probe),
+    ("N6", "DWL-NODE · test points, mechanical, assembly variants", sheet_node_test),
+    ("S1", "DWL-STAKE · capacitive wetness and soil temperature", sheet_stake),
     ("H1", "DWL-HUB · power in, 3.3 V, RTC, buttons, USB", sheet_hub_power),
     ("H2", "DWL-HUB · combo module (nRF5340 + nRF7002), flash, temperature", sheet_hub_radio),
+    ("H3", "DWL-HUB · status LED, buzzer, ESD, expansion, antennas, test points", sheet_hub_ui),
 ]
 
 

@@ -54,6 +54,6 @@
 <text x="930" y="696" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#4C6361" text-anchor="start">• one assembly drawing with a Z/M/P fit table</text>
 <rect x="1560" y="1210" width="616" height="76" fill="#F3F8F5" stroke="#10292B"/>
 <text x="1580" y="1238" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#2C7A4B" text-anchor="start">Dewly · component sheet · rev A draft</text>
-<text x="1580" y="1264" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">Sheet L1 (15/16) · 21 Dec 2026 · not for production</text>
+<text x="1580" y="1264" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">Sheet L1 (18/19) · 21 Dec 2026 · not for production</text>
 <text x="40" y="1266" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">Figures marked check are not yet confirmed against the datasheet. Source data: hardware/schematics/components.py</text>
 </svg>

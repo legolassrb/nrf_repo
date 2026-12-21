@@ -55,6 +55,6 @@
 <line x1="1566.3999999999999" y1="172" x2="1566.3999999999999" y2="526" stroke="#DCE7E2"/>
 <rect x="1560" y="576" width="616" height="76" fill="#F3F8F5" stroke="#10292B"/>
 <text x="1580" y="604" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#2C7A4B" text-anchor="start">Dewly · component sheet · rev A draft</text>
-<text x="1580" y="630" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">Sheet C1 (8/16) · 21 Dec 2026 · not for production</text>
+<text x="1580" y="630" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">Sheet C1 (11/19) · 21 Dec 2026 · not for production</text>
 <text x="40" y="632" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">Figures marked check are not yet confirmed against the datasheet. Source data: hardware/schematics/components.py</text>
 </svg>

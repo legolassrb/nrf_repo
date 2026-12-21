@@ -50,6 +50,6 @@
 <text x="1160" y="518" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#4C6361" text-anchor="start">   away from the buck converter&#x27;s heat.</text>
 <rect x="1560" y="970" width="616" height="76" fill="#F3F8F5" stroke="#10292B"/>
 <text x="1580" y="998" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#2C7A4B" text-anchor="start">Dewly · component sheet · rev A draft</text>
-<text x="1580" y="1024" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">Sheet L2 (16/16) · 21 Dec 2026 · not for production</text>
+<text x="1580" y="1024" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">Sheet L2 (19/19) · 21 Dec 2026 · not for production</text>
 <text x="40" y="1026" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#4C6361" text-anchor="start">Figures marked check are not yet confirmed against the datasheet. Source data: hardware/schematics/components.py</text>
 </svg>
