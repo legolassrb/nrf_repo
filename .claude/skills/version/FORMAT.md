@@ -48,7 +48,7 @@ Co-Authored-By: …                                    ← footers, one blank li
 | `ci` | CI configuration |
 | `chore` | Repo maintenance, releases (`chore(release)`), skills (`chore(skills)`) |
 
-**Scopes:** `app`, `ble`, `rtt`, `dts`, `kconfig`, `ncs`, `setup`, `docs`, `readme`, `skills`, `ci`, `release`, `hardware`. Add a scope here first if none fits.
+**Scopes:** `app`, `ble`, `rtt`, `dts`, `kconfig`, `ncs`, `setup`, `docs`, `readme`, `skills`, `ci`, `release`, `hardware`, `phone-app`. Add a scope here first if none fits.
 
 **Example**
 
