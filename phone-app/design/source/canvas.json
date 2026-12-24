@@ -1,0 +1,302 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-20T14:40:00Z"
+ },
+ "title": "Dewly iPhone app design",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Garden",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "Watering.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Garden while water runs, dark",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "Zone.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "One zone",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "WaterNow.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Water one zone by hand",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "Modes.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Garden mode",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "Health.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 1000,
+   "title": "Health report, full length",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "WaterNowRecent.dc.html": {
+   "x": 2820,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Water by hand, zone got water 40 min ago",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "Urgent.dc.html": {
+   "x": 0,
+   "y": 1300,
+   "w": 390,
+   "h": 844,
+   "title": "Urgent fault, dark",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "Winter.dc.html": {
+   "x": 470,
+   "y": 1300,
+   "w": 390,
+   "h": 844,
+   "title": "Winter mode, dark",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "Planting.dc.html": {
+   "x": 940,
+   "y": 1300,
+   "w": 390,
+   "h": 844,
+   "title": "New planting in one zone",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "Holiday.dc.html": {
+   "x": 1410,
+   "y": 1300,
+   "w": 390,
+   "h": 844,
+   "title": "Holiday mode",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "Connection.dc.html": {
+   "x": 1880,
+   "y": 1300,
+   "w": 390,
+   "h": 844,
+   "title": "Connection, when Wi-Fi is down",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "Soil.dc.html": {
+   "x": 0,
+   "y": 2600,
+   "w": 390,
+   "h": 844,
+   "title": "Soil",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "Measure.dc.html": {
+   "x": 470,
+   "y": 2600,
+   "w": 390,
+   "h": 844,
+   "title": "Measure soil, step 2 of 3",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "SoilResult.dc.html": {
+   "x": 940,
+   "y": 2600,
+   "w": 390,
+   "h": 844,
+   "title": "Soil result in plain words",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "History.dc.html": {
+   "x": 1410,
+   "y": 2600,
+   "w": 390,
+   "h": 844,
+   "title": "History",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "Export.dc.html": {
+   "x": 1880,
+   "y": 2600,
+   "w": 390,
+   "h": 844,
+   "title": "Export data from the hub",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "AddHub.dc.html": {
+   "x": 0,
+   "y": 3900,
+   "w": 390,
+   "h": 844,
+   "title": "First start, add the hub",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "Settings.dc.html": {
+   "x": 470,
+   "y": 3900,
+   "w": 390,
+   "h": 844,
+   "title": "Settings",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "Family.dc.html": {
+   "x": 940,
+   "y": 3900,
+   "w": 390,
+   "h": 844,
+   "title": "Family and rights",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "FamilyZone.dc.html": {
+   "x": 1410,
+   "y": 3900,
+   "w": 390,
+   "h": 844,
+   "title": "One zone, as a family member",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "Widgets.dc.html": {
+   "x": 0,
+   "y": 5200,
+   "w": 390,
+   "h": 470,
+   "title": "Home Screen widgets",
+   "radius": 44
+  },
+  "Alerts.dc.html": {
+   "x": 470,
+   "y": 5200,
+   "w": 390,
+   "h": 844,
+   "title": "Urgent alerts, sent by the Home Assistant app",
+   "radius": 44
+  },
+  "Cyrillic.dc.html": {
+   "x": 940,
+   "y": 5200,
+   "w": 390,
+   "h": 844,
+   "title": "Garden in Serbian Cyrillic",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "LargeText.dc.html": {
+   "x": 1410,
+   "y": 5200,
+   "w": 390,
+   "h": 844,
+   "title": "Garden with very large text",
+   "radius": 44,
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Watering.dc.html",
+  "Zone.dc.html",
+  "WaterNow.dc.html",
+  "Modes.dc.html",
+  "Health.dc.html",
+  "WaterNowRecent.dc.html",
+  "Urgent.dc.html",
+  "Winter.dc.html",
+  "Planting.dc.html",
+  "Holiday.dc.html",
+  "Connection.dc.html",
+  "Soil.dc.html",
+  "Measure.dc.html",
+  "SoilResult.dc.html",
+  "History.dc.html",
+  "Export.dc.html",
+  "AddHub.dc.html",
+  "Settings.dc.html",
+  "Family.dc.html",
+  "FamilyZone.dc.html",
+  "Widgets.dc.html",
+  "Alerts.dc.html",
+  "Cyrillic.dc.html",
+  "LargeText.dc.html"
+ ],
+ "notes": {
+  "s0": {
+   "x": 0,
+   "y": -260,
+   "text": "Every day",
+   "kind": "title1",
+   "maxW": 3210
+  },
+  "s1": {
+   "x": 0,
+   "y": 1040,
+   "text": "When the garden needs something else",
+   "kind": "title1",
+   "maxW": 2270
+  },
+  "s2": {
+   "x": 0,
+   "y": 2340,
+   "text": "Soil and data",
+   "kind": "title1",
+   "maxW": 2270
+  },
+  "s3": {
+   "x": 0,
+   "y": 3640,
+   "text": "Setup and people",
+   "kind": "title1",
+   "maxW": 1800
+  },
+  "s4": {
+   "x": 0,
+   "y": 4940,
+   "text": "Outside the app, language and text size",
+   "kind": "title1",
+   "maxW": 1800
+  }
+ },
+ "designSystems": []
+}
