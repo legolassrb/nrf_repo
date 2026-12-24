@@ -59,7 +59,12 @@ nrf_repo/
 │   ├── 09-smart-irrigation-hub-requirements-review.md   # irrigation hub: conflicts and gaps
 │   ├── 10-smart-irrigation-hub-market-analysis.md   # irrigation hub: rivals, prices, position
 │   └── irrigation-hub/                           # pitch (PDF) and renders
-├── phone-app/                   # irrigation hub: phone app design, renders and rules (no code yet)
+├── phone-app/                   # irrigation hub: phone app (no code yet)
+│   ├── PLAN.md                  # progress, timeline, work packages
+│   ├── design/                  # screens, renders, canvas source, decisions
+│   ├── guidelines/              # rules for screens and code
+│   ├── lib/                     # outside libraries as submodules (none yet)
+│   └── ios/                     # Xcode project (later)
 ├── hardware/                    # irrigation hub: boards, schematics, housings, renders (rev A draft)
 ├── scripts/
 │   ├── env.sh                   # source in any terminal: loads toolchain, sets ZEPHYR_BASE, APP_DIR, SYSBUILD_DIR
@@ -97,7 +102,7 @@ nrf_repo/
 | [08 – Irrigation hub decomposition](docs/08-smart-irrigation-hub-requirement-decomposition.md) | Requirements split over hub, nodes, probe, app, Home Assistant and installation, with trace |
 | [09 – Irrigation hub requirements review](docs/09-smart-irrigation-hub-requirements-review.md) | Conflicts between requirements, and what is missing |
 | [10 – Irrigation hub market analysis](docs/10-smart-irrigation-hub-market-analysis.md) | Similar products, prices, gaps and possible routes |
-| [Phone app design](phone-app/README.md) | Irrigation hub: all app screens, decisions, colours, open questions |
+| [Phone app](phone-app/README.md) | Irrigation hub: screens, decisions, guidelines, progress and plan |
 | [Hardware](hardware/README.md) | Irrigation hub: board architecture, decisions, pin map, energy, schematics, housings |
 
 ## Working with Claude Code
