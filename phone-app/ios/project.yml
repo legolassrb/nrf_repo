@@ -1,0 +1,66 @@
+# Xcode project definition. Generate the project with ./scripts/bootstrap.sh
+# (runs XcodeGen). Dewly.xcodeproj is generated and not kept in Git.
+name: Dewly
+options:
+  bundleIdPrefix: com.example.dewly
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+packages:
+  DewlyCore:
+    path: Packages/DewlyCore
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+targets:
+  Dewly:
+    type: application
+    platform: iOS
+    sources:
+      - path: Dewly
+    dependencies:
+      - package: DewlyCore
+    info:
+      path: Dewly/Info.plist
+      properties:
+        CFBundleDisplayName: Dewly
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.dewly.app
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+  DewlyUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: DewlyUITests
+    dependencies:
+      - target: Dewly
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.dewly.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Dewly
+schemes:
+  Dewly:
+    build:
+      targets:
+        Dewly: all
+        DewlyUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - DewlyUITests

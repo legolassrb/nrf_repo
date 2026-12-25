@@ -1,10 +1,10 @@
 # Phone app: progress and plan
 
-> State on 24 December 2026. Effort in developer-days for one developer; dates assume a start on 4 January 2027 and are **estimates**, not commitments.
+> State on 25 December 2026. Effort in developer-days for one developer; dates assume a start on 4 January 2027 and are **estimates**, not commitments.
 
 ## Where it stands
 
-**Design is nearly complete; nothing is built.** 25 screens are drawn, the owner has made 14 design decisions, and 6 screens are still missing. There is no app code, no interface to the hub, and no test.
+**Design is nearly complete; the app is a dummy.** 25 screens are drawn, the owner has made 14 design decisions, and 6 screens are still missing. A dummy app (0.1.0) runs in the Simulator on a simulated hub, with unit and UI tests. There is no interface to the real hub yet.
 
 | Part | State | Where |
 |---|---|---|
@@ -14,7 +14,7 @@
 | Guidelines | Product, iOS, look and words agreed; engineering proposed | [guidelines/](guidelines/README.md) |
 | Agent | `nrf-app`, follows the guidelines and grills before each decision | [nrf-app.md](../.claude/agents/nrf-app.md) |
 | Interface to the hub | Not started | — |
-| App code, libraries, tests | None | [ios/](ios/README.md), [lib/](lib/README.md) |
+| App code and tests | Dummy app on a simulated hub: all tabs, main screens, rules unit tested, UI smoke tests. No libraries | [ios/](ios/README.md), [lib/](lib/README.md) |
 
 ### How it is versioned today
 
@@ -35,8 +35,9 @@ gantt
     Requirements APP-1 to APP-7          :done,   r0,  2026-12-19, 1d
     Grill and first 24 screens           :done,   d0,  2026-12-20, 1d
     Repo reference and agent (PR 3, 5)   :done,   d1,  2026-12-20, 1d
-    Decisions and screen 05b (PR 6)      :active, d2,  2026-12-21, 1d
-    Structure, guidelines, plan          :active, d3,  2026-12-24, 1d
+    Decisions and screen 05b (PR 6)      :done,   d2,  2026-12-21, 1d
+    Structure, guidelines, plan          :done,   d3,  2026-12-24, 1d
+    Dummy app and project skeleton       :active, d4,  2026-12-25, 1d
     section Design
     WP1 Missing screens                  :wp1, 2027-01-04, 7d
     Design approved                      :milestone, m1, after wp1, 0d

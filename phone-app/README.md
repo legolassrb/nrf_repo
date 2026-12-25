@@ -1,6 +1,6 @@
 # Dewly phone app
 
-> **State:** design nearly complete, no code yet (24 December 2026). Progress, timeline and plan: [PLAN.md](PLAN.md).
+> **State:** design nearly complete; a dummy app runs in the Simulator on a simulated hub (25 December 2026). Progress, timeline and plan: [PLAN.md](PLAN.md).
 
 The phone app of the [smart irrigation hub](../docs/07-smart-irrigation-hub-architecture.md). iPhone comes first, Android follows with the same flows. It shows whether the garden and the system are healthy, waters a zone by hand, guides soil measurements, and exports the hub's data. **The hub decides when to water.** The app shows, asks and adjusts.
 
@@ -25,7 +25,7 @@ phone-app/
 │   ├── words.md
 │   └── engineering.md #   proposed
 ├── lib/               # outside libraries as git submodules (none yet)
-└── ios/               # Xcode project (empty until work package WP3)
+└── ios/               # Xcode project: dummy app on a simulated hub (see ios/README.md)
 ```
 
 | Start with | If you want to |
