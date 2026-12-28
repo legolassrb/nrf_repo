@@ -202,9 +202,9 @@ finish() {
 # nrf_repo setup wizard. Stage names follow docs/03-toolchain-setup.md steps.
 #
 #   scripts/setup-wizard.sh host        Part A, steps 1-6  (normal terminal)
-#   scripts/setup-wizard.sh workspace   Part B, steps 7-11 + V1-V4 (inside the
-#                                       NCS toolchain shell)
-#   scripts/setup-wizard.sh             picks workspace if `west` is on PATH,
+#   scripts/setup-wizard.sh workspace   Part B, steps 7-11 + V1-V4 (any terminal;
+#                                       loads the toolchain via scripts/env.sh)
+#   scripts/setup-wizard.sh             picks workspace if the toolchain loads,
 #                                       otherwise host
 #
 # Every stage checks first and skips what is already done, so re-running is safe.
@@ -318,9 +318,9 @@ fi
 pause "Press Enter for step 5"
 
 stage "Step 5 · NCS toolchain $NCS_VERSION"
-if grep -q "$NCS_VERSION" <<<"$(nrfutil sdk-manager list 2>/dev/null || true)"; then
-  ok "sdk-manager already lists $NCS_VERSION"
-  nrfutil sdk-manager list 2>/dev/null || true
+if grep -q "$NCS_VERSION" <<<"$(nrfutil sdk-manager toolchain list 2>/dev/null || true)"; then
+  ok "toolchain already installed: $NCS_VERSION"
+  nrfutil sdk-manager toolchain list 2>/dev/null || true
 else
   say "Only the toolchain is needed; the SDK comes from the ncs/nrf submodule."
   note "This downloads ~1-2 GB into /opt/nordic/ncs/toolchains."
@@ -348,32 +348,39 @@ git submodule status ncs/nrf
 pause "Press Enter to finish Part A"
 
 finish
-say "Part A done. Next: Part B runs inside the toolchain shell:"
-step "nrfutil sdk-manager toolchain launch --ncs-version $NCS_VERSION --shell"
+say "Part A done. Next, Part B (it loads the toolchain by itself):"
 step "cd \"$REPO_ROOT\" && scripts/setup-wizard.sh workspace"
-if have nrfutil && confirm "Open the toolchain shell now? (then run the second command)"; then
-  cd "$REPO_ROOT"
-  exec nrfutil sdk-manager toolchain launch --ncs-version "$NCS_VERSION" --shell
+if confirm "Start Part B now?"; then
+  _STAGE_INDEX=0
+  workspace_phase
 fi
+}
+
+# load_toolchain: put the NCS toolchain on PATH via scripts/env.sh. env.sh
+# skips the load when the shell already has it, so always source it: a west
+# from pip or Homebrew alone is not the toolchain.
+load_toolchain() {
+  # shellcheck source=scripts/env.sh
+  source "$REPO_ROOT/scripts/env.sh" >/dev/null 2>&1 || true
+  have west && have arm-zephyr-eabi-gcc
 }
 
 # ── Part B: workspace, first build, flash, verification ───────────────────
 workspace_phase() {
 TOTAL_STAGES=6
 cd "$REPO_ROOT"
-if ! have west; then
-  warn "west is not on PATH: you are not in the NCS toolchain shell."
-  note "Run: nrfutil sdk-manager toolchain launch --ncs-version $NCS_VERSION --shell"
-  note "then: scripts/setup-wizard.sh workspace"
+if ! load_toolchain; then
+  warn "could not load the NCS $NCS_VERSION toolchain (west or arm-zephyr-eabi-gcc not found)."
+  note "Finish Part A first: scripts/setup-wizard.sh host (steps 3-5)."
   exit 1
 fi
 banner "nrf_repo setup · Part B: workspace and first build (steps 7-11, V1-V4)"
 
-stage "Step 7 · Toolchain shell"
+stage "Step 7 · Toolchain loaded"
 run west --version || true
 run cmake --version || true
 arm-zephyr-eabi-gcc --version 2>/dev/null | head -n1 || warn "arm-zephyr-eabi-gcc not found"
-note "Expected for $NCS_VERSION: west 1.4.0, CMake 4.2.1 (presets need >= 3.27)."
+note "Expected for $NCS_VERSION: west 1.5.0, CMake 4.2.1 (presets need >= 3.27)."
 pause "Press Enter for step 8"
 
 stage "Step 8 · Initialise the west workspace (west init -l ncs/nrf)"
@@ -415,7 +422,9 @@ for p in "${presets[@]}"; do
     warn "preset $p failed"; SKIPPED+=("fix build of preset $p (see $SETUP_DOC §6)")
   fi
 done
-[[ -f build/plain/merged.hex ]] || fail_and_stop "build/plain/merged.hex missing." "step 10"
+# Single-image build (MCUboot off): app/zephyr/zephyr.hex. merged.hex appears only with MCUboot.
+[[ -f build/plain/app/zephyr/zephyr.hex || -f build/plain/merged.hex ]] \
+  || fail_and_stop "no flashable hex in build/plain (expected build/plain/app/zephyr/zephyr.hex)." "step 10"
 pause "Press Enter for step 11"
 
 stage "Step 11 · Connect the DK, flash, console"
@@ -444,7 +453,7 @@ if confirm "Run the V1-V3 commands now?"; then
   (cd ncs && west list nrf zephyr) || true
   printf '  git status --short: %s\n' "$( [[ -z "$(git status --short)" ]] && echo clean || echo NOT CLEAN)"
   printf '\n  %sV3%s (built this run: %s)\n' "$BOLD" "$RESET" "${built[*]:-none}"
-  ls -l build/*/merged.hex 2>/dev/null || true
+  ls -l build/*/app/zephyr/zephyr.hex build/*/merged.hex 2>/dev/null || true
   # ${built[@]+...}: an empty array under set -u aborts macOS's bash 3.2
   for p in ${built[@]+"${built[@]}"}; do
     grep -E '^CONFIG_(BT|USE_SEGGER_RTT|UART_CONSOLE)=y' "build/$p/app/zephyr/.config" | sed "s/^/    $p: /" || true
@@ -463,7 +472,7 @@ run_wizard() {
   case "${1:-auto}" in
     host)      host_phase ;;
     workspace) workspace_phase ;;
-    auto)      if have west; then workspace_phase; else host_phase; fi ;;
+    auto)      if load_toolchain; then workspace_phase; else host_phase; fi ;;
     -h|--help) sed -n '/^# nrf_repo setup wizard/,/^# Every stage/p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//' ;;
     *)         warn "unknown mode '$1' (use: host | workspace)"; exit 2 ;;
   esac

@@ -11,12 +11,10 @@ Current milestone: **starter app**. LED1 blinks, button 1 toggles LED2, logs go 
 ```bash
 git clone --recurse-submodules git@github.com:legolassrb/nrf_repo.git && cd nrf_repo
 scripts/setup-wizard.sh host                  # host tools (or follow docs/03, steps 1-6)
-
-nrfutil sdk-manager toolchain launch --ncs-version v3.4.2 --shell
 scripts/setup-wizard.sh workspace             # west init/update, first build, flash (steps 7-11)
 
-# every day, inside the toolchain shell:
-source scripts/env.sh
+# every day, in any new terminal:
+source scripts/env.sh                         # loads the NCS v3.4.2 toolchain + repo env
 cmake -S "$SYSBUILD_DIR" --preset plain --fresh && cmake --build build/plain
 west flash -d build/plain
 ```
@@ -31,6 +29,8 @@ Presets: `plain` (UART console), `ble` (+ BLE advertising), `rtt` (logs over RTT
 nrf_repo/
 ├── README.md                    # this file: overview, structure, versioning rules
 ├── app/                         # the firmware (a Zephyr application)
+│   ├── README.md                # walkthrough of every file in app/
+│   ├── docs/                    # system + software architecture, development guidelines
 │   ├── CMakeLists.txt
 │   ├── CMakePresets.json        # presets plain / ble / rtt → build/<preset>/
 │   ├── VERSION                  # firmware SemVer → APP_VERSION_STRING
@@ -52,17 +52,25 @@ nrf_repo/
 │   ├── 02-nrf52840-dk-board-bringup.md           # board bring-up
 │   ├── 03-toolchain-setup.md                     # THIS repo: setup, daily commands, SDK updates
 │   ├── 04-verification.md                        # V1–V8 checks + approval rule
+│   ├── 05-sysml-diagrams.md                      # diagram rules: SysML views drawn in Mermaid
 │   ├── 06-smart-irrigation-hub-requirements.md   # irrigation hub: what it must do
 │   ├── 07-smart-irrigation-hub-architecture.md   # irrigation hub: top-level design
 │   ├── 08-smart-irrigation-hub-requirement-decomposition.md   # irrigation hub: requirements per part
 │   ├── 09-smart-irrigation-hub-requirements-review.md   # irrigation hub: conflicts and gaps
 │   ├── 10-smart-irrigation-hub-market-analysis.md   # irrigation hub: rivals, prices, position
-│   └── irrigation-hub/                           # pitch (PDF), renders, brand/ (brochures, final looks)
+│   └── irrigation-hub/                           # pitch (PDF), renders, brand/ (brochures, final looks, trademark check)
+├── phone-app/                   # irrigation hub: phone app (no code yet)
+│   ├── PLAN.md                  # progress, timeline, work packages
+│   ├── design/                  # screens, renders, canvas source, decisions
+│   ├── guidelines/              # rules for screens and code
+│   ├── lib/                     # outside libraries as submodules (none yet)
+│   └── ios/                     # Xcode project (later)
+├── hardware/                    # irrigation hub: boards, schematics, housings, renders (rev A draft)
 ├── scripts/
-│   ├── env.sh                   # source in the toolchain shell: ZEPHYR_BASE, APP_DIR, SYSBUILD_DIR
+│   ├── env.sh                   # source in any terminal: loads toolchain, sets ZEPHYR_BASE, APP_DIR, SYSBUILD_DIR
 │   └── setup-wizard.sh          # interactive setup (host / workspace phases)
+├── .claude/agents/              # Claude Code agents: nrf-app (phone app design), nrf-hw (hardware), nrf-sales (brand, sales)
 ├── .claude/skills/              # Claude Code skills: nrf-develop, version (+ Matt Pocock set via symlinks)
-├── .claude/agents/              # Claude Code agents: nrf-sales (brand, sales, marketing)
 ├── .agents/skills/              # Matt Pocock skills, pinned in skills-lock.json
 ├── .gitmodules                  # ncs/nrf, shallow = true
 └── .gitignore                   # build/, /ncs/* except ncs/nrf
@@ -79,8 +87,13 @@ nrf_repo/
 
 | Doc | Read it for |
 |---|---|
+| [app/README.md](app/README.md) | Walkthrough of the firmware: what each file in `app/` does, expected behaviour |
+| [app/docs/system-architecture.md](app/docs/system-architecture.md) | Board, pins, interfaces, memory, presets, build flow |
+| [app/docs/software-architecture.md](app/docs/software-architecture.md) | Layers, modules, threads, boot flow, error handling, known gaps |
+| [app/docs/guidelines.md](app/docs/guidelines.md) | How to change the firmware: where things go, conventions, build, verify, merge |
 | [03 – Toolchain setup](docs/03-toolchain-setup.md) | Setting up a Mac, how the submodule and west fit together, daily commands, SDK updates, troubleshooting |
 | [04 – Verification](docs/04-verification.md) | Checks V1–V8 and the approval rule |
+| [05 – SysML diagram conventions](docs/05-sysml-diagrams.md) | How every diagram is drawn: SysML kinds (bdd, ibd, pkg, act, sd, stm, req) in Mermaid |
 | [00 – nRF52840 DK getting started](docs/00-nrf52840-dk-getting-started-macos.md) | Board details, why NCS 3.4.x, generic macOS flow |
 | [01 – Zephyr OS](docs/01-zephyr-os-getting-started.md) | Zephyr concepts and comparison |
 | [02 – Board bring-up](docs/02-nrf52840-dk-board-bringup.md) | Bring-up procedure for the DK |
@@ -89,11 +102,14 @@ nrf_repo/
 | [08 – Irrigation hub decomposition](docs/08-smart-irrigation-hub-requirement-decomposition.md) | Requirements split over hub, nodes, probe, app, Home Assistant and installation, with trace |
 | [09 – Irrigation hub requirements review](docs/09-smart-irrigation-hub-requirements-review.md) | Conflicts between requirements, and what is missing |
 | [10 – Irrigation hub market analysis](docs/10-smart-irrigation-hub-market-analysis.md) | Similar products, prices, gaps and possible routes |
+| [Phone app](phone-app/README.md) | Irrigation hub: screens, decisions, guidelines, progress and plan |
+| [Hardware](hardware/README.md) | Irrigation hub: board architecture, decisions, pin map, energy, schematics, housings |
 
 ## Working with Claude Code
 
 - `nrf-develop` (`.claude/skills/nrf-develop/`) loads for build, flash and firmware work. It ends every change with a **verification gate**. Claude lists the V-checks and commands, then waits for you to reply `approved V3, V4` (or `rejected V4: …`). Until then it does not report the change as done, merge, push or tag.
 - `nrf-sales` (`.claude/agents/nrf-sales.md`) is a separate agent for branding, brochures, pitches, market research and sales strategy of the irrigation hub. For example: *"use nrf-sales to update the rival prices"*. It asks before anything is sent, published or paid.
+- `nrf-hw` (`.claude/agents/nrf-hw.md`) is the hardware engineer: architecture, parts, schematics, housings. Renders and CAD are generated by the scripts in `hardware/`.
 - The Matt Pocock skills (`tdd`, `grilling`, `diagnosing-bugs`, `code-review`, `pr`, `wizard`, …) are pinned in `skills-lock.json`. Update them with `npx skills update`.
 
 ---

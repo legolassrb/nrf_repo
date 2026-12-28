@@ -7,15 +7,49 @@
 The 22 system requirements (W, A, F, D) are split into 65 requirements, each owned by one part of the system. Values in `[brackets]` are proposals that still need a yes.
 
 ```mermaid
-flowchart TD
-    SYS["System requirements<br/>docs/06: W, A, F, D"]
-    SYS --> HUB["Garden hub<br/>HUB-1 … HUB-23"]
-    SYS --> NOD["Zone node<br/>NOD-1 … NOD-14"]
-    SYS --> MVN["Main valve node<br/>MVN-1 … MVN-5"]
-    SYS --> PRB["Soil probe<br/>PRB-1 … PRB-4"]
-    SYS --> APP["Phone app<br/>APP-1 … APP-7"]
-    SYS --> HAS["Home Assistant interface<br/>HAS-1 … HAS-2"]
-    SYS --> INS["Installation and water<br/>INS-1 … INS-10"]
+---
+title: "req [package] IrrigationHub [System requirements to part requirements]"
+---
+requirementDiagram
+    requirement SYS {
+        id: "W, A, F, D"
+        text: "22 system requirements, docs/06"
+    }
+    requirement HUB {
+        id: "HUB-1 to HUB-23"
+        text: "Garden hub"
+    }
+    requirement NOD {
+        id: "NOD-1 to NOD-14"
+        text: "Zone node"
+    }
+    requirement MVN {
+        id: "MVN-1 to MVN-5"
+        text: "Main valve node"
+    }
+    requirement PRB {
+        id: "PRB-1 to PRB-4"
+        text: "Soil probe"
+    }
+    requirement APP {
+        id: "APP-1 to APP-7"
+        text: "Phone app"
+    }
+    requirement HAS {
+        id: "HAS-1 to HAS-2"
+        text: "Home Assistant interface"
+    }
+    requirement INS {
+        id: "INS-1 to INS-10"
+        text: "Installation and water"
+    }
+    HUB - derives -> SYS
+    NOD - derives -> SYS
+    MVN - derives -> SYS
+    PRB - derives -> SYS
+    APP - derives -> SYS
+    HAS - derives -> SYS
+    INS - derives -> SYS
 ```
 
 ## Garden hub (HUB)

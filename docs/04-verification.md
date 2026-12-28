@@ -26,29 +26,29 @@
 | Docs only | Links and commands reviewed; no V-check needed unless the doc changes a procedure |
 | First setup of this repository (milestone 1) | **V1–V8** |
 
-Commands assume the repo root, and (from V2 on) a toolchain shell with `source scripts/env.sh` done.
+Commands assume the repo root, and (from V2 on) a terminal where `source scripts/env.sh` has been run (it loads the toolchain).
 
 ---
 
-## V1 – Host tools and toolchain
+## V1 – Host tools and toolchain [manual, no HW]
 
 ```bash
 uname -m
 JLinkExe -CommanderScript /dev/null | head -n 3
 nrfutil --version
 nrfutil list
-nrfutil sdk-manager list
-# inside: nrfutil sdk-manager toolchain launch --ncs-version v3.4.2 --shell
+nrfutil sdk-manager toolchain list
+source scripts/env.sh
 west --version
 cmake --version
 arm-zephyr-eabi-gcc --version | head -n 1
 ```
 
-**Expected:** `arm64`. J-Link ≥ V9.82. `nrfutil list` contains `sdk-manager` and `device`. sdk-manager lists a v3.4.2 toolchain. Inside the shell: west 1.4.0, CMake 4.2.1, `arm-zephyr-eabi-gcc` from Zephyr SDK 1.0.1.
+**Expected:** `arm64`. J-Link ≥ V9.82. `nrfutil list` contains `sdk-manager` and `device`. `sdk-manager toolchain list` shows v3.4.2 (plain `sdk-manager list` prints "No SDKs installed": the SDK is the `ncs/` submodule). After `source scripts/env.sh`: west 1.5.0, CMake 4.2.1, `arm-zephyr-eabi-gcc` from Zephyr SDK 1.0.1.
 
 - [ ] **V1 pass**
 
-## V2 – Submodule and west workspace
+## V2 – Submodule and west workspace [manual, no HW]
 
 ```bash
 git submodule status
@@ -69,7 +69,7 @@ git status --short                         # repo root
 
 - [ ] **V2 pass**
 
-## V3 – Builds (all three configurations, both front ends)
+## V3 – Builds (all three configurations, both front ends) [manual, no HW]
 
 ```bash
 for p in plain ble rtt; do
@@ -84,14 +84,14 @@ grep -E '^CONFIG_BT=y'               build/ble/app/zephyr/.config
 grep -E '^CONFIG_USE_SEGGER_RTT=y'   build/rtt/app/zephyr/.config
 grep -E '^CONFIG_UART_CONSOLE=y'     build/plain/app/zephyr/.config
 grep -E 'SB_CONFIG_BOOTLOADER_MCUBOOT' build/plain/zephyr/.config   # sysbuild-level Kconfig
-ls build/{plain,ble,rtt,west-plain}/merged.hex
+ls build/{plain,ble,rtt,west-plain}/app/zephyr/zephyr.hex   # single image (MCUboot off): no merged.hex
 ```
 
-**Expected:** no `FAIL` lines and **no compiler warnings** in the output. The three app `grep`s print their line. The sysbuild one prints `# SB_CONFIG_BOOTLOADER_MCUBOOT is not set` (MCUboot off). Four `merged.hex` files exist. Write down the FLASH and RAM usage from the memory table of each build in the record. They are the baseline for later changes.
+**Expected:** no `FAIL` lines and **no compiler warnings** in the output. The three app `grep`s print their line. The sysbuild one prints `# SB_CONFIG_BOOTLOADER_MCUBOOT is not set` (MCUboot off). Four `zephyr.hex` files exist. Write down the FLASH and RAM usage from the memory table of each build in the record. They are the baseline for later changes.
 
 - [ ] **V3 pass** · plain FLASH ____ RAM ____ · ble FLASH ____ RAM ____ · rtt FLASH ____ RAM ____
 
-## V4 – Flash and run (plain, UART console)
+## V4 – Flash and run (plain, UART console) [manual HW verification needed]
 
 Hardware: DK on **J2**, power **ON**.
 
@@ -106,8 +106,9 @@ tio -b 115200 "$(ls /dev/tty.usbmodem* | head -n1)"    # press RESET on the DK; 
 - `nrfutil device list` shows one J-Link device. Flashing ends without errors.
 - After RESET the console shows:
   ```text
-  *** Booting nRF Connect SDK v3.4.2-… ***
-  *** Using Zephyr OS v4.4.… ***
+  *** Booting My Application v0.1.0-<git sha> ***
+  *** Using nRF Connect SDK v3.4.2-f0b8ad4c7377 ***
+  *** Using Zephyr OS v4.4.2-… ***
   [00:00:00.0xx,xxx] <inf> app: nRF52840 starter v0.1.0 on nrf52840dk/nrf52840
   ```
 - **LED1** blinks (500 ms on / 500 ms off).
@@ -116,23 +117,22 @@ tio -b 115200 "$(ls /dev/tty.usbmodem* | head -n1)"    # press RESET on the DK; 
 
 - [ ] **V4 pass**
 
-## V5 – RTT logging (rtt preset)
+## V5 – RTT logging (rtt preset) [manual HW verification needed]
 
 ```bash
 west flash -d build/rtt
-# Terminal A: connect J-Link to the target
-JLinkExe -Device NRF52840_XXAA -If SWD -Speed 4000 -AutoConnect 1
-# Terminal B: read RTT channel 0
-JLinkRTTClient
+west rtt -d build/rtt -r jlink      # starts J-Link GDB server + RTT server and prints RTT here; Ctrl-C quits
 ```
 
-(Or use the `JLinkRTTViewer` GUI: device `NRF52840_XXAA`, SWD, 4000 kHz.)
+Press RESET, then button 1 a few times.
 
-**Expected:** the boot line `nRF52840 starter v0.1.0 …` and the button logs appear in **JLinkRTTClient**. The UART console (`tio`) shows **no** log output. LED behaviour is the same as V4.
+**Expected:** the banner, `<inf> app: nRF52840 starter v0.1.0 …` and one `<inf> app: Button 1 pressed` per press appear in the `west rtt` terminal. Banners from earlier boots may also appear first (they were still in the RTT buffer). The UART console (`tio`) shows **no** log output. LED behaviour is the same as V4.
+
+Use **one** J-Link tool at a time. Do not run `west rtt` alongside JLinkExe, JLinkRTTClient or JLinkRTTViewer. If output stops while the LEDs still run, close all J-Link tools, power-cycle the DK (SW8 off/on), and start `west rtt` again. This is needed in particular after J-Link updated the probe firmware. Observed on 2026-12-20: a JLinkExe + JLinkRTTClient session showed only the first boot.
 
 - [ ] **V5 pass**
 
-## V6 – BLE advertising (ble preset)
+## V6 – BLE advertising (ble preset) [manual HW verification needed]
 
 ```bash
 west flash -d build/ble
@@ -143,7 +143,7 @@ tio -b 115200 "$(ls /dev/tty.usbmodem* | head -n1)"
 
 - [ ] **V6 pass**
 
-## V7 – Recovery and re-flash
+## V7 – Recovery and re-flash [manual HW verification needed]
 
 ```bash
 nrfutil device recover            # full erase, clears APPROTECT
@@ -154,7 +154,7 @@ west flash -d build/plain
 
 - [ ] **V7 pass**
 
-## V8 – Claude Code skills
+## V8 – Claude Code skills [manual, no HW]
 
 In a **new** Claude Code session opened in `nrf_repo`:
 
@@ -181,10 +181,10 @@ Copy into the merge request description (or a commit note) and fill in:
 | V1 toolchain | ✅ / ❌ / n/a | |
 | V2 workspace | | |
 | V3 builds    | | plain F/R: … · ble F/R: … · rtt F/R: … |
-| V4 flash+run | | |
-| V5 RTT       | | |
-| V6 BLE       | | |
-| V7 recovery  | | |
+| V4 flash+run [HW] | | |
+| V5 RTT [HW]       | | |
+| V6 BLE [HW]       | | |
+| V7 recovery [HW]  | | |
 | V8 skills    | | |
 
 Approval: approved V… by <name>

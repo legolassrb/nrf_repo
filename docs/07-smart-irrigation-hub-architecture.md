@@ -19,29 +19,32 @@ A hub in the garden, on mains power, talks over Bluetooth LE to devices that eac
 ## 1. System
 
 ```mermaid
+---
+title: "ibd [block] IrrigationSystem [Devices and links]"
+---
 flowchart LR
-    subgraph GARDEN["Garden"]
-        MV["Main valve node<br/>outdoor pipe"]
-        MG["Main valve node<br/>greenhouse branch"]
-        N1["Zone node 1"]
-        N2["Zone node 2 … 16"]
-        SP["Soil probe<br/>moves from bed to bed"]
-        HUB["Garden hub<br/>nRF52840 + nRF7002<br/>mains power"]
+    subgraph GARDEN["garden : Garden"]
+        MV["mainOutdoor : MainValveNode<br/>outdoor pipe"]
+        MG["mainGreenhouse : MainValveNode<br/>greenhouse branch"]
+        N1["zone1 : ZoneNode"]
+        N2["zone2..16 : ZoneNode"]
+        SP["probe : SoilProbe<br/>moves from bed to bed"]
+        HUB["hub : GardenHub<br/>nRF52840 + nRF7002<br/>mains power"]
     end
-    subgraph HOUSE["House"]
-        RT["Home Wi-Fi router"]
-        HA["Home Assistant"]
-        APP["Phone app<br/>iPhone and Android"]
+    subgraph HOUSE["house : House"]
+        RT["router : WiFiRouter"]
+        HA["ha : HomeAssistant"]
+        APP["app : PhoneApp<br/>iPhone and Android"]
     end
-    MV <-->|"Bluetooth LE"| HUB
-    MG <-->|"Bluetooth LE"| HUB
-    N1 <-->|"Bluetooth LE"| HUB
-    N2 <-->|"Bluetooth LE"| HUB
-    SP <-->|"Bluetooth LE"| HUB
-    HUB <-->|"Wi-Fi, MQTT"| RT
-    RT <--> HA
-    RT <--> APP
-    APP -.->|"Bluetooth: setup, and when Wi-Fi is down"| HUB
+    MV ---|"ble : Bluetooth LE"| HUB
+    MG ---|"ble : Bluetooth LE"| HUB
+    N1 ---|"ble : Bluetooth LE"| HUB
+    N2 ---|"ble : Bluetooth LE"| HUB
+    SP ---|"ble : Bluetooth LE"| HUB
+    HUB ---|"wifi : Wi-Fi, MQTT"| RT
+    RT ---|"lan : IP"| HA
+    RT ---|"lan : IP"| APP
+    APP -.->|"ble : Bluetooth<br/>setup, and when Wi-Fi is down"| HUB
 ```
 
 Link budget: zones and main valves together at most 18, plus probe and 1 phone = **20 Bluetooth links**, the limit of the stack. That is 16 zones with 2 main valves, or 15 zones with 3.
@@ -49,12 +52,25 @@ Link budget: zones and main valves together at most 18, plus probe and 1 phone =
 ### Water
 
 ```mermaid
+---
+title: "ibd [block] WaterSystem [Water path]"
+---
 flowchart LR
-    SRC["Mains or well<br/>hand tap, filter"] --> MV["Main valve node<br/>outdoor pipe, in the cellar"] --> PIPE["Shared outdoor pipe<br/>empties before frost"]
-    PIPE --> DR["Spring drain valves<br/>at every low point"]
-    PIPE --> Z1["Node → bed sprinkler"]
-    PIPE --> Z2["Node, larger valve → lawn"]
-    SRC -->|"frost-free branch"| MG["Main valve node<br/>greenhouse, in the cellar"] --> Z3["Node → greenhouse"]
+    SRC["source : WaterSource<br/>mains or well, hand tap, filter"]
+    MV["mainOutdoor : MainValveNode<br/>outdoor pipe, in the cellar"]
+    PIPE["pipe : OutdoorPipe<br/>empties before frost"]
+    DR["drains : SpringDrainValve [*]<br/>at every low point"]
+    Z1["bed : ZoneNode<br/>bed sprinkler"]
+    Z2["lawn : ZoneNode<br/>larger valve"]
+    MG["mainGreenhouse : MainValveNode<br/>greenhouse, in the cellar"]
+    Z3["greenhouse : ZoneNode"]
+    SRC -->|"«flow» water"| MV
+    MV -->|"«flow» water"| PIPE
+    PIPE -->|"«flow» water"| DR
+    PIPE -->|"«flow» water"| Z1
+    PIPE -->|"«flow» water"| Z2
+    SRC -->|"«flow» water<br/>frost-free branch"| MG
+    MG -->|"«flow» water"| Z3
 ```
 
 One source per main valve: mains and well water are never joined, and the mains side needs backflow protection.
@@ -89,28 +105,37 @@ Larger views: [8 beds](irrigation-hub/renders/garden-8-beds.jpg), [16 beds](irri
 ## 2. Garden hub
 
 ```mermaid
+---
+title: "ibd [block] GardenHub [Outdoor box]"
+---
 flowchart LR
-    subgraph BOX["Garden hub (outdoor box)"]
-        subgraph SOC["nRF52840"]
-            RAD["2.4 GHz radio"]
-            SPI["SPI"]
-            QSPI["QSPI"]
-            GPIO["GPIO"]
-            EXP["I²C, UART (spare)"]
+    subgraph BOX["«block» GardenHub"]
+        subgraph SOC["soc : nRF52840"]
+            RAD["radio : Radio2G4"]
+            SPI["spi : SPIM"]
+            QSPI["qspi : QSPI"]
+            GPIO["gpio : GPIO"]
+            EXP["spare : I²C, UART"]
         end
-        ANT["Bluetooth antenna"]
-        WIFI["nRF7002<br/>Wi-Fi 6"]
-        FL["Flash, 8 MB<br/>history, updates"]
-        BTN["Button, two status LEDs"]
-        CON["Expansion connector"]
-        REG["Regulator<br/>5 V to 3.3 V"]
+        ANT["ant : BluetoothAntenna"]
+        WIFI["wifi : nRF7002<br/>Wi-Fi 6"]
+        FL["flash : QspiFlash<br/>8 MB, history, updates"]
+        BTN["ui : ButtonAndLeds<br/>one button, two status LEDs"]
+        CON["exp : ExpansionConnector"]
+        REG["reg : Regulator<br/>5 V to 3.3 V"]
     end
-    RAD <--> ANT <-->|"Bluetooth LE"| DEV["Nodes, main valves, soil probe"]
-    SPI <--> WIFI <-->|"Wi-Fi"| RT["Home router"]
-    QSPI <--> FL
-    GPIO <--> BTN
-    EXP <--> CON
-    PSU["Mains adapter, 5 V"] --> REG --> SOC
+    DEV["devices : Node, MainValveNode, SoilProbe"]
+    RT["router : WiFiRouter"]
+    PSU["psu : MainsAdapter<br/>5 V"]
+    RAD ---|"rf : RF"| ANT
+    ANT ---|"ble : Bluetooth LE"| DEV
+    SPI ---|"spi : SPI"| WIFI
+    WIFI ---|"wifi : Wi-Fi"| RT
+    QSPI ---|"qspi : QSPI"| FL
+    GPIO ---|"gpio : GPIO"| BTN
+    EXP ---|"i2c, uart"| CON
+    PSU -->|"«flow» power : 5 V"| REG
+    REG -->|"«flow» power : 3.3 V"| SOC
 ```
 
 <img src="irrigation-hub/renders/hub.jpg" alt="Garden hub render" width="480">
@@ -135,26 +160,37 @@ flowchart LR
 ## 3. Zone node and main valve node
 
 ```mermaid
+---
+title: "ibd [block] ZoneNode [Node internals]"
+---
 flowchart LR
-    subgraph BOX["Node"]
-        subgraph SOC["nRF52840, fed by the cells"]
-            ADC["ADC"]
-            CNT["Pulse counter"]
-            G1["2 GPIO"]
-            G2["GPIO enable"]
-            RAD["2.4 GHz radio"]
+    subgraph BOX["«block» ZoneNode"]
+        subgraph SOC["soc : nRF52840<br/>fed by the cells"]
+            ADC["adc : SAADC"]
+            CNT["counter : PulseCounter"]
+            G1["drive : GPIO x2"]
+            G2["enable : GPIO"]
+            RAD["radio : Radio2G4"]
         end
-        HB["H-bridge<br/>TI DRV8871"]
-        BST["9 V booster,<br/>energy reserve"]
-        ANT["Antenna"]
+        HB["bridge : HBridge<br/>TI DRV8871"]
+        BST["boost : Booster9V<br/>energy reserve"]
+        ANT["ant : Antenna"]
     end
-    ST["Soil wetness stake"] --> ADC
-    FS["Flow sensor<br/>reed contact"] --> CNT
-    G1 -->|"IN1, IN2"| HB -->|"9 V pulse"| V["Latching valve<br/>Hunter 458200 coil"]
-    G2 --> BST --> HB
-    BAT["2 AA cells"] --> BST
-    BAT --> SOC
-    RAD <--> ANT <-->|"Bluetooth LE"| HUB["Garden hub"]
+    ST["stake : SoilWetnessStake"]
+    FS["flow : FlowSensor<br/>reed contact"]
+    V["valve : LatchingValve<br/>Hunter 458200 coil"]
+    BAT["cells : AACells x2"]
+    HUB["hub : GardenHub"]
+    ST -->|"«flow» wetness : analog"| ADC
+    FS -->|"«flow» pulses"| CNT
+    G1 -->|"in1, in2 : GPIO"| HB
+    HB -->|"«flow» pulse : 9 V"| V
+    G2 -->|"en : GPIO"| BST
+    BST -->|"«flow» power : 9 V"| HB
+    BAT -->|"«flow» power"| BST
+    BAT -->|"«flow» power"| SOC
+    RAD ---|"rf : RF"| ANT
+    ANT ---|"ble : Bluetooth LE"| HUB
 ```
 
 | Node on a bed | Opened up |
@@ -193,21 +229,30 @@ flowchart LR
 ## 4. Soil probe
 
 ```mermaid
+---
+title: "ibd [block] SoilProbe [Probe internals]"
+---
 flowchart LR
-    subgraph BOX["Soil probe"]
-        subgraph SOC["nRF52840, fed by the cells"]
-            UART["UART1, Modbus"]
-            RAD["2.4 GHz radio"]
-            G["GPIO"]
+    subgraph BOX["«block» SoilProbe"]
+        subgraph SOC["soc : nRF52840<br/>fed by the cells"]
+            UART["uart1 : UART<br/>Modbus"]
+            RAD["radio : Radio2G4"]
+            G["enable : GPIO"]
         end
-        RS["RS-485 transceiver"]
-        B5["5 V booster, switched"]
-        PR["Protection against<br/>reversed cells"]
+        RS["xcvr : RS485Transceiver"]
+        B5["boost : Booster5V<br/>switched"]
+        PR["protect : ReversePolarityProtection"]
     end
-    SEN["Soil sensor<br/>DFRobot SEN0604"] <--> RS <--> UART
-    G --> B5 -->|"5 V while measuring"| SEN
-    BAT["2 AA cells"] --> PR --> SOC
-    RAD <-->|"Bluetooth LE"| HUB["Garden hub"]
+    SEN["sensor : SoilSensor<br/>DFRobot SEN0604"]
+    BAT["cells : AACells x2"]
+    HUB["hub : GardenHub"]
+    SEN ---|"rs485 : Modbus RTU"| RS
+    RS ---|"uart : UART"| UART
+    G -->|"en : GPIO"| B5
+    B5 -->|"«flow» power : 5 V while measuring"| SEN
+    BAT -->|"«flow» power"| PR
+    PR -->|"«flow» power"| SOC
+    RAD ---|"ble : Bluetooth LE"| HUB
 ```
 
 <img src="irrigation-hub/renders/soil-probe.jpg" alt="Soil probe render" width="480">
@@ -232,17 +277,23 @@ Notes:
 ## 5. Control and safety
 
 ```mermaid
+---
+title: "sd [interaction] WaterOneZone [Order, open, close]"
+---
 sequenceDiagram
-    participant N as Zone node
-    participant H as Garden hub
-    participant M as Main valve node
-    participant A as Home Assistant
+    participant N as zone : ZoneNode
+    participant H as hub : GardenHub
+    participant M as main : MainValveNode
+    participant A as ha : HomeAssistant
     N->>H: soil wetness
     H->>H: dry? allowed hours, litre limits, rain, frost
     H->>N: order: litres, time limit, order number
     H->>M: order: litres, time limit, order number
-    N->>N: check order, fill reserve, open
-    M->>M: check order, fill reserve, open
+    par zone node
+        N->>N: check order, fill reserve, open
+    and main valve node
+        M->>M: check order, fill reserve, open
+    end
     Note over N,M: Both close alone at their limit, with or without radio
     N->>H: closed, litres used
     H->>M: close
@@ -287,11 +338,24 @@ sequenceDiagram
 **Emptying before frost**
 
 ```mermaid
+---
+title: "act [activity] FrostProtection [Empty the outdoor pipe]"
+---
 flowchart LR
-    T["Lowest outdoor<br/>temperature and trend"] --> Q{"0 °C within 6 h,<br/>or 2 °C now?"}
-    Q -->|yes| L["Close and lock<br/>outdoor main valve"] --> C{"No flow?"}
-    C -->|yes| O["Open zone valves 30 min,<br/>pressure falls"] --> D["Drain valves open<br/>by spring"] --> W["Stay locked until<br/>24 h above 5 °C"] --> F["Refill slowly,<br/>leak check"]
-    C -->|no| A["Alert: shut<br/>the hand tap"]
+    I((" ")):::initial --> T("Read lowest outdoor<br/>temperature and trend")
+    T --> Q{"0 °C within 6 h,<br/>or 2 °C now?"}
+    Q -->|"[no]"| T
+    Q -->|"[yes]"| L("Close and lock<br/>outdoor main valve")
+    L --> C{"No flow?"}
+    C -->|"[yes]"| O("Open zone valves 30 min,<br/>pressure falls")
+    O --> D("Drain valves open<br/>by spring")
+    D --> W("Stay locked until<br/>24 h above 5 °C")
+    W --> R("Refill slowly,<br/>leak check")
+    R --> F(((" "))):::final
+    C -->|"[no]"| A("Alert: shut<br/>the hand tap")
+    A --> F
+    classDef initial fill:#000,stroke:#000
+    classDef final fill:#000,stroke:#000
 ```
 
 - The start values are agreed; they stay adjustable in the app.

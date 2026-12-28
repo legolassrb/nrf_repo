@@ -12,16 +12,17 @@ Firmware for the nRF52840 DK, built with nRF Connect SDK v3.4.2. You build and c
 - `app/`: the firmware. `prj.conf` is the base config, `overlay-ble.conf` and `overlay-rtt.conf` are feature configs, `boards/nrf52840dk_nrf52840.overlay` holds board devicetree changes, `sysbuild.conf` controls multi-image (MCUboot off), `VERSION` is the firmware SemVer, and `CMakePresets.json` defines the presets `plain`, `ble` and `rtt`.
 - `ncs/nrf`: sdk-nrf **submodule**, also the west manifest. Siblings in `ncs/` are fetched by west and git-ignored. The SDK changes only through a submodule bump ([docs/03 §5](../../../docs/03-toolchain-setup.md#5-updating-the-sdk-34x-patch-releases)).
 - `build/<preset>/`: output. The app image is `build/<preset>/app/zephyr/` (`.config`, `zephyr.dts`, `zephyr.elf`).
+- Firmware design and rules: [app/docs/guidelines.md](../../../app/docs/guidelines.md) (where a change goes, code conventions), [software](../../../app/docs/software-architecture.md) and [system](../../../app/docs/system-architecture.md) architecture. Update them when a module, pin, preset or thread changes. Diagrams are SysML views in Mermaid ([docs/05](../../../docs/05-sysml-diagrams.md)).
 - Command reference: [docs/03 §4 Daily use](../../../docs/03-toolchain-setup.md#4-daily-use). Checks: [docs/04](../../../docs/04-verification.md). Read the section you need before running a command family for the first time in a session.
 
 ## Steps
 
 ### 1. Orient
 
-Run `git status --short`, `git submodule status` and `command -v west`.
+Run `git status --short`, `git submodule status` and `source scripts/env.sh && command -v west`.
 
-- **Toolchain present** (`west` on PATH, because Claude Code was started inside `nrfutil sdk-manager toolchain launch --ncs-version v3.4.2 --shell`): prefix every build command with `source scripts/env.sh &&`. Shell state does not carry between tool calls.
-- **Toolchain absent:** you can still edit. Hand every build, flash and debug command to the user as a copy-paste block.
+- `scripts/env.sh` loads the v3.4.2 toolchain into the shell by itself. Prefix every west/cmake command with `source scripts/env.sh &&`, because shell state does not carry between tool calls.
+- If env.sh cannot load the toolchain (not installed on this machine), you can still edit. Hand every build, flash and debug command to the user as a copy-paste block.
 
 **Done when** you know the branch, whether the submodule is at its pin (no `+` or `-`), and whether you can build yourself.
 
@@ -46,7 +47,7 @@ Use `--fresh` after touching the board, overlays, `sysbuild.conf`, presets or th
 ### 4. Verification gate
 
 1. Map the change to V-checks using the table in [docs/04 → Which checks a change needs](../../../docs/04-verification.md#how-to-use-this-checklist).
-2. Send the user the gate message (format below): which checks, the exact commands, what they should see, and the build results you already have.
+2. Send the user the gate message (format below): which checks, the exact commands, what they should see, and the build results you already have. Tag every check that needs the DK (V4–V7) with `[manual HW verification needed]`.
 3. **Stop and wait for the user's reply.** Until it arrives, report the work as "built, awaiting verification". Commits stay on the feature branch. Merging to `main`, pushing, opening or merging a pull request, and tagging all wait for approval.
 4. On `approved V…` covering every listed check: report done and continue with what the user asked next (merge, push, release).
 5. On `rejected V…: <observation>`: treat it as a bug report. Diagnose (the `diagnosing-bugs` skill for anything not obvious), fix, rebuild, and gate again with the checks that failed plus any the fix touches.
@@ -61,7 +62,7 @@ Change: <one line>
 Builds (mine): plain ✅ FLASH x/RAM y · ble ✅ … · rtt ✅ …   ← or "not run: no toolchain in this session"
 
 V3: <commands> → expect <…>
-V4: `west flash -d build/plain`, then `tio -b 115200 /dev/tty.usbmodem…` → expect <LED/console behaviour>
+V4 [manual HW verification needed]: `west flash -d build/plain`, then `tio -b 115200 /dev/tty.usbmodem…` → expect <LED/console behaviour>
 
 Reply `approved V3, V4` or `rejected V4: <what you saw>`.
 ```

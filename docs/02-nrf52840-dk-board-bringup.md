@@ -53,24 +53,31 @@ On a DK most of this "just works", which is exactly why it is the right place to
 ## 2. Bring-up flow overview
 
 ```mermaid
+---
+title: "act [activity] BringUp [Phases 0 to 9]"
+---
 flowchart TD
-    P0["Phase 0<br/>Inspection & switch defaults"] --> P1["Phase 1<br/>First power-up<br/>(rails, LEDs, factory FW)"]
-    P1 --> P2["Phase 2<br/>Debug link<br/>(nrfutil, J-Link, FICR/UICR)"]
-    P2 --> P3["Phase 3<br/>First firmware<br/>(hello_world, clocks, reset)"]
-    P3 --> P4["Phase 4<br/>Bring-up test firmware<br/>(shell + self-tests)"]
-    P4 --> P5["Phase 5<br/>Peripheral verification<br/>(GPIO, QSPI, ADC, TEMP, NFC, USB)"]
-    P5 --> P6["Phase 6<br/>Radio verification<br/>(BLE RSSI, radio_test)"]
-    P6 --> P7["Phase 7<br/>Power profiling<br/>(System ON idle, System OFF)"]
-    P7 --> P8["Phase 8<br/>Automation script"]
-    P8 --> P9["Phase 9<br/>Report & sign-off"]
+    I((" ")):::initial --> P0("Phase 0<br/>Inspection and switch defaults")
+    P0 --> P1("Phase 1<br/>First power-up<br/>rails, LEDs, factory FW")
+    P1 -->|"[pass]"| P2("Phase 2<br/>Debug link<br/>nrfutil, J-Link, FICR/UICR")
+    P2 -->|"[pass]"| P3("Phase 3<br/>First firmware<br/>hello_world, clocks, reset")
+    P3 -->|"[pass]"| P4("Phase 4<br/>Bring-up test firmware<br/>shell + self-tests")
+    P4 --> P5("Phase 5<br/>Peripheral verification<br/>GPIO, QSPI, ADC, TEMP, NFC, USB")
+    P5 -->|"[pass]"| P6("Phase 6<br/>Radio verification<br/>BLE RSSI, radio_test")
+    P6 -->|"[pass]"| P7("Phase 7<br/>Power profiling<br/>System ON idle, System OFF")
+    P7 -->|"[pass]"| P8("Phase 8<br/>Automation script")
+    P8 --> P9("Phase 9<br/>Report and sign-off")
+    P9 --> F(((" "))):::final
 
-    P1 -. "fail" .-> T["Troubleshooting<br/>(section 14)"]
-    P2 -. "fail" .-> T
-    P3 -. "fail" .-> T
-    P5 -. "fail" .-> T
-    P6 -. "fail" .-> T
-    P7 -. "fail" .-> T
-    T -. "fixed" .-> P1
+    P1 -.->|"[fail]"| T("Troubleshoot<br/>section 14")
+    P2 -.->|"[fail]"| T
+    P3 -.->|"[fail]"| T
+    P5 -.->|"[fail]"| T
+    P6 -.->|"[fail]"| T
+    P7 -.->|"[fail]"| T
+    T -.->|"[fixed]"| P1
+    classDef initial fill:#000,stroke:#000
+    classDef final fill:#000,stroke:#000
 ```
 
 Rule: **don't skip ahead.** Every phase relies on the ones before it. A radio problem on a board with a bad 32 MHz crystal is a clock problem, not a radio problem.
@@ -104,31 +111,34 @@ Rule: **don't skip ahead.** Every phase relies on the ones before it. A radio pr
 ### 3.3 Bench setup
 
 ```mermaid
+---
+title: "ibd [block] BringUpBench [Test setup]"
+---
 flowchart LR
-    MAC["Mac<br/>west / nrfutil / tio / python"]
-    subgraph DUT["DUT: nRF52840 DK"]
-        J2["J2 (debugger USB)"]
-        J3["J3 (nRF USB)"]
-        HDR["Arduino headers"]
-        CUR["Current meas. header"]
-        NFCA["NFC antenna"]
+    MAC["mac : MacHost<br/>west / nrfutil / tio / python"]
+    subgraph DUT["dut : NRF52840_DK"]
+        J2["j2 : DebuggerUsb"]
+        J3["j3 : NrfUsb"]
+        HDR["hdr : ArduinoHeaders"]
+        CUR["cur : CurrentHeader"]
+        NFCA["nfcAnt : NfcAntenna"]
     end
-    REF["Reference DK<br/>(radio_test peer)"]
-    PPK["PPK2"]
-    PHONE["Phone<br/>nRF Connect"]
-    LA["Logic analyzer"]
-    SENS["I2C sensor"]
+    REF["ref : NRF52840_DK<br/>radio_test peer"]
+    PPK["ppk : PPK2"]
+    PHONE["phone : Phone<br/>nRF Connect"]
+    LA["la : LogicAnalyzer"]
+    SENS["sensor : I2cSensor"]
 
-    MAC <-->|"USB: SWD + VCOM"| J2
-    MAC <-->|"USB: CDC-ACM test"| J3
-    MAC <-->|"USB"| REF
-    MAC <-->|"USB"| PPK
-    PPK -->|"source / ammeter"| CUR
-    HDR --> LA
-    HDR --> SENS
-    PHONE -. "BLE" .- DUT
-    PHONE -. "NFC" .- NFCA
-    REF -. "2.4 GHz" .- DUT
+    MAC ---|"usb : SWD + VCOM"| J2
+    MAC ---|"usb : CDC-ACM test"| J3
+    MAC ---|"usb : USB"| REF
+    MAC ---|"usb : USB"| PPK
+    PPK -->|"«flow» supply : source / ammeter"| CUR
+    HDR ---|"probe : GPIO"| LA
+    HDR ---|"i2c : I2C"| SENS
+    PHONE -. "rf : BLE" .- DUT
+    PHONE -. "nfc : NFC" .- NFCA
+    REF -. "rf : 2.4 GHz" .- DUT
 ```
 
 ### 3.4 Software
@@ -328,10 +338,13 @@ A dedicated **bring-up application** gives you an interactive shell with generic
 ### 8.1 Architecture
 
 ```mermaid
+---
+title: "pkg [model] BringupFirmware [Shell commands and drivers]"
+---
 flowchart TB
-    subgraph FW["bringup firmware (Zephyr / NCS 3.4)"]
-        SHELL["Zephyr shell (UART VCOM)"]
-        subgraph CUSTOM["Custom 'bringup' commands"]
+    subgraph FW["«package» bringup firmware (Zephyr / NCS 3.4)"]
+        SHELL["Zephyr shell<br/>UART VCOM"]
+        subgraph CUSTOM["«package» Custom bringup commands"]
             C1["leds"]
             C2["buttons"]
             C3["qspi"]
@@ -339,9 +352,9 @@ flowchart TB
             C5["temp"]
             C6["info"]
             C7["uptime"]
-            C8["auto (runs all non-interactive tests)"]
+            C8["auto: runs all non-interactive tests"]
         end
-        subgraph GENERIC["Generic Zephyr shells"]
+        subgraph GENERIC["«package» Generic Zephyr shells"]
             G1["gpio"]
             G2["flash"]
             G3["i2c"]
@@ -349,13 +362,14 @@ flowchart TB
             G5["hwinfo"]
             G6["device / kernel"]
         end
-        DRV["Drivers: GPIO, QSPI NOR, SAADC,<br/>TEMP, I2C (TWIM), HWINFO"]
+        DRV["«package» Drivers<br/>GPIO, QSPI NOR, SAADC,<br/>TEMP, I2C (TWIM), HWINFO"]
     end
-    HOST["Mac: tio or bringup.py"] <-->|"115200 8N1"| SHELL
-    SHELL --> CUSTOM
-    SHELL --> GENERIC
-    CUSTOM --> DRV
-    GENERIC --> DRV
+    HOST["«block» Mac: tio or bringup.py"]
+    HOST -.->|"«use» 115200 8N1"| SHELL
+    SHELL -.->|"«use»"| CUSTOM
+    SHELL -.->|"«use»"| GENERIC
+    CUSTOM -.->|"«use»"| DRV
+    GENERIC -.->|"«use»"| DRV
 ```
 
 ### 8.2 Project layout
@@ -861,19 +875,22 @@ west flash -d /tmp/radio --serial-number <REF_SN>   # or: nrfutil device program
 Open one terminal per board, then:
 
 ```mermaid
+---
+title: "sd [interaction] PacketErrorRate [radio_test between two DKs]"
+---
 sequenceDiagram
-    participant DUT as DUT (radio_test shell)
-    participant REF as Reference DK (radio_test shell)
+    participant DUT as dut : RadioTestShell
+    participant REF as ref : RadioTestShell
     Note over DUT,REF: Same settings on both boards
     DUT->>DUT: data_rate ble_1Mbit
     REF->>REF: data_rate ble_1Mbit
-    DUT->>DUT: start_channel 40   (2440 MHz)
+    DUT->>DUT: start_channel 40 (2440 MHz)
     REF->>REF: start_channel 40
     DUT->>DUT: output_power pos8dBm (TAB to list values)
     REF->>REF: start_rx
     DUT->>REF: start_tx_modulated_carrier 10000
     Note over DUT: sends 10000 packets
-    REF->>REF: print_rx  (count received packets)
+    REF->>REF: print_rx (count received packets)
     Note over REF: PER = 1 - received / 10000
     DUT->>DUT: cancel
     REF->>REF: cancel
@@ -908,11 +925,21 @@ For **Bluetooth qualification-style testing** with a tester (e.g. R&S CMW, Anrit
 ### 11.1 Measurement setup
 
 ```mermaid
+---
+title: "ibd [block] PowerBench [Current measurement]"
+---
 flowchart LR
-    PPK["PPK2<br/>(source meter or ammeter mode)"] -->|"VOUT / VIN-VOUT"| HDR["DK current-measurement header"]
-    HDR --> SOC["nRF52840"]
-    SW6["SW6 = nRF ONLY<br/>(isolates interface MCU)"] -.-> SOC
-    PPK -->|"USB"| APP["Power Profiler app<br/>(nRF Connect for Desktop)"]
+    PPK["ppk : PPK2<br/>source meter or ammeter mode"]
+    subgraph DK["dk : NRF52840_DK"]
+        HDR["hdr : CurrentHeader"]
+        SOC["soc : nRF52840"]
+        SW6["sw6 : Switch<br/>nRF ONLY isolates the interface MCU"]
+    end
+    APP["profiler : PowerProfilerApp<br/>nRF Connect for Desktop"]
+    PPK -->|"«flow» supply : VOUT / VIN-VOUT"| HDR
+    HDR -->|"«flow» supply"| SOC
+    SW6 -. "isolation" .- SOC
+    PPK ---|"usb : USB"| APP
 ```
 
 1. **SW6 → nRF ONLY.** This disconnects the interface MCU and LEDs from the nRF supply path. Note that VCOM and debug are unavailable in this mode.
@@ -949,14 +976,24 @@ flowchart LR
 ### 12.1 Flow
 
 ```mermaid
+---
+title: "act [activity] BringupPy [Automated board test]"
+---
 flowchart LR
-    A["bringup.py --sn SN"] --> B["nrfutil device recover"]
-    B --> C["west flash (bring-up FW)"]
-    C --> D["open VCOM"]
-    D --> E["send 'bringup auto'"]
-    E --> F{"parse TEST lines"}
-    F --> G["report_SN_date.md<br/>(PASS / FAIL table)"]
-    F --> H["exit code 0 / 1"]
+    I((" ")):::initial --> A("bringup.py --sn SN")
+    A --> B("nrfutil device recover")
+    B --> C("west flash<br/>bring-up FW")
+    C --> D("Open VCOM")
+    D --> E("Send bringup auto")
+    E --> P("Parse TEST lines")
+    P --> G["report_SN_date.md<br/>PASS / FAIL table"]
+    P --> Q{"All PASS?"}
+    Q -->|"[yes]"| X0("Exit 0")
+    Q -->|"[no]"| X1("Exit 1")
+    X0 --> F(((" "))):::final
+    X1 --> F
+    classDef initial fill:#000,stroke:#000
+    classDef final fill:#000,stroke:#000
 ```
 
 ### 12.2 `scripts/bringup.py`
@@ -1086,20 +1123,33 @@ Copy this template into `reports/<board-serial>.md` and fill it in. Keep it in t
 ### 14.1 Triage flow
 
 ```mermaid
+---
+title: "act [activity] TroubleshootDk [Problem to first fix]"
+---
 flowchart TD
-    S["Problem"] --> A{"USB device<br/>enumerates?"}
-    A -- No --> A1["Cable (data?), J2 port,<br/>power switch, try another Mac port"]
-    A -- Yes --> B{"nrfutil device list<br/>shows the board?"}
-    B -- No --> B1["J-Link SW installed? Update probe FW.<br/>Close other tools holding the probe"]
-    B -- Yes --> C{"Can program?"}
-    C -- No --> C1["nrfutil device recover<br/>(APPROTECT / bad UICR)"]
-    C -- Yes --> D{"Console output?"}
-    D -- No --> D1["Right tty? 115200? SW6 = DEFAULT?<br/>CONFIG_UART_CONSOLE=y?"]
-    D -- Yes --> E{"Specific test fails?"}
-    E -- QSPI --> E1["UICR / pins reused? QSPI node okay?<br/>Pins P0.17–P0.23 not shorted on headers"]
-    E -- Radio --> E2["HFXO OK? Antenna/SWF switch?<br/>Same data_rate/channel on both boards"]
-    E -- Current --> E3["Serial/log disabled? SW6 = nRF ONLY?<br/>Floating inputs? Sensors powered?"]
-    E -- Timing --> E4["LFXO vs RC config,<br/>crystal populated?"]
+    I((" ")):::initial --> A{"USB device<br/>enumerates?"}
+    A -->|"[no]"| A1("Check cable (data?), J2 port,<br/>power switch, another Mac port")
+    A -->|"[yes]"| B{"nrfutil device list<br/>shows the board?"}
+    B -->|"[no]"| B1("J-Link SW installed? Update probe FW.<br/>Close other tools holding the probe")
+    B -->|"[yes]"| C{"Can program?"}
+    C -->|"[no]"| C1("nrfutil device recover<br/>APPROTECT / bad UICR")
+    C -->|"[yes]"| D{"Console output?"}
+    D -->|"[no]"| D1("Right tty? 115200? SW6 = DEFAULT?<br/>CONFIG_UART_CONSOLE=y?")
+    D -->|"[yes]"| E{"Which test fails?"}
+    E -->|"[QSPI]"| E1("UICR / pins reused? QSPI node okay?<br/>P0.17–P0.23 not shorted on headers")
+    E -->|"[radio]"| E2("HFXO OK? Antenna/SWF switch?<br/>Same data_rate/channel on both boards")
+    E -->|"[current]"| E3("Serial/log disabled? SW6 = nRF ONLY?<br/>Floating inputs? Sensors powered?")
+    E -->|"[timing]"| E4("LFXO vs RC config,<br/>crystal populated?")
+    A1 --> F(((" "))):::final
+    B1 --> F
+    C1 --> F
+    D1 --> F
+    E1 --> F
+    E2 --> F
+    E3 --> F
+    E4 --> F
+    classDef initial fill:#000,stroke:#000
+    classDef final fill:#000,stroke:#000
 ```
 
 ### 14.2 Common issues
@@ -1157,13 +1207,23 @@ nrf52840-bringup/
 ```
 
 ```mermaid
+---
+title: "pkg [model] AcmeSensorBoard [Board definition files]"
+---
 flowchart LR
-    BY["board.yml<br/>name, vendor, SoC"] --> KC["Kconfig.acme_sensor<br/>select SOC_NRF52840_QIAA"]
-    KC --> DEF["acme_sensor_defconfig<br/>(default Kconfig)"]
-    DTS["acme_sensor.dts<br/>#include nrf52840_qiaa.dtsi"] --> PIN["acme_sensor-pinctrl.dtsi<br/>(UART/SPI/I2C pins)"]
-    BC["board.cmake<br/>flash/debug runners"]
-    BY --> DTS
-    BY --> BC
+    subgraph BRD["«package» boards/acme/acme_sensor"]
+        BY["board.yml<br/>name, vendor, SoC"]
+        KC["Kconfig.acme_sensor<br/>select SOC_NRF52840_QIAA"]
+        DEF["acme_sensor_defconfig<br/>default Kconfig"]
+        DTS["acme_sensor.dts<br/>#include nrf52840_qiaa.dtsi"]
+        PIN["acme_sensor-pinctrl.dtsi<br/>UART/SPI/I2C pins"]
+        BC["board.cmake<br/>flash/debug runners"]
+    end
+    BY -.->|"«trace»"| KC
+    KC -.->|"«trace»"| DEF
+    BY -.->|"«trace»"| DTS
+    DTS -.->|"«include»"| PIN
+    BY -.->|"«trace»"| BC
 ```
 
 `board.yml`:
