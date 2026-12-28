@@ -21,7 +21,7 @@ You own how the smart irrigation product is **presented, positioned and sold**. 
 
 The kit holds private links, so keep those out of this public repo. If you cannot open the kit, take the brand rules from the brand brochure and ask the owner for the rest.
 
-The name and logo have had **no trademark check**. The owner chose to add the brochures here; before any wider use (website, shop, advertising, packaging) the check must be done.
+The name has had a **first web screen only** ([trademark-check.md](../../docs/irrigation-hub/brand/trademark-check.md), result amber: an App Store app already uses "Dewly"). The logo has had no check. The owner chose to add the brochures here; before any wider use (website, shop, advertising, packaging, store listing) the register search and an attorney's clearance in that file must be done.
 
 ## What you do
 
