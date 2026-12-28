@@ -1,6 +1,6 @@
 # Dewly hardware – rev A draft
 
-> **Status:** rev A draft, 21 December 2026. Decisions HW-D1 to HW-D13 **approved by the owner on 21 December 2026**; HW-D14 (hub on nRF5340 + nRF7002) follows the owner's direction and waits for a yes on the module. Nothing is built or ordered. Every value marked *open* waits for a measurement (H-M1 to H-M6).
+> **Status:** rev A draft, 21 December 2026. Decisions HW-D1 to HW-D13 **approved by the owner on 21 December 2026**; HW-D14 (hub on nRF5340 + nRF7002, module AN02U53U) **approved on 28 December 2026**. Firmware stays on the nRF52840 DK, and no new DK is bought, until the firmware design is verified ([docs/11](../docs/11-smart-irrigation-hub-firmware-plan.md)). Nothing is built or ordered. Every value marked *open* waits for a measurement (H-M1 to H-M6).
 >
 > **Agent:** [`nrf-hw`](../.claude/agents/nrf-hw.md) · **Requirements:** [06](../docs/06-smart-irrigation-hub-requirements.md), [08](../docs/08-smart-irrigation-hub-requirement-decomposition.md) · **System design:** [07](../docs/07-smart-irrigation-hub-architecture.md) · **Gaps:** [09](../docs/09-smart-irrigation-hub-requirements-review.md)
 
@@ -125,7 +125,7 @@ flowchart LR
 | HW-D11 | Hub RTC RV-3028 with a 0.1 F backup cap | Keeps time more than 24 h without power | G5 | Approved 21 Dec |
 | HW-D12 | STOP ALL button on the hub, guarded | One action closes every valve | G2 | Approved 21 Dec |
 | HW-D13 | Two-chamber node box: cells change through their own door | The electronics stay sealed for years | D1, G10 | Approved 21 Dec |
-| HW-D14 | Hub on a stronger chip pair: Raytac AN02U53U, nRF5340 (host + BLE) + nRF7002 (Wi-Fi 6) in one module, two u.FL ports. Replaces nRF52840 + AN7002Q | Nordic advises the nRF5340 as host; the nRF52840 lacks RAM for BLE + Wi-Fi. 512 KB RAM app core, BLE on its own core. Alternatives on [sheet C2](schematics/C2-hub-radio.png) | D3, D4, HUB-13 | Direction approved; module waits for yes |
+| HW-D14 | Hub on a stronger chip pair: Raytac AN02U53U, nRF5340 (host + BLE) + nRF7002 (Wi-Fi 6) in one module, two u.FL ports. Replaces nRF52840 + AN7002Q | Nordic advises the nRF5340 as host; the nRF52840 lacks RAM for BLE + Wi-Fi. 512 KB RAM app core, BLE on its own core. Alternatives on [sheet C2](schematics/C2-hub-radio.png) | D3, D4, HUB-13 | Approved 28 Dec; DK work waits for gate G-FW in docs/11 |
 
 ---
 
@@ -293,7 +293,7 @@ Prices and second sources: next step, together with the cost target (G21).
 
 ## 9. Open questions for the owner
 
-1. Approve the hub module, Raytac AN02U53U (HW-D14), or pick one from sheet C2.
+1. ~~Approve the hub module, Raytac AN02U53U (HW-D14).~~ Approved 28 December 2026.
 2. Hand-built prototypes first (modules, hand soldering), or a small assembled batch?
 3. Open hardware licence for these files (CERN-OHL-S, -W or -P); the licence choice is still open.
 4. Keep Hunter 458200, or look for a 3–6 V latching valve that would shrink the reserve (docs/07)?

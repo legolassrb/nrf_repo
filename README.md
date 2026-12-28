@@ -58,6 +58,7 @@ nrf_repo/
 │   ├── 08-smart-irrigation-hub-requirement-decomposition.md   # irrigation hub: requirements per part
 │   ├── 09-smart-irrigation-hub-requirements-review.md   # irrigation hub: conflicts and gaps
 │   ├── 10-smart-irrigation-hub-market-analysis.md   # irrigation hub: rivals, prices, position
+│   ├── 11-smart-irrigation-hub-firmware-plan.md     # irrigation hub: firmware work packages (proposal)
 │   └── irrigation-hub/                           # pitch (PDF) and renders
 ├── phone-app/                   # irrigation hub: phone app (no code yet)
 │   ├── PLAN.md                  # progress, timeline, work packages

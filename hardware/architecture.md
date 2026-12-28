@@ -1,6 +1,6 @@
 # Dewly hardware – system, logical and physical architecture
 
-> **Status:** rev A draft, 21 December 2026. Built on the approved decisions HW-D1 to HW-D13 and HW-D14 (hub module waiting for a yes) in [README.md](README.md).
+> **Status:** rev A draft, 21 December 2026. Built on the approved decisions HW-D1 to HW-D13 and HW-D14 (hub module, approved 28 December 2026) in [README.md](README.md).
 > **Diagrams:** SysML in Mermaid, as [docs/05](../docs/05-sysml-diagrams.md) asks. Rendered overviews: [A1 system](renders/A1-system-architecture.png), [A2 logical](renders/A2-logical-architecture.png), [A3 physical](renders/A3-physical-architecture.png).
 
 The three layers answer three questions, and each one traces to the one above:

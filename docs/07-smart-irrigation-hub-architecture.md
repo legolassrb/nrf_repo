@@ -2,6 +2,8 @@
 
 > **Status:** first draft, December 2026. Nothing has been built yet. All pictures are renders.
 >
+> **Update, 28 December 2026:** the product hub moves to the nRF5340 + nRF7002 module (HW-D14, [hardware](../hardware/README.md)). The nRF52840 below stays the firmware prototype until the firmware design is verified ([docs/11](11-smart-irrigation-hub-firmware-plan.md)).
+>
 > **Requirements:** [06 – Requirements](06-smart-irrigation-hub-requirements.md) · **Pitch:** [PDF](irrigation-hub/pitch/smart-irrigation-hub-pitch.pdf)
 >
 > **Live versions** (private to the owner): [design board](https://claude.ai/artifact/1SVhJ6nqs9grztRs1RLBU3) · [pitch](https://claude.ai/artifact/WyKvkvaG552rYboA6eusGT)
