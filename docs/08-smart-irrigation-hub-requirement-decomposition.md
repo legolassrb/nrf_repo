@@ -139,6 +139,7 @@ iPhone and Android.
 | APP-5 | Show alerts: sensor fault, flow fault, frost, low cells, device out of reach. | F1, F2, D1 | Test |
 | APP-6 | Work over the home network, and over Bluetooth near the hub when Wi-Fi is down. | D3 | Test |
 | APP-7 | Show that the pipes are emptied, when and why. Offer "empty now" and "refill". | F6 | User test |
+| APP-9 | Log every app start, screen, tap on a control and call to the hub with its answer, as one JSON line each (JSON Lines), on the phone only, with no personal data, at most [1.5 MB]. Added 29 Dec 2026 at the owner's request. | D3, F1 | Test |
 
 ## Home Assistant interface (HAS)
 

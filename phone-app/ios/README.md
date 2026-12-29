@@ -21,6 +21,19 @@ cd phone-app/ios/Packages/DewlyCore && swift test
 
 No signing is needed for the Simulator. A real iPhone needs a development team (`DEVELOPMENT_TEAM` in `project.yml`) and a real bundle ID in place of `com.example.dewly`; that comes with the developer account.
 
+## Reading the event log
+
+Each line is one JSON event. In Xcode, the console shows the lines while the app runs. Look under the category of each module, for example `hub` or `zone`. In the Simulator, the file is in the app's container:
+
+```bash
+LOG="$(xcrun simctl get_app_container booted com.example.dewly.app data)/Library/Application Support/Logs/events.jsonl"
+tail -f "$LOG"                                         # live
+jq -c 'select(.module == "hub")' "$LOG"                # only hub calls
+jq -r '"\(.module).\(.kind).\(.name)"' "$LOG" | sort | uniq -c   # counts per key, as the UI tests see them
+```
+
+The UI tests launch with `-eventlog-probe`. That shows the counts to the test through an invisible element `event-counts`. `EventLogUITests` checks exact counts after a fixed number of taps.
+
 ## Checking screens against the design
 
 | Check | How |
@@ -47,8 +60,8 @@ ios/
 │   ├── Garden/              #   home, health report, zone, water by hand, modes, urgent, connection
 │   ├── Soil/  History/  Settings/
 │   └── Resources/           #   asset catalog, app icon
-├── DewlyUITests/            # walks the main paths
-└── Packages/DewlyCore/      # model, rules, HubClient, simulated hub, unit tests
+├── DewlyUITests/            # walks the main paths; EventLogUITests counts events per module
+└── Packages/DewlyCore/      # model, rules, HubClient, simulated hub, event log, unit tests
 ```
 
 `DewlyCore` is our own code, so it lives here and not in [`lib/`](../lib/README.md), which is for outside libraries only.
@@ -57,6 +70,7 @@ ios/
 
 - Screens read `GardenStore` and never talk to the hub themselves.
 - `GardenStore` sends every wish through one `HubClient`. Today that is `MockHub`; the real Wi-Fi, Bluetooth and Home Assistant clients replace it in work packages A3 and A7 of [PLAN.md](../PLAN.md) without touching the screens.
+- Every screen, tap and hub call goes into one **JSON event log** (`DewlyCore/EventLog.swift`). `LoggingHubClient` wraps the hub and logs each call and its answer. Format and rules: [engineering.md › Logging](../guidelines/engineering.md#logging).
 - The rules from [product-rules.md](../guidelines/product-rules.md) live in `DewlyCore/Rules.swift` and are unit tested: the 2 h warning, 24 h wait after water by hand, daily limit, winter lock, one zone at a time.
 
 ## Known limits of the dummy

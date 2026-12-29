@@ -8,7 +8,7 @@
 
 | Part | State | Where |
 |---|---|---|
-| Requirements for the app | APP-1 to APP-7 agreed; APP-8, HAS-3 and changes to HUB-5, G1, APP-5 proposed | [docs/08](../docs/08-smart-irrigation-hub-requirement-decomposition.md), [design.md](design/design.md) |
+| Requirements for the app | APP-1 to APP-7 and APP-9 agreed; APP-8, HAS-3 and changes to HUB-5, G1, APP-5 proposed | [docs/08](../docs/08-smart-irrigation-hub-requirement-decomposition.md), [design.md](design/design.md) |
 | Screens | 25 of about 31 drawn | [design/](design/README.md) |
 | Design source | In the repo since this version, master on the canvas | [design/source/](design/source/README.md) |
 | Guidelines | Product, iOS, look and words agreed; engineering proposed | [guidelines/](guidelines/README.md) |
@@ -76,6 +76,7 @@ This chart is a Mermaid Gantt chart, not a SysML view; [docs/05](../docs/05-sysm
 | APP-7 | Pipes emptied; empty now and refill | Yes | Yes, as Winter mode | No | No (user test) |
 | APP-8 | Opt-in alert relay | Proposed | No screen needed | No | No |
 | HAS-3 | Overview in Home Assistant | Proposed | Not in this app | No | No |
+| APP-9 | Event log in JSON Lines | Yes, 29 Dec | No screen needed (sharing it later needs one) | Yes, in the dummy app | Unit and UI tests that count events |
 | G1 | Water by hand | Owner decided, text proposed | Yes | No | No |
 | G2 | Emergency stop | Partly: 10 s limit open | Yes | No | No |
 | G7 | Pairing and security | No | No | No | No |
