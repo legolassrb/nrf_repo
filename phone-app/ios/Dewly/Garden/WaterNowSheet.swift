@@ -30,14 +30,20 @@ struct WaterNowSheet: View {
                             .accessibilityIdentifier("recent-warning")
                         }
                         HStack {
-                            stepButton("minus", "Less water") { litres = max(2, litres - 2) }
+                            stepButton("minus", "Less water") {
+                                store.log.tap(.waterNow, "less", fields: ["zone": "\(zoneID)"])
+                                litres = max(2, litres - 2)
+                            }
                             Spacer()
                             VStack(spacing: 6) {
                                 Text(Format.litres(litres)).font(.dewlyHeadline(60)).monospacedDigit()
                                 Text("about \(HandWatering.minutes(for: litres)) min").foregroundStyle(Color.dewlyQuiet)
                             }
                             Spacer()
-                            stepButton("plus", "More water") { litres = min(max(2, left), litres + 2) }
+                            stepButton("plus", "More water") {
+                                store.log.tap(.waterNow, "more", fields: ["zone": "\(zoneID)"])
+                                litres = min(max(2, left), litres + 2)
+                            }
                         }
                         Slider(value: $litres, in: 2...max(4, left), step: 2) { Text("Litres for this zone") }
                         Card {
@@ -57,6 +63,9 @@ struct WaterNowSheet: View {
                             Text(blocked).foregroundStyle(Color.dewlyQuiet)
                         }
                         PrimaryButton(title: (HandWatering.gotWaterRecently(z) ? "Water anyway, " : "Water ") + Format.litres(litres)) {
+                            store.log.tap(.waterNow, "start-watering",
+                                          fields: ["zone": "\(z.id)", "litres": "\(Int(litres))",
+                                                   "recent": HandWatering.gotWaterRecently(z) ? "yes" : "no"])
                             Task {
                                 await store.water(zone: z.id, litres: litres)
                                 dismiss()
@@ -70,9 +79,13 @@ struct WaterNowSheet: View {
                 .navigationTitle("Water \(z.name.lowercased())")
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
-                    ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } }
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Close") { store.log.tap(.waterNow, "close"); dismiss() }
+                            .accessibilityIdentifier("water-close")
+                    }
                 }
                 .onAppear { litres = min(24, max(2, left)) }
+                .logScreen(.waterNow, "water-now", fields: ["zone": "\(zoneID)"])
             }
         }
         .presentationDetents([.large])

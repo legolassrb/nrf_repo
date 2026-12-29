@@ -37,6 +37,7 @@ struct SettingsView: View {
             }
         }
         .navigationTitle("Settings")
+        .logScreen(.settings, "settings")
     }
 }
 
@@ -91,6 +92,7 @@ struct DesignCheckView: View {
             Section {
                 ForEach(Scenario.allCases, id: \.self) { s in
                     Button {
+                        store.log.tap(.designCheck, "scenario-\(s.rawValue)")
                         Task { await store.use(s) }
                     } label: {
                         HStack {
@@ -106,6 +108,7 @@ struct DesignCheckView: View {
             }
         }
         .navigationTitle("Design check")
+        .logScreen(.designCheck, "design-check")
         .navigationBarTitleDisplayMode(.inline)
     }
 }

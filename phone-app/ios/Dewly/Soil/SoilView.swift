@@ -46,11 +46,13 @@ struct SoilView: View {
             }
         }
         .navigationTitle("Soil")
+        .logScreen(.soil, "soil")
     }
 }
 
 /// The three steps of a soil measurement (APP-2).
 struct MeasureView: View {
+    @Environment(GardenStore.self) private var store
     @State private var step = 1
     @State private var zone = "Tomatoes"
 
@@ -80,7 +82,10 @@ struct MeasureView: View {
             }
             Spacer()
             if step < 3 {
-                PrimaryButton(title: step == 1 ? "Next" : "Measure \(zone.lowercased())") { step += 1 }
+                PrimaryButton(title: step == 1 ? "Next" : "Measure \(zone.lowercased())") {
+                    store.log.tap(.soil, "measure-next", fields: ["step": "\(step)"])
+                    step += 1
+                }
                     .accessibilityIdentifier("measure-next")
             } else {
                 NavigationLink { SoilResultView(zone: zone) } label: {

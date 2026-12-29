@@ -26,6 +26,7 @@ struct ConnectionView: View {
             }
         }
         .navigationTitle("Connection")
+        .logScreen(.garden, "connection")
         .navigationBarTitleDisplayMode(.inline)
     }
 

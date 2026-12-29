@@ -51,7 +51,10 @@ struct ZoneView: View {
                     .accessibilityLabel("Soil wetness over the week, now \(z.wetness) percent")
                 }
                 Section {
-                    PrimaryButton(title: "Water now", systemImage: "drop.fill") { showWaterNow = true }
+                    PrimaryButton(title: "Water now", systemImage: "drop.fill") {
+                        store.log.tap(.zone, "water-now", fields: ["zone": "\(zoneID)"])
+                        showWaterNow = true
+                    }
                         .accessibilityIdentifier("water-now")
                         .listRowInsets(EdgeInsets())
                         .listRowBackground(Color.clear)
@@ -64,6 +67,7 @@ struct ZoneView: View {
                 }
             }
             .navigationBarTitleDisplayMode(.inline)
+            .logScreen(.zone, "zone", fields: ["zone": "\(zoneID)"])
             .sheet(isPresented: $showWaterNow) { WaterNowSheet(zoneID: z.id) }
         }
     }

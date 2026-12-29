@@ -84,7 +84,10 @@ struct RunningBar: View {
                         .font(.footnote).foregroundStyle(Color.dewlyQuiet).monospacedDigit()
                 }
                 Spacer()
-                Button("Stop") { Task { await store.stopAll() } }
+                Button("Stop") {
+                    store.log.tap(.runningBar, "stop", fields: ["zone": "\(order.zoneID)"])
+                    Task { await store.stopAll() }
+                }
                     .buttonStyle(.borderedProminent)
                     .tint(.dewlyStop)
                     .controlSize(.large)

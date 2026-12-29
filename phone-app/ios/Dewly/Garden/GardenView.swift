@@ -37,6 +37,7 @@ struct GardenView: View {
             }
         }
         .background(Color.dewlyBackground)
+        .logScreen(.garden, "garden")
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
                 NavigationLink { ConnectionView() } label: {
@@ -46,7 +47,7 @@ struct GardenView: View {
                 .accessibilityLabel("Connection: \(store.garden?.link.rawValue ?? "")")
             }
             ToolbarItem(placement: .topBarTrailing) {
-                Button { showModes = true } label: {
+                Button { store.log.tap(.garden, "mode"); showModes = true } label: {
                     Label(store.garden?.mode.title ?? "", systemImage: "arrow.triangle.2.circlepath")
                         .labelStyle(.titleAndIcon)
                 }

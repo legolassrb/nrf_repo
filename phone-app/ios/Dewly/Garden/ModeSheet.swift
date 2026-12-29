@@ -20,7 +20,7 @@ struct ModeSheet: View {
             List {
                 Section {
                     ForEach(modes.indices, id: \.self) { i in
-                        Button { pick = i } label: {
+                        Button { store.log.tap(.modes, "mode-\(modes[i].title)"); pick = i } label: {
                             HStack(spacing: 14) {
                                 Image(systemName: modes[i].symbol).font(.title3).foregroundStyle(Color.dewlyAction).frame(width: 28)
                                 VStack(alignment: .leading, spacing: 2) {
@@ -44,6 +44,7 @@ struct ModeSheet: View {
                 }
                 Section {
                     PrimaryButton(title: action) {
+                        store.log.tap(.modes, "mode-apply", fields: ["mode": chosen.title.lowercased()])
                         Task {
                             await store.setMode(chosen)
                             dismiss()
@@ -56,7 +57,13 @@ struct ModeSheet: View {
             }
             .navigationTitle("Garden mode")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } } }
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Close") { store.log.tap(.modes, "close"); dismiss() }
+                        .accessibilityIdentifier("mode-close")
+                }
+            }
+            .logScreen(.modes, "modes")
             .onAppear {
                 switch store.garden?.mode ?? .automatic {
                 case .pause(let d): pick = 1; days = d

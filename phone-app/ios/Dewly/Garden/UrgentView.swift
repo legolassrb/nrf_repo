@@ -28,11 +28,15 @@ struct UrgentView: View {
                 .padding(16)
             }
             .safeAreaInset(edge: .bottom) {
-                PrimaryButton(title: "I have shut it") { store.confirmUrgentHandled() }
+                PrimaryButton(title: "I have shut it") {
+                    store.log.tap(.urgent, "urgent-done")
+                    store.confirmUrgentHandled()
+                }
                     .padding(16)
                     .accessibilityIdentifier("urgent-done")
             }
             .background(Color.dewlyBackground)
+            .logScreen(.urgent, "urgent")
         }
     }
 }

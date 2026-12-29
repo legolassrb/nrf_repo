@@ -10,13 +10,28 @@ final class GardenStore {
     private(set) var history: History?
     private(set) var scenario: Scenario
     var message: String?
+    /// The event counts as JSON, kept up to date only when `-eventlog-probe` is
+    /// on. UI tests read it.
+    private(set) var eventCounts = "{}"
 
+    /// Every screen, tap and hub call, as JSON Lines. See guidelines/engineering.md › Logging.
+    let log: EventLog
     private var hub: HubClient
     private var ticker: Task<Void, Never>?
 
-    init(scenario: Scenario = .normal) {
+    init(scenario: Scenario = .normal, log: EventLog = EventLog(), probe: Bool = false) {
         self.scenario = scenario
-        self.hub = MockHub(scenario: scenario)
+        self.log = log
+        self.hub = LoggingHubClient(MockHub(scenario: scenario), log: log)
+        if probe {
+            log.observe { [weak self] _ in
+                Task { @MainActor in self?.refreshCounts() }
+            }
+        }
+    }
+
+    private func refreshCounts() {
+        eventCounts = EventLog.encode(counts: log.counts())
     }
 
     func load() async {
@@ -26,6 +41,7 @@ final class GardenStore {
             startTickerIfRunning()
         } catch {
             message = "The hub did not answer."
+            log.record(.store, .error, "message", fields: ["outcome": "failed"])
         }
     }
 
@@ -33,7 +49,7 @@ final class GardenStore {
     func use(_ scenario: Scenario) async {
         ticker?.cancel()
         self.scenario = scenario
-        hub = MockHub(scenario: scenario)
+        hub = LoggingHubClient(MockHub(scenario: scenario), log: log)
         await load()
     }
 
@@ -61,8 +77,10 @@ final class GardenStore {
             startTickerIfRunning()
         } catch HubError.refused(let reason) {
             message = reason
+            log.record(.store, .error, "message", level: .warning, fields: ["outcome": "refused"])
         } catch {
             message = "The hub did not answer."
+            log.record(.store, .error, "message", fields: ["outcome": "failed"])
         }
     }
 

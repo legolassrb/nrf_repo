@@ -34,6 +34,7 @@ struct HealthReportView: View {
             }
         }
         .navigationTitle("Health")
+        .logScreen(.garden, "health-report")
         .navigationBarTitleDisplayMode(.inline)
     }
 

@@ -49,12 +49,14 @@ struct HistoryView: View {
                             Label("Measurements, CSV table", systemImage: "tablecells")
                         }
                         .accessibilityIdentifier("export-csv")
+                        .simultaneousGesture(TapGesture().onEnded { store.log.tap(.history, "export-csv") })
                     }
                     HStack { Label("Garden report, PDF", systemImage: "doc.richtext"); Spacer(); SoonLabel() }
                 }
             }
         }
         .navigationTitle("History")
+        .logScreen(.history, "history")
         .onAppear(perform: writeCSV)
         .onChange(of: store.history) { writeCSV() }
     }
