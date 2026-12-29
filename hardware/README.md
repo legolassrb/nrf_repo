@@ -231,6 +231,8 @@ Next step: capture these in **KiCad 9**, with footprints and pin numbers, then E
 
 ## 6. Housing
 
+Look, logo, labels, controls and lights follow [DESIGN-GUIDELINES.md](DESIGN-GUIDELINES.md). Open differences to the brochures: [concept-vs-hardware.md](../docs/irrigation-hub/brand/concept-vs-hardware.md).
+
 Parametric CadQuery models in [`housing/make_housing.py`](housing/make_housing.py), with STEP assemblies in [`housing/step/`](housing/step/) and STL parts in [`housing/stl/`](housing/stl/). First layout for size and fit: no draft, ribs or snap details yet.
 
 | Zone node | Zone node, rear | Zone node, exploded |

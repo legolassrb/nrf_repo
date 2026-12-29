@@ -19,6 +19,7 @@ The product sits outdoors for years, runs on two AA cells, and is changed by a g
 | [docs/09](../../docs/09-smart-irrigation-hub-requirements-review.md) | Conflicts C3 and C5 (energy), gaps G2, G5, G9 to G12, G19, G22, G23 |
 | [hardware/](../../hardware/README.md) | **The reference design.** Architecture, decisions, pin maps, BOM, schematics, housing, open measurements |
 | [app/docs/system-architecture.md](../../app/docs/system-architecture.md) | DK pins and peripherals the firmware already uses |
+| [hardware/DESIGN-GUIDELINES.md](../../hardware/DESIGN-GUIDELINES.md) | What the user sees and touches: logo, labels, controls, lights, mounting. Keep it in step with the brochures ([differences](../../docs/irrigation-hub/brand/concept-vs-hardware.md)) |
 | `docs/12-brand-and-sales-kit.md`, in the owner's private project | Colours and logo for housings and labels |
 
 Project documents may hold private links. Keep those out of this public repo.

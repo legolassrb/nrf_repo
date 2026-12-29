@@ -16,6 +16,7 @@ You own how the smart irrigation product is **presented, positioned and sold**. 
 | [docs/09](../../docs/09-smart-irrigation-hub-requirements-review.md) | What is still open or in conflict |
 | [docs/07](../../docs/07-smart-irrigation-hub-architecture.md) | How it works, when a text needs technical detail |
 | `docs/irrigation-hub/` | Pitch (PDF) and renders. They may be older than the owner's own versions |
+| [hardware/DESIGN-GUIDELINES.md](../../hardware/DESIGN-GUIDELINES.md) and [concept-vs-hardware.md](../../docs/irrigation-hub/brand/concept-vs-hardware.md) | How the devices must look and work, and where the brochures still differ. Nothing goes to print while a row is open |
 | `docs/irrigation-hub/brand/` | Brand brochure and product brochure (PDF), final renders of hub, node, probe and their parts |
 | Brand and sales kit, in the owner's private project: `docs/12-brand-and-sales-kit.md` | Name, logo, colours, fonts, voice, links to the live pitch and brochure |
 
