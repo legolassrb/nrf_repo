@@ -4,8 +4,8 @@
 
 ## Platform
 
-- Swift and SwiftUI. Lowest iOS version [26], the first with Apple's glass bars that the design uses.
-- One Xcode project in [`ios/`](../ios/README.md). Android comes later in `android/`, with the same flows.
+- Swift and SwiftUI. Lowest iOS version [26], the first with Apple's glass bars that the design uses. The dummy app targets iOS 18 so it also builds with Xcode 16; raise it when this rule is agreed.
+- One Xcode project in [`ios/`](../ios/README.md), generated from `project.yml` with XcodeGen. Logic that has no screen lives in the local package `ios/Packages/DewlyCore` and is tested with `swift test`. Android comes later in `android/`, with the same flows.
 
 ## Structure
 
