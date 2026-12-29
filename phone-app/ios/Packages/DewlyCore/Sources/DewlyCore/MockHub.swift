@@ -36,6 +36,11 @@ public actor MockHub: HubClient {
 
     public func setMode(_ mode: GardenMode) async throws -> Garden {
         state.mode = mode
+        // Stop a running outdoor order first: finishing it marks the zone fine,
+        // which must not undo the winter lock below.
+        if mode == .winter, let order = state.running, state.zone(order.zoneID)?.isOutdoor == true {
+            finish(order)
+        }
         for i in state.zones.indices where state.zones[i].isOutdoor {
             if mode == .winter {
                 state.zones[i].state = .locked
@@ -44,9 +49,6 @@ public actor MockHub: HubClient {
                 state.zones[i].state = .fine
                 state.zones[i].status = "Fine"
             }
-        }
-        if mode == .winter, let order = state.running, state.zone(order.zoneID)?.isOutdoor == true {
-            finish(order)
         }
         state.updated = now()
         return state
