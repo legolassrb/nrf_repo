@@ -179,16 +179,17 @@ struct TonightCard: View {
             }
             .padding(.bottom, 8)
             GeometryReader { geo in
-                let w = geo.size.width, day = 12.0 * 60
+                let w: CGFloat = geo.size.width
+                let day: CGFloat = 12.0 * 60.0
                 ZStack(alignment: .leading) {
                     Capsule().fill(Color.dewlyTrack)
                     Capsule().fill(Color.dewlyAction)
-                        .frame(width: w * Double(garden.allowedEnd - garden.allowedStart) * 60 / day)
-                        .offset(x: w * Double(garden.allowedStart) * 60 / day)
+                        .frame(width: w * CGFloat(garden.allowedEnd - garden.allowedStart) * 60.0 / day)
+                        .offset(x: w * CGFloat(garden.allowedStart) * 60.0 / day)
                     ForEach(garden.tonight, id: \.zoneID) { p in
                         Capsule().fill(Color.white)
-                            .frame(width: max(8, w * Double(HandWatering.minutes(for: p.litres)) / day), height: 14)
-                            .offset(x: w * Double(p.startMinute) / day)
+                            .frame(width: max(8, w * CGFloat(HandWatering.minutes(for: p.litres)) / day), height: 14)
+                            .offset(x: w * CGFloat(p.startMinute) / day)
                     }
                 }
             }
