@@ -360,7 +360,7 @@ classDiagram
 | LC8 Environment sensing | U401 SHT40 | U205 SHT40 |
 | LC9 Device control | U201 nRF52840 (firmware), Y201 | – |
 | LC10 Short-range radio | U201 radio, chip antenna or u.FL | U201 nRF5340 network core, ANT1 |
-| LC11 Local interface | SW401, D401 | SW401 STOP, SW402, D401 RGB, BZ401 |
+| LC11 Local interface | SW401, D401 | SW401 STOP, SW402, D401 Wi-Fi and D404 Nodes RGB, BZ401 |
 | LC12 Protection | U402, D301, D102, LM66100 | U402, D101, F101, F102 |
 | LC13 Garden coordinator | – | U201 nRF5340 app core (firmware) |
 | LC14 Home gateway | – | U201 nRF7002, ANT2 |
@@ -435,6 +435,6 @@ flowchart TB
 | SF8 Garden radio | LC10 | MDBT50Q, AN02U53U, ANT1 | H-M4, HUB-13 soak |
 | SF9 Home | LC14 | AN02U53U nRF7002, ANT2 | HUB-16 |
 | SF10 Time and history | LC15 | U204, U203 | G5 power-cut test |
-| SF11 At the device | LC11 | SW401/D401, hub SW401/402, D401, BZ401 | G1, G2 |
+| SF11 At the device | LC11 | SW401/D401, hub SW401/402, D401, D404, BZ401 | G2 |
 | SF12 A year on cells | LC1–LC4 | N1, N3 | H-M3, NOD-10 |
 | SF13 Outdoors | LC12 | U402, D301, housings | F4, IP and ESD tests |
