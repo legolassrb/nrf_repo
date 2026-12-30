@@ -22,6 +22,8 @@ Fixed now: the hub chip text in both brochures and the hub parts render (nRF5340
 | 4 | **Two** hub lights | H2, H3: D401 Wi-Fi and D404 Nodes; housing has two light pipes |
 | 5 | Button = measure and report now; otherwise measure on schedule | Labels on node and probe; C5; guidelines section 4 |
 
+**30 Dec:** every brochure picture is now rendered from the CAD (hub, node, probe, stake, the group, three taken-apart views, the opened node, the garden scenes and the cellar). Still open: **D8** pin count, **D13** pitch pictures, the design board's pictures, and **G1** below.
+
 Also added to the CAD: small mark and wordmark on every device, bed number tile on the node, label areas, S1 on the stake head (D16–D18).
 
 **Knock-on effect to confirm:** decision 5 removes "open a zone at the node" from **G1** (docs/09). Watering by hand is then from the app only, and closing from the app or STOP ALL. docs/09 is not changed yet.
@@ -47,35 +49,35 @@ Severity: **A** the brochure promises something the hardware does not do, **B** 
 
 | # | Topic | Brochures and renders | Hardware | Sev. | Fix |
 |---|---|---|---|---|---|
-| D1 | Water path | Valve and flow sensor inside one pipe under the node box; "Valve, litre counter and soil stake in one unit" | Separate Hunter 458200 coil on its valve body (cable through M12 gland, up to 10 m) and a separate reed flow meter on M8 | **A** | **Decided: cables in rev A, inside the node in rev B2. Brochures: show cables, or label the integrated picture "rev B2"** |
-| D2 | Node mounting | Node sits on its pipe at the bed | Node clips to a 20 mm stake | B | **Decided with D1: renders show the node on its stake** |
-| D3 | Hub controls | One purple button: "Press: close all, Hold: pair" | Red guarded STOP ALL plus a small pair button | **A** | **Brochure to change** |
-| D4 | Hub lights | Two lights, "Wi-Fi" and "Nodes" | One RGB light and a buzzer | B | **Decided: two lights. Hardware done; renders keep two lights** |
-| D5 | Hub antenna | No antenna visible, no rain hood | External Bluetooth dipole on top, Wi-Fi inside, rain hood | B | Change hub render |
+| D1 | Water path | Valve and flow sensor inside one pipe under the node box; "Valve, litre counter and soil stake in one unit" | Separate Hunter 458200 coil on its valve body (cable through M12 gland, up to 10 m) and a separate reed flow meter on M8 | **A** | **Done 30 Dec: brochures show valve and meter on cables, and say they move inside the node later (rev B2)** |
+| D2 | Node mounting | Node sits on its pipe at the bed | Node clips to a 20 mm stake | B | **Done 30 Dec: renders show the node on its stake** |
+| D3 | Hub controls | One purple button: "Press: close all, Hold: pair" | Red guarded STOP ALL plus a small pair button | **A** | **Done 30 Dec: renders show Stop all and the pair button** |
+| D4 | Hub lights | Two lights, "Wi-Fi" and "Nodes" | One RGB light and a buzzer | B | **Done: two lights in hardware and brochures** |
+| D5 | Hub antenna | No antenna visible, no rain hood | External Bluetooth dipole on top, Wi-Fi inside, rain hood | B | **Done 30 Dec: antenna and rain hood in the renders** |
 | D6 | Hub service port | Not shown | USB-C inside the lid | C | None, it is inside |
-| D7 | Probe build | Compact orange box on five pins, cells on the board, stands in the bed | Orange head on a 30 cm shaft with a T-handle, cells in the handle, DFRobot SEN0604 sensor in a clamp | **A** | **Decided: new hand-held probe in the CAD. Brochure renders to follow** |
-| D8 | Probe pins | "Five steel pins" | SEN0604 pins, count from its drawing (CAD placeholder shows four) | B | Check the SEN0604 drawing, then fix text and render |
-| D9 | Node button | "Press: close, Hold: pair" | "pair / water 5 min" | B | **Decided: press = measure and report. Brochure text to change** |
-| D10 | Energy reserve | Two round capacitors | Four 1 F EDLC (0.25 F at 9 V) | C | Redraw the node insides at next render |
-| D11 | Hub board | Two chips, PCB antennas | One module AN02U53U, u.FL to antennas | C | Chip text fixed; antenna detail at next render |
-| D12 | Capacity | Hub label "Up to 20 devices"; brochure "Stop at sixteen" beds | 18 radio links, max 16 beds with 2 main valves plus probe | B | Hub label to "Up to 16 beds"; keep "18 devices" out of marketing |
-| D13 | Pitch | Bench parts "Two nRF52840 kits, one nRF7002 Wi-Fi kit"; hub on nRF52840 | Hub prototype on the nRF7002 DK (nRF5340) | B | Update pitch slides "inside" and "links"; docs/07 build step 2 too |
+| D7 | Probe build | Compact orange box on five pins, cells on the board, stands in the bed | Orange head on a 30 cm shaft with a T-handle, cells in the handle, DFRobot SEN0604 sensor in a clamp | **A** | **Done 30 Dec: new hand-held probe in CAD and brochures** |
+| D8 | Probe pins | "Five steel pins" | SEN0604 pins, count from its drawing (CAD placeholder shows four) | B | **Text fixed ("steel pins", no count). Pin count still to check on the SEN0604 drawing** |
+| D9 | Node button | "Press: close, Hold: pair" | "pair / water 5 min" | B | **Done 30 Dec: "Press: measure now. Hold: pair" in brochures and on the devices** |
+| D10 | Energy reserve | Two round capacitors | Four 1 F EDLC (0.25 F at 9 V) | C | **Done 30 Dec: renders come from the CAD** |
+| D11 | Hub board | Two chips, PCB antennas | One module AN02U53U, u.FL to antennas | C | **Done 29–30 Dec** |
+| D12 | Capacity | Hub label "Up to 20 devices"; brochure "Stop at sixteen" beds | 18 radio links, max 16 beds with 2 main valves plus probe | B | **Done 30 Dec: the hub shows no device count; brochures say 16 beds** |
+| D13 | Pitch | Bench parts "Two nRF52840 kits, one nRF7002 Wi-Fi kit"; hub on nRF52840 | Hub prototype on the nRF7002 DK (nRF5340) | B | **Open: pitch still has the old pictures and bench parts** |
 | D14 | Battery life | "Designed to last a year" | ≈ 600 mAh a year of 2,000 mAh, not measured (H-M3) | C | Keep "designed to" until H-M3 |
 
 ### Look, logo and text
 
 | # | Topic | Brochures and renders | Hardware CAD | Sev. | Fix |
 |---|---|---|---|---|---|
-| D15 | Lid colour | Light grey-white lid on hub and node | Leaf green lids | B | **Decided: green. Brochure renders to change** |
-| D16 | Logo on device | Printed small mark and wordmark "dewly hub / node / probe" | Blank Water-blue disc as a placeholder | B | **CAD done. Brochure renders to follow** |
-| D17 | Labels | Printed button text and a short line on every device | No text | B | **CAD done. Brochure renders to follow** |
-| D18 | Bed number | Green number tile "1" on each node, "M" on the main valve, "S1" on the stake | None | B | **CAD done (tile window, S1 on the stake)** |
-| D19 | Button colour | Purple buttons | Dark buttons, red STOP | B | Purple is not a brand colour. Renders to dark buttons |
-| D20 | Stake head | Dark head, "S1", green blade | Light grey potted head, M8 plug, blue soil line | C | Pick one colour; keep the soil line, it helps the user |
-| D21 | Node shape | Near-cube box on the pipe, no visible battery door | Tall 72 × 46 × 130 mm box, separate battery door below | B | Follows D1; renders show the battery door |
-| D22 | Hub mounting | Side tabs | Ears top and bottom, 2 × M5 | C | Redraw at next render |
-| D23 | Probe colour | Bright Dawn orange | Darker orange (0.88, 0.48, 0.22) | C | **CAD done (Dawn family)** |
-| D24 | Fonts on devices | Gabarito and Figtree | Not set | C | Guidelines section 3 |
+| D15 | Lid colour | Light grey-white lid on hub and node | Leaf green lids | B | **Done: green lids in CAD and brochures** |
+| D16 | Logo on device | Printed small mark and wordmark "dewly hub / node / probe" | Blank Water-blue disc as a placeholder | B | **Done 30 Dec** |
+| D17 | Labels | Printed button text and a short line on every device | No text | B | **Done 30 Dec** |
+| D18 | Bed number | Green number tile "1" on each node, "M" on the main valve, "S1" on the stake | None | B | **Done 30 Dec (tile on node, S1 on stake)** |
+| D19 | Button colour | Purple buttons | Dark buttons, red STOP | B | **Done 30 Dec: dark buttons, red Stop all only** |
+| D20 | Stake head | Dark head, "S1", green blade | Light grey potted head, M8 plug, blue soil line | C | **Done 30 Dec: light head with Leaf "S1", blue soil line, as in the CAD** |
+| D21 | Node shape | Near-cube box on the pipe, no visible battery door | Tall 72 × 46 × 130 mm box, separate battery door below | B | **Done 30 Dec: renders come from the CAD, with the battery door** |
+| D22 | Hub mounting | Side tabs | Ears top and bottom, 2 × M5 | C | **Done 30 Dec: renders come from the CAD** |
+| D23 | Probe colour | Bright Dawn orange | Darker orange (0.88, 0.48, 0.22) | C | **Done** |
+| D24 | Fonts on devices | Gabarito and Figtree | Not set | C | **Done: Gabarito on the devices** |
 
 ## What has to be fixed
 
