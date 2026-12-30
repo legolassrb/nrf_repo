@@ -127,7 +127,7 @@ NODE_IO = {
          "Counted by GPIOTE → PPI → TIMER with the CPU asleep", "Hall meters draw mA all the time"],
         ["U402", "TI TPD4E05U06", "ESD on J401/J402 lines", "4 channels, low capacitance",
          "Every pin that leaves the box", "–"],
-        ["SW401, D401", "Button + bi-colour LED, light pipe", "Pair, 5-minute watering (G1)", "LED only after a press",
+        ["SW401, D401", "Button + bi-colour LED, light pipe", "Press: measure and report now; hold: pair", "LED only after a press",
          "Usable without the app", "–"],
         ["Y201, J201", "32.768 kHz crystal; Tag-Connect TC2030", "Low-power timing; programming", "No connector fitted",
          "Accurate BLE sleep timing; no part cost for SWD", "Internal RC: more radio wake time"],

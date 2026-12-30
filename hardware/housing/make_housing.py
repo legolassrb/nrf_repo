@@ -21,6 +21,9 @@ for sub in ("step", "stl", "renders"):
 SHELL = (0.93, 0.95, 0.93)      # light grey-green ASA
 LID = (0.17, 0.48, 0.29)        # Leaf green
 ACCENT = (0.18, 0.61, 0.75)     # Water blue
+PRINT = (0.96, 0.98, 0.97)      # white pad print on the Leaf lid
+DAWN = (1.00, 0.71, 0.36)       # probe body, Dawn #FFB45C family
+TILE = (0.98, 0.98, 0.96)
 DARK = (0.16, 0.20, 0.21)
 STOPRED = (0.70, 0.15, 0.12)
 METAL = (0.70, 0.72, 0.73)
@@ -55,6 +58,34 @@ def cyl_z(d, length, x, y, z):
     return cq.Workplane("XY").circle(d / 2).extrude(length).translate((x, y, z))
 
 
+def _font():
+    """Gabarito if installed (brand headline font, OFL), else the default font."""
+    try:
+        import subprocess
+        p = subprocess.run(["fc-match", "-f", "%{file}", "Gabarito"], capture_output=True, text=True).stdout
+        return p if "abarito" in p else None
+    except OSError:
+        return None
+
+
+FONT = _font()
+
+
+def print_text(txt, size, x, y, z, halign="center"):
+    """Pad-print stand-in: 0.3 mm raised text on a front face at y (facing -Y), baseline centred at x, z."""
+    kw = {"fontPath": FONT} if FONT else {}
+    t = cq.Workplane("XZ").text(txt, size, 0.3, halign=halign, valign="center", **kw)
+    return t.translate((x, y, z))
+
+
+def drop_mark(h, x, y, z):
+    """Small mark outline: a drop, point up, h mm high, 0.3 mm proud of the face at y."""
+    r0 = h * 0.33
+    d = (cq.Workplane("XZ").circle(r0).extrude(0.3)
+         .union(cq.Workplane("XZ").polyline([(-r0 * 0.94, r0 * 0.34), (r0 * 0.94, r0 * 0.34), (0, h - r0)]).close().extrude(0.3)))
+    return d.translate((x, y, z - h / 2 + r0))
+
+
 # ------------------------------------------------------------------ node
 def node():
     W, D, H = 72.0, 46.0, 130.0          # width (X), depth (Y), height (Z)
@@ -80,16 +111,22 @@ def node():
     lh = H - split - WALL
     lid = (cq.Workplane("XY").box(W, 3.0, lh, centered=(True, True, False)).edges("|Y").fillet(3.5)
            .translate((0, -D / 2 - 1.5, split + WALL)))
-    # recessed drop logo area, button, light pipe
-    lid = lid.cut(cyl_y(26, 1.0, 0, -D / 2 - 3.0, split + 62))
-    lid = lid.cut(cyl_y(12, 1.2, 0, -D / 2 - 3.0, split + 30))
+    # number tile window, button, light pipe
+    lid = lid.cut(cq.Workplane("XY").box(16, 1.2, 16).translate((-W / 2 + 15, -D / 2 - 2.6, split + 60)))
+    lid = lid.cut(cyl_y(12, 1.2, 0, -D / 2 - 3.0, split + 24))
     for sx in (-1, 1):
         for sz in (split + 8, H - 8):
             lid = lid.cut(cyl_y(3.4, 4, sx * (W / 2 - 6), -D / 2 - 3.0 + 4, sz))
     parts["node_lid"] = (lid, LID)
-    parts["node_button"] = (cyl_y(10, 2.0, 0, -D / 2 - 3.6, split + 30), DARK)
-    parts["node_lightpipe"] = (cyl_y(3, 1.4, 14, -D / 2 - 3.8, split + 30), (0.95, 0.95, 0.85))
-    parts["node_logo"] = (cyl_y(22, 0.6, 0, -D / 2 - 3.4, split + 62), ACCENT)
+    fy = -D / 2 - 3.0                    # front face of the lid
+    parts["node_button"] = (cyl_y(10, 2.0, 0, fy - 0.6, split + 24), DARK)
+    parts["node_lightpipe"] = (cyl_y(3, 1.4, 14, fy - 0.8, split + 24), (0.95, 0.95, 0.85))
+    logo = drop_mark(12, -W / 2 + 13, fy, H - 14).union(print_text("dewly", 9, -W / 2 + 21, fy, H - 14, "left"))
+    logo = logo.union(print_text("node", 6, 16, fy, H - 14.6, "left"))
+    logo = logo.union(print_text("Press: measure", 3.2, 0, fy, split + 14)).union(print_text("Hold: pair", 3.2, 0, fy, split + 9))
+    parts["node_logo"] = (logo, PRINT)
+    parts["node_tile"] = (cq.Workplane("XY").box(14, 1.0, 14).translate((-W / 2 + 15, -D / 2 - 2.4, split + 60)), TILE)
+    parts["node_number"] = (print_text("1", 10, -W / 2 + 15, -D / 2 - 2.9, split + 60), LID)
 
     # battery lid: user door, one captive thumb screw, O-ring
     blid = (cq.Workplane("XY").box(W, 3.0, split, centered=(True, True, False)).edges("|Y").fillet(3.5)
@@ -110,8 +147,10 @@ def node():
     parts["node_reserve"] = (caps, (0.15, 0.25, 0.55))
     anchors = {
         "Main lid, factory sealed (4 × M3 stainless)": (W / 2 - 6, -D / 2 - 3, H - 8),
-        "Light pipe + button: pair / water 5 min": (0, -D / 2 - 3, split + 30),
-        "Drop logo": (0, -D / 2 - 3, split + 62),
+        "Button: press to measure and report, hold to pair": (0, -D / 2 - 3, split + 24),
+        "Bi-colour light": (14, -D / 2 - 3, split + 24),
+        "Small mark and wordmark, white pad print": (-W / 2 + 13, -D / 2 - 3, H - 14),
+        "Bed number tile, 1 to 16 (M on the main valve)": (-W / 2 + 15, -D / 2 - 3, split + 60),
         "Battery door: 1 thumb screw, O-ring": (0, -D / 2 - 7, split / 2),
         "M8 sockets: stake (top), flow (bottom)": (-W / 2 - 5, 0, 70),
         "Antenna end: no metal, 30 cm above ground": (0, 0, H),
@@ -146,16 +185,20 @@ def hub():
     parts["hub_body"] = (body, SHELL)
     lid = (cq.Workplane("XY").box(W, 3.0, H, centered=(True, True, False)).edges("|Y").fillet(5.5)
            .translate((0, -D / 2 - 1.5, 0)))
-    lid = lid.cut(cyl_y(40, 1.0, -35, -D / 2 - 3.0, H / 2 + 8))
     parts["hub_lid"] = (lid, LID)
-    parts["hub_logo"] = (cyl_y(34, 0.6, -35, -D / 2 - 3.4, H / 2 + 8), ACCENT)
+    fy = -D / 2 - 3.0
+    logo = drop_mark(16, -W / 2 + 16, fy, H - 20).union(print_text("dewly", 13, -W / 2 + 27, fy, H - 20, "left"))
+    logo = logo.union(print_text("hub", 8.5, -W / 2 + 70, fy, H - 21, "left"))
+    logo = logo.union(print_text("Wi-Fi", 3.6, 24, fy, 90)).union(print_text("Nodes", 3.6, 50, fy, 90))
+    logo = logo.union(print_text("Hold: pair", 3.6, -30, fy, 76)).union(print_text("Stop all", 4.5, 40, fy, 22))
+    parts["hub_logo"] = (logo, PRINT)
     # STOP ALL button with guard ring
     ring = cyl_y(40, 10, 40, -D / 2 - 13.0, 46).cut(cyl_y(30, 12, 40, -D / 2 - 14.0, 46))
     ring = ring.cut(cq.Workplane("XY").box(14, 20, 12).translate((40, -D / 2 - 10, 46 - 16)))
     parts["hub_guard"] = (ring, (0.85, 0.89, 0.86))
     parts["hub_stop"] = (cyl_y(24, 6, 40, -D / 2 - 9.0, 46), STOPRED)
-    parts["hub_pair"] = (cyl_y(8, 2, 40, -D / 2 - 5.0, 84), DARK)
-    parts["hub_led"] = (cyl_y(5, 1.5, 40, -D / 2 - 4.5, 98), (0.55, 0.85, 0.45))
+    parts["hub_pair"] = (cyl_y(8, 2, -30, -D / 2 - 5.0, 84), DARK)
+    parts["hub_led"] = (cyl_y(5, 1.5, 24, -D / 2 - 4.5, 98).union(cyl_y(5, 1.5, 50, -D / 2 - 4.5, 98)), (0.55, 0.85, 0.45))
     # antenna
     ant = cyl_z(9, 22, W / 2 - 20, 0, H + 7).union(cyl_z(12, 105, W / 2 - 20, 0, H + 29))
     parts["hub_antenna"] = (ant.edges(">Z").fillet(4), DARK)
@@ -168,8 +211,9 @@ def hub():
         "Rain hood": (-W / 2, -D / 2 - 12, H + 3),
         "BLE dipole, RP-SMA, IP67": (W / 2 - 20, 0, H + 120),
         "STOP ALL, red, guarded (G2)": (40, -D / 2 - 9, 46),
-        "Pair button": (40, -D / 2 - 5, 84),
-        "Status LED light pipe": (40, -D / 2 - 4.5, 98),
+        "Pair button, hold 3 s": (-30, -D / 2 - 5, 84),
+        "Two status lights: Wi-Fi, Nodes": (37, -D / 2 - 4.5, 98),
+        "Small mark and wordmark, white pad print": (-W / 2 + 16, -D / 2 - 3, H - 20),
         "Lid, 4 × M4 stainless, gasket": (-W / 2 + 6, -D / 2 - 3, 8),
         "M16 gland: 5 V cable only": (-30, 0, -18),
         "PTFE vent (underside)": (20, -D / 2, 0),
@@ -180,43 +224,57 @@ def hub():
 
 # ------------------------------------------------------------------ probe
 def probe():
+    """Hand-held soil probe (rev A, owner 29 Dec): between the first compact box and the T-handle.
+
+    A grip body you hold in one hand and push from the palm cap, the sensor clamped
+    straight below it. Cells in the body behind their own door.
+    """
     parts = {}
-    # electronics head: holds the DWL-NODE-P board, sensor clamped below
-    HW, HD, HH = 96.0, 40.0, 64.0
-    z0 = 92.0                             # bottom of the head
-    head = box(HW, HD, HH, r=6).translate((0, 0, z0))
-    head = head.cut(cyl_y(10, 1.2, 0, -HD / 2 + 1.2, z0 + 40))
-    parts["probe_head"] = (head, (0.88, 0.48, 0.22))
-    parts["probe_button"] = (cyl_y(10, 2.0, 0, -HD / 2 - 0.8, z0 + 40), DARK)
-    parts["probe_led"] = (cyl_y(3, 1.4, 16, -HD / 2 - 0.6, z0 + 40), (0.95, 0.95, 0.85))
-    # shaft and T-handle with the battery tube
-    shaft = cyl_z(26, 300, 0, 0, z0 + HH)
-    parts["probe_shaft"] = (shaft, SHELL)
-    tz = z0 + HH + 300
-    tbar = cq.Workplane("YZ").circle(17).extrude(150).translate((-75, 0, tz + 12))
-    parts["probe_handle"] = (tbar, LID)
-    parts["probe_cap"] = (cq.Workplane("YZ").circle(17.5).extrude(14).translate((75, 0, tz + 12)), DARK)
-    # sensor (placeholder for DFRobot SEN0604: body + four pins)
-    sens = box(45, 15, 50, r=3).translate((0, 0, z0 - 50))
-    clamp = box(56, 24, 14, r=3).translate((0, 0, z0 - 12))
+    SW, ST, SL = 45.0, 15.0, 127.0        # DFRobot SEN0604 envelope, wiki: 127 x 45 x 15 mm, pins included
+    PIN = 70.0                            # pin length, placeholder until the drawing is checked
+    SB = SL - PIN                         # sensor body above the pins
+    W, D, H = 62.0, 38.0, 150.0           # grip body
+    z0 = PIN + SB - 22                    # body bottom: the collar holds 22 mm of the sensor body
+    body = box(W, D, H, r=12).translate((0, 0, z0))
+    for sx in (-1, 1):                    # finger grip: shallow waist on both sides
+        body = body.cut(cyl_y(80, D + 2, sx * (W / 2 + 37), D / 2 + 1, z0 + 95))
+    parts["probe_body"] = (body, DAWN)
+    # palm cap: soft dark pad, takes the push
+    cap = box(W - 4, D - 2, 14, r=11).translate((0, 0, z0 + H)).edges(">Z").fillet(5)
+    parts["probe_cap"] = (cap, DARK)
+    # collar and sensor
+    collar = box(SW + 12, ST + 12, 24, r=5).translate((0, 0, z0 - 20))
+    parts["probe_collar"] = (collar, DARK)
+    parts["probe_sensor"] = (box(SW, ST, SB, r=3).translate((0, 0, PIN)), (0.12, 0.13, 0.14))
     pins = None
-    for x in (-15, -5, 5, 15):
-        p = cyl_z(3, 72, x, 0, z0 - 50 - 72)
+    for x in (-14, 0, 14):
+        p = cyl_z(4, PIN, x, 0, 0).union(cq.Workplane("XY").circle(2).workplane(offset=-6).circle(0.4).loft().translate((x, 0, 0)))
         pins = p if pins is None else pins.union(p)
-    parts["probe_clamp"] = (clamp, (0.88, 0.48, 0.22))
-    parts["probe_sensor"] = (sens, DARK)
     parts["probe_pins"] = (pins, METAL)
+    # front: mark, wordmark, button, light, label
+    fy = -D / 2
+    top = z0 + H - 18
+    logo = drop_mark(11, -W / 2 + 12, fy, top).union(print_text("dewly", 8.5, -W / 2 + 19, fy, top, "left"))
+    logo = logo.union(print_text("probe", 7, 0, fy, top - 15))
+    logo = logo.union(print_text("Press: measure", 3.2, 0, fy, z0 + 26)).union(print_text("Hold: pair", 3.2, 0, fy, z0 + 21))
+    parts["probe_logo"] = (logo, DARK)
+    parts["probe_button"] = (cyl_y(12, 2.0, 0, fy - 0.6, z0 + 42), DARK)
+    parts["probe_led"] = (cyl_y(3, 1.4, 15, fy - 0.8, z0 + 42), (0.95, 0.95, 0.85))
+    # battery door on the back, one thumb screw
+    door = cq.Workplane("XY").box(40, 2.0, 66).edges("|Y").fillet(6).translate((0, D / 2 + 1, z0 + 60))
+    parts["probe_door"] = (door.union(cyl_y(14, 3, 0, D / 2 + 5, z0 + 60)), (0.95, 0.62, 0.28))
     anchors = {
-        "T-handle: 2 × AA inside, screw cap": (75, 0, tz + 12),
-        "Push here, not on the sensor": (0, 0, tz + 29),
-        "Shaft, 26 mm": (0, 0, z0 + HH + 150),
-        "Head: DWL-NODE-P board, IP66": (HW / 2, 0, z0 + 50),
-        "Button: measure · LED": (0, -HD / 2, z0 + 40),
-        "Clamp: housing takes the push force": (28, 0, z0 - 6),
-        "DFRobot SEN0604 (placeholder size)": (22.5, 0, z0 - 30),
-        "Steel pins": (15, 0, z0 - 100),
+        "Palm cap: push here, soft pad": (0, 0, z0 + H + 14),
+        "Small mark and wordmark, Night print": (-W / 2 + 12, fy, top),
+        "Grip with a waist on both sides, one hand": (W / 2 - 3, 0, z0 + 95),
+        "Button: press to measure, hold to pair": (0, fy, z0 + 42),
+        "Collar: body takes the push, not the sensor": (SW / 2 + 6, 0, z0 - 8),
+        "DFRobot SEN0604, 127 × 45 × 15 mm": (SW / 2, 0, PIN + 15),
+        "Steel pins (count and length: check drawing)": (14, 0, 20),
     }
-    return parts, anchors, (HW, HD, z0 + HH + 300)
+    back = {"Battery door: 2 × AA, thumb screw, O-ring": (0, D / 2 + 5, z0 + 60)}
+    anchors["_back"] = back
+    return parts, anchors, (W, D, z0 + H + 14)
 
 
 # ------------------------------------------------------------------ stake
@@ -227,12 +285,13 @@ def stake():
     parts["stake_blade"] = (blade.union(tip), PCB)
     head = box(30, 22, 34, r=5).translate((0, 0, 150))
     parts["stake_head"] = (head, SHELL)
+    parts["stake_label"] = (print_text("S1", 9, 0, -11, 167), LID)
     parts["stake_m8"] = (cyl_z(10, 14, 0, 0, 184), METAL)
     parts["stake_cable"] = (cyl_z(5, 30, 0, 0, 198), (0.1, 0.1, 0.1))
     parts["stake_line"] = (cq.Workplane("XY").box(24, 7, 2, centered=(True, True, False)).translate((0, 0, 100)), ACCENT)
     anchors = {
         "M8 plug, 1 m cable to the node": (0, 0, 205),
-        "Sealed head, potted": (15, 0, 168),
+        "Sealed head, potted, bed number S1": (15, 0, 168),
         "Soil line: push in to here": (12, 0, 101),
         "Capacitive electrode, coated PCB, 150 mm": (11, 0, 50),
     }
@@ -259,7 +318,7 @@ def render(parts, anchors, fn, title, sub, az=-35.0, el=22.0, size=(1600, 1200),
     allpts = []
     for name, (shape, col) in parts.items():
         off = np.array(explode.get(name, (0, 0, 0))) if explode else np.zeros(3)
-        bias = -4.0 if any(k in name for k in ("logo", "button", "lightpipe", "led", "stop", "pair")) else 0.0
+        bias = -4.0 if any(k in name for k in ("logo", "button", "lightpipe", "led", "stop", "pair", "tile", "number", "label")) else 0.0
         v, t = tess(shape)
         v = v + off
         pv = v @ R.T
@@ -382,7 +441,7 @@ def main():
     back = a.pop("_back")
     render(p, back, "node-back.png", "Zone node housing · rear", "Stake clips, valve gland and vent on the far side", az=-145, el=20)
     render(p, a, "node.png", "Zone node housing · DWL-NODE", f"{W:.0f} × {D:.0f} × {H:.0f} mm · ASA, IP66 target · two sealed chambers", az=35)
-    ex = {"node_lid": (0, -60, 0), "node_button": (0, -64, 0), "node_lightpipe": (0, -64, 0), "node_logo": (0, -61, 0),
+    ex = {"node_lid": (0, -60, 0), "node_button": (0, -64, 0), "node_lightpipe": (0, -64, 0), "node_logo": (0, -61, 0), "node_tile": (0, -61, 0), "node_number": (0, -61, 0),
           "node_battery_door": (0, -60, 0), "node_cells": (0, -30, 0), "node_pcb": (0, -28, 0),
           "node_module": (0, -30, 0), "node_reserve": (0, -30, 0)}
     exa = {"Main lid": (W / 2 - 6, -D / 2 - 63, H - 8), "Battery door with O-ring": (0, -D / 2 - 66, 20),
@@ -394,10 +453,12 @@ def main():
     p, a, (W, D, H) = hub()
     export(p, "dewly-hub")
     render(p, a, "hub.png", "Garden hub housing · DWL-HUB", f"{W:.0f} × {D:.0f} × {H:.0f} mm body · wall mount under the eaves · IP66 target")
-    p, a, _ = probe()
+    p, a, (W, D, H) = probe()
     export(p, "dewly-probe")
-    render(p, a, "probe.png", "Soil probe housing", "Carried from bed to bed · pushed by the handle, never by the board",
+    back = a.pop("_back")
+    render(p, a, "probe.png", "Soil probe housing · DWL-NODE-P", f"Body {W:.0f} × {D:.0f} mm · {H:.0f} mm tall with the sensor · held in one hand, pushed from the cap",
            az=-30, el=15)
+    render(p, back, "probe-back.png", "Soil probe housing · rear", "Cells change through their own door", az=-150, el=15)
     p, a, _ = stake()
     export(p, "dewly-stake")
     render(p, a, "stake.png", "Wetness stake · DWL-STAKE", "Capacitive, with soil temperature · M8 to the node",

@@ -458,7 +458,7 @@ def sheet_hub_power():
         d.add(elm.Line().at(pos).left().length(0.4 + 1.2 * i))
         d.add(elm.Resistor().down().length(1.2).label(rv, "left", fontsize=8))
         d.add(elm.Ground())
-    note(d, (15.5, -11.4), "LED_RGB: RGB LED with three 1 k resistors behind a light pipe.\n"
+    note(d, (15.5, -11.4), "LED1, LED2: two RGB status lights (Wi-Fi, Nodes), each behind its own light pipe.\n"
                            "BUZZER: small magnetic buzzer through an N-MOSFET.\n"
                            "ESD: TPD4E05U06 on USB and both buttons.")
     return d
@@ -471,13 +471,14 @@ def sheet_hub_radio():
     m = chip(d, (5.5, -1.0), "U201", "Raytac AN02U53U (nRF5340 + nRF7002)",
              left=["VDD", "VDDH", "VBUS", "D+", "D-", "SWDIO", "SWDCLK", "nRESET", "BLE u.FL", "WiFi u.FL"],
              right=["SPIM4 SCK", "SPIM4 MOSI", "SPIM4 MISO", "FLASH_CS", "SDA", "SCL", "RTC_INT", "BTN_STOP",
-                    "BTN_PAIR", "LED_R", "LED_G", "LED_B", "BUZZER", "EXP_TX", "EXP_RX", "EXP_IO1", "EXP_IO2",
+                    "BTN_PAIR", "LED1_R", "LED1_G", "LED1_B", "LED2_R", "LED2_G", "LED2_B", "BUZZER", "EXP_TX", "EXP_RX", "EXP_IO1", "EXP_IO2",
                     "EXP_IO3"], bot=["GND"], w=6.4, spacing=0.6)
     pins(d, m, {"VDD": "3V3", "VDDH": "NC", "VBUS": "5V_USB", "D+": "USB_DP", "D-": "USB_DN", "SWDIO": "SWDIO",
                 "SWDCLK": "SWDCLK", "nRESET": "nRESET", "BLE u.FL": "ANT1", "WiFi u.FL": "ANT2",
                 "SPIM4 SCK": "FL_SCK", "SPIM4 MOSI": "FL_MOSI", "SPIM4 MISO": "FL_MISO", "FLASH_CS": "FL_CS",
                 "SDA": "SDA", "SCL": "SCL", "RTC_INT": "RTC_INT", "BTN_STOP": "BTN_STOP", "BTN_PAIR": "BTN_PAIR",
-                "LED_R": "LED_R", "LED_G": "LED_G", "LED_B": "LED_B", "BUZZER": "BUZZER", "EXP_TX": "EXP_TX",
+                "LED1_R": "LED1_R", "LED1_G": "LED1_G", "LED1_B": "LED1_B",
+                "LED2_R": "LED2_R", "LED2_G": "LED2_G", "LED2_B": "LED2_B", "BUZZER": "BUZZER", "EXP_TX": "EXP_TX",
                 "EXP_RX": "EXP_RX", "EXP_IO1": "EXP_IO1", "EXP_IO2": "EXP_IO2", "EXP_IO3": "EXP_IO3", "GND": "GND"})
     note(d, (0, -3.4), "Inside the module: nRF7002 bus, BUCKEN, IOVDD control and coexistence are already wired.\n"
                        "Pin names are functions; pad numbers and the free GPIOs come from the AN02U53U datasheet.\n"
@@ -588,15 +589,16 @@ def sheet_node_test():
 def sheet_hub_ui():
     d = schemdraw.Drawing(show=False)
     d.config(fontsize=10, unit=2, lw=1.1, color=INK)
-    box_title(d, (0, 10.4), "Status LED (common anode, light pipe)")
-    for i, c in enumerate(("R", "G", "B")):
-        y = 9.0 - i * 1.9
-        d.add(elm.Tag(width=2.5).at((1.8, y)).left().label(f"LED_{c}", fontsize=9).color(NETC))
-        d.add(elm.Resistor().at((1.8, y)).right().length(1.6).label(f"R40{3 + i} {'1 k' if c == 'R' else '680'}", "top", fontsize=8))
-        d.add(elm.LED().right().length(1.6).label(f"D401{c}", "bottom", fontsize=8).reverse())
-        d.add(elm.Line().right().length(0.4))
-    d.add(elm.Line().at((5.4, 9.0)).to((5.4, 5.2)))
-    d.add(elm.Vdd().at((5.4, 9.0)).label("3V3", fontsize=9).color(PWR))
+    box_title(d, (0, 10.4), "Two status lights: D401 Wi-Fi, D404 Nodes (common anode, light pipes)")
+    for k, (led, x0, rb) in enumerate((("D401", 1.8, 403), ("D404", 7.4, 408))):
+        for i, c in enumerate(("R", "G", "B")):
+            y = 9.0 - i * 1.9
+            d.add(elm.Tag(width=2.5).at((x0, y)).left().label(f"LED{k + 1}_{c}", fontsize=9).color(NETC))
+            d.add(elm.Resistor().at((x0, y)).right().length(1.4).label(f"R{rb + i} {'1 k' if c == 'R' else '680'}", "top", fontsize=8))
+            d.add(elm.LED().right().length(1.4).label(f"{led}{c}", "bottom", fontsize=8).reverse())
+            d.add(elm.Line().right().length(0.3))
+        d.add(elm.Line().at((x0 + 3.1, 9.0)).to((x0 + 3.1, 5.2)))
+        d.add(elm.Vdd().at((x0 + 3.1, 9.0)).label("3V3", fontsize=9).color(PWR))
 
     box_title(d, (0, 3.75), "Buzzer driver (low side)")
     bz = chip(d, (3.0, 0.2), "BZ401", "magnetic buzzer", left=["+"], right=["-"])
